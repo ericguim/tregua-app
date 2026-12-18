@@ -25,8 +25,10 @@
 
 ## Domínio tregua.social
 - [ ] Publicar `https://tregua.social/.well-known/apple-app-site-association` para os
-      Universal Links (`applinks:tregua.social`). Sem ele o app funciona, mas os links
-      abrem no Safari em vez do app.
+      Universal Links (`applinks:tregua.social`), incluindo os caminhos `/profile/*` e
+      `/t/*`. Sem ele o app funciona, mas os links abrem no Safari em vez do app.
+- [ ] Página em `https://tregua.social/t/` que mande para a App Store: é onde cai quem
+      encosta o bloco sem ter o app
 - [ ] Página de ajuda em `https://tregua.social/support.html` (o app já aponta para ela)
 
 ## Remover ou revisar do Foqos
@@ -36,8 +38,22 @@
       `appcast-macos.xml`, `Config/MacReleaseExportOptions.plist`)
 - [ ] Tela "Sobre / Licenças" com o aviso MIT do Foqos
 
+## Verificação das tags
+- [x] Só blocos Trégua iniciam ou encerram uma sessão (`Foqos/Utils/TreguaTag.swift`,
+      chamado em `NFCScannerUtil.handleTagData`)
+- [x] Assinatura Ed25519 de `tregua:v1:<UID>` na URI `https://tregua.social/t/v1/<assinatura>`,
+      conferida offline com a chave pública
+- [x] O app se recusa a regravar um bloco Trégua com o link de um perfil (`NFCWriter`)
+- [x] Cada leitura válida é avisada à API sem bloquear nada (`TreguaActivationReporter`)
+- [x] Testes com o mesmo vetor fixo da API (`foqosTests/TreguaTagTests.swift`)
+- [ ] Rodar os testes no Xcode (ainda não compilados)
+- [ ] Colocar a chave pública de produção em `TreguaTag.publicKeyBase64`. Enquanto
+      ela não estiver lá, builds de debug aceitam qualquer tag e builds de release
+      recusam todas.
+- [ ] Declarar no rótulo de privacidade da App Store o ID aleatório do aparelho
+      enviado à API (usado só para estatísticas, sem vínculo com a pessoa)
+
 ## Próximas etapas do produto
-- [ ] Aceitar só tags Trégua: verificar a assinatura `HMAC(chave, UID)` gravada na tag
 - [ ] Modo gravação escondido para gravar e travar lotes de tags NTAG213
 - [ ] Tradução para PT-BR
 - [ ] API em Go + SQLite (repositório separado) para registrar ativações

@@ -177,6 +177,23 @@ extension NFCWriter: NFCTagReaderSessionDelegate {
 
     let message = NFCNDEFMessage(records: [urlPayload])
 
+    // Never overwrite a Trégua block: its signature cannot be written back.
+    tag.readNDEF { existing, _ in
+      let isTreguaTag =
+        existing?.records.contains {
+          $0.wellKnownTypeURIPayload()?.absoluteString.hasPrefix(TreguaTag.prefix) == true
+        } ?? false
+      if isTreguaTag {
+        session.invalidate(errorMessage: "Este é um bloco Trégua e não pode ser regravado.")
+        return
+      }
+      self.write(message, to: tag, session: session, capacity: capacity)
+    }
+  }
+
+  private func write(
+    _ message: NFCNDEFMessage, to tag: NFCNDEFTag, session: NFCTagReaderSession, capacity: Int
+  ) {
     // Check if the message fits on the tag
     let messageSize = message.length
     if messageSize > capacity {

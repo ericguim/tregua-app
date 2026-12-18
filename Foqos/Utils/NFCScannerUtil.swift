@@ -172,6 +172,18 @@ extension NFCScannerUtil: NFCTagReaderSessionDelegate {
   }
 
   private func handleTagData(id: String, url: String?, session: NFCTagReaderSession) {
+    // Only genuine Trégua blocks can start or stop a session.
+    if let failure = TreguaTag.verify(uid: id, payload: url) {
+      if TreguaTag.acceptsUnsignedTags {
+        print("⚠️ Unsigned tag accepted (debug build without production key): \(failure)")
+      } else {
+        session.invalidate(errorMessage: "Esta tag não é um bloco Trégua.")
+        return
+      }
+    } else if let url {
+      TreguaActivationReporter.shared.report(uid: id, payload: url)
+    }
+
     let result = NFCResult(id: id, url: url, DateScanned: Date())
 
     DispatchQueue.main.async {
