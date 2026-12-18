@@ -56,4 +56,4 @@
 ## Próximas etapas do produto
 - [ ] Modo gravação escondido para gravar e travar lotes de tags NTAG213
 - [ ] Tradução para PT-BR
-- [ ] API em Go + SQLite (repositório separado) para registrar ativações
+- [x] API em Go + SQLite para registrar ativações (repositório `tregua-api`)
