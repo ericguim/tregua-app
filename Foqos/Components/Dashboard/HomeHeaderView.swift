@@ -6,10 +6,19 @@ struct HomeHeaderView: View {
   var showsSupportTitle = true
   var titleFont: Font = .largeTitle
 
+  #if DEBUG
+    @State private var showsTagWriter = false
+  #endif
+
   var body: some View {
     HStack(alignment: .center) {
       AppTitle(font: titleFont)
         .lineLimit(1)
+        #if DEBUG
+          // Hidden tag writing mode: hold the title for 3 seconds.
+          .onLongPressGesture(minimumDuration: 3) { showsTagWriter = true }
+          .sheet(isPresented: $showsTagWriter) { TreguaWriterView() }
+        #endif
       Spacer()
       HStack(spacing: 8) {
         RoundedButton(

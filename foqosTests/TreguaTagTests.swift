@@ -53,4 +53,30 @@ final class TreguaTagTests: XCTestCase {
     XCTAssertNil(TreguaTag.normalizeUID("zz"))
     XCTAssertNil(TreguaTag.normalizeUID("0102"))
   }
+
+  #if DEBUG
+    func testDebugOverrideKeyIsUsedByDefault() {
+      let saved = TreguaDevConfig.publicKeyOverride
+      defer { TreguaDevConfig.publicKeyOverride = saved }
+
+      TreguaDevConfig.publicKeyOverride = testPublicKey
+      XCTAssertTrue(TreguaTag.isConfigured)
+      XCTAssertFalse(TreguaTag.acceptsUnsignedTags)
+      XCTAssertNil(TreguaTag.verify(uid: uid, payload: payload))
+      XCTAssertEqual(TreguaTag.verify(uid: uid, payload: nil), .notTreguaTag)
+
+      TreguaDevConfig.publicKeyOverride = nil
+      XCTAssertEqual(TreguaTag.publicKeyBase64, TreguaTag.productionPublicKeyBase64)
+    }
+
+    func testDevAPIBaseURLIsTrimmed() {
+      let saved = TreguaDevConfig.apiBaseURL
+      defer { TreguaDevConfig.apiBaseURL = saved }
+
+      TreguaDevConfig.apiBaseURL = " http://mac.local:8080/ "
+      XCTAssertEqual(TreguaDevConfig.apiBaseURL, "http://mac.local:8080")
+      XCTAssertEqual(
+        TreguaActivationReporter.endpoint.absoluteString, "http://mac.local:8080/v1/activations")
+    }
+  #endif
 }

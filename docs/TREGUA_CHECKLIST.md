@@ -54,6 +54,9 @@
       enviado à API (usado só para estatísticas, sem vínculo com a pessoa)
 
 ## Próximas etapas do produto
-- [ ] Modo gravação escondido para gravar e travar lotes de tags NTAG213
+- [x] Modo gravação escondido (só em builds de debug): segure o título "Trégua" na tela
+      inicial por 3 segundos. Conecta na API, escolhe ou cria o lote, grava, confere e,
+      se pedido, trava cada tag NTAG213
+- [ ] Testar o modo gravação e o fluxo completo num iPhone com tags de verdade
 - [ ] Tradução para PT-BR
 - [x] API em Go + SQLite para registrar ativações (repositório `tregua-api`)

@@ -10,6 +10,13 @@
 	<string>AppIcon</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Usado no modo de desenvolvimento para falar com a API do Trégua rodando no seu computador.</string>
 	<key>Supported</key>
 	<false/>
 	<key>UISupportedInterfaceOrientations~ipad</key>

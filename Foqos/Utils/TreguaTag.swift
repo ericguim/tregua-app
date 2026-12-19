@@ -18,7 +18,16 @@ enum TreguaTag {
 
   /// Public key of the tag signing key, from tregua-api `GET /v1/public-key`.
   /// TODO: replace with the production key before the first TestFlight build.
-  static let publicKeyBase64 = "REPLACE_WITH_PRODUCTION_PUBLIC_KEY"
+  static let productionPublicKeyBase64 = "REPLACE_WITH_PRODUCTION_PUBLIC_KEY"
+
+  /// The key tags are checked against. Debug builds use the key of the API the
+  /// writing mode is connected to, when there is one.
+  static var publicKeyBase64: String {
+    #if DEBUG
+      if let key = TreguaDevConfig.publicKeyOverride { return key }
+    #endif
+    return productionPublicKeyBase64
+  }
 
   static var isConfigured: Bool { publicKey(from: publicKeyBase64) != nil }
 

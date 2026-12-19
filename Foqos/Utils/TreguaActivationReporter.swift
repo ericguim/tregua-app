@@ -8,7 +8,12 @@ import Foundation
 final class TreguaActivationReporter {
   static let shared = TreguaActivationReporter()
 
-  static let endpoint = URL(string: "https://api.tregua.social/v1/activations")!
+  static var endpoint: URL {
+    #if DEBUG
+      if let url = URL(string: TreguaDevConfig.apiBaseURL + "/v1/activations") { return url }
+    #endif
+    return URL(string: "https://api.tregua.social/v1/activations")!
+  }
   private static let deviceIdKey = "tregua.activation.deviceId"
 
   private let session: URLSession
