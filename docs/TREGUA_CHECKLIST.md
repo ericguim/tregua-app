@@ -46,7 +46,7 @@
 - [x] O app se recusa a regravar um bloco Trégua com o link de um perfil (`NFCWriter`)
 - [x] Cada leitura válida é avisada à API sem bloquear nada (`TreguaActivationReporter`)
 - [x] Testes com o mesmo vetor fixo da API (`foqosTests/TreguaTagTests.swift`)
-- [ ] Rodar os testes no Xcode (ainda não compilados)
+- [x] Compila no Xcode 26.6 e os 169 testes unitários passam no simulador (iPhone 17, iOS 26.5)
 - [ ] Colocar a chave pública de produção em `TreguaTag.publicKeyBase64`. Enquanto
       ela não estiver lá, builds de debug aceitam qualquer tag e builds de release
       recusam todas.
