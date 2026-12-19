@@ -127,7 +127,7 @@
 
 /* Begin PBXFileReference section */
 		8017130A2DE6C78C00B77FE1 /* FoqosDeviceMonitor.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FoqosDeviceMonitor.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		801B20952CB363A10073E9E2 /* tregua.social */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = tregua.social; sourceTree = BUILT_PRODUCTS_DIR; };
+		801B20952CB363A10073E9E2 /* foqos.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = foqos.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		801B20A62CB363A20073E9E2 /* foqosTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = foqosTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		801B20B02CB363A20073E9E2 /* foqosUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = foqosUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		803989B22CCC06D600E87F57 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
@@ -495,7 +495,7 @@
 		801B20962CB363A10073E9E2 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				801B20952CB363A10073E9E2 /* tregua.social */,
+				801B20952CB363A10073E9E2 /* foqos.app */,
 				801B20A62CB363A20073E9E2 /* foqosTests.xctest */,
 				801B20B02CB363A20073E9E2 /* foqosUITests.xctest */,
 				80FF388D2D80DB540032BC5E /* FoqosWidgetExtension.appex */,
@@ -607,7 +607,7 @@
 				80F674AA2D6185510056977F /* CodeScanner */,
 			);
 			productName = foqos;
-			productReference = 801B20952CB363A10073E9E2 /* tregua.social */;
+			productReference = 801B20952CB363A10073E9E2 /* foqos.app */;
 			productType = "com.apple.product-type.application";
 		};
 		801B20A52CB363A20073E9E2 /* foqosTests */ = {
@@ -1368,7 +1368,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/tregua.social/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/foqos";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/foqos.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/foqos";
 				XROS_DEPLOYMENT_TARGET = 2.0;
 			};
 			name = Debug;
@@ -1392,7 +1392,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/tregua.social/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/foqos";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/foqos.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/foqos";
 				XROS_DEPLOYMENT_TARGET = 2.0;
 			};
 			name = Release;
