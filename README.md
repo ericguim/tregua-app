@@ -1,6 +1,6 @@
 # Trégua
 
-App para iPhone que bloqueia apps até você encostar o bloco Trégua (tag NFC) no celular.
+App para iPhone que bloqueia apps até você encostar o seixo Trégua (tag NFC) no celular.
 
 Site: [tregua.social](https://tregua.social)
 

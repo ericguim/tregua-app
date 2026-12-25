@@ -8,8 +8,8 @@ struct HelpView: View {
 
   private let steps = [
     "Crie um perfil e escolha os apps que quer bloquear.",
-    "Encoste o topo do iPhone no bloco Trégua para começar.",
-    "Para liberar os apps, volte até o bloco e encoste de novo.",
+    "Encoste o topo do iPhone no seixo Trégua para começar.",
+    "Para liberar os apps, volte até o seixo e encoste de novo.",
   ]
 
   var body: some View {
@@ -29,7 +29,7 @@ struct HelpView: View {
             Label("Compartilhar o Trégua", systemImage: "square.and.arrow.up")
           }
         } footer: {
-          Text("Perdeu o bloco? Use o desbloqueio de emergência na tela da sessão ativa.")
+          Text("Perdeu o seixo? Use o desbloqueio de emergência na tela da sessão ativa.")
         }
       }
       .navigationTitle("Ajuda")

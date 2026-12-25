@@ -61,7 +61,7 @@ struct StrictNFCWriteWarningView: View {
 
   private var strictModeWarning: Text {
     let baseText = Text(
-      "Você já usa um bloco como desbloqueio físico de \(profileName). "
+      "Você já usa um seixo como desbloqueio físico de \(profileName). "
     )
 
     return baseText

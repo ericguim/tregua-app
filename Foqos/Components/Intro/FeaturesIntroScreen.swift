@@ -9,15 +9,15 @@ struct FeaturesIntroScreen: View {
   let features = [
     Feature(
       imageName: "NFCStickerLogo",
-      title: "Bloco Trégua",
+      title: "Seixo Trégua",
       description:
-        "Encoste o iPhone no seu bloco Trégua para começar ou encerrar uma sessão na hora."
+        "Encoste o iPhone no seu seixo Trégua para começar ou encerrar uma sessão na hora."
     ),
     Feature(
       imageName: "QRStickerLogo",
       title: "QR codes",
       description:
-        "Ainda não tem um bloco? Use um QR code para controlar suas sessões. Até o código de barras de um livro serve."
+        "Ainda não tem um seixo? Use um QR code para controlar suas sessões. Até o código de barras de um livro serve."
     ),
     Feature(
       imageName: "TimerSticker",

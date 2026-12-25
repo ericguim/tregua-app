@@ -4,9 +4,9 @@ import SwiftUI
 final class NFCSoftUnblockBlockingStrategy: BlockingStrategy {
   static var id: String = SoftUnblockSessionLifecycleHandler.nfcStrategyId
 
-  var name: String = "Acesso temporário + bloco"
+  var name: String = "Acesso temporário + seixo"
   var description: String =
-    "Bloqueia os apps, mas permite algumas aberturas rápidas quando você precisar. Encoste no bloco para encerrar a sessão."
+    "Bloqueia os apps, mas permite algumas aberturas rápidas quando você precisar. Encoste no seixo para encerrar a sessão."
   var color: Color = .purple
   var pickerCategory: BlockingStrategyPickerCategory = .forever
 
@@ -97,7 +97,7 @@ final class NFCSoftUnblockBlockingStrategy: BlockingStrategy {
         && !session.blockedProfile.canUnblock(withCode: code, type: .nfc)
       {
         self.onErrorMessage?(
-          "Este bloco não encerra este perfil."
+          "Este seixo não encerra este perfil."
         )
         return
       }

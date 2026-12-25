@@ -28,7 +28,7 @@
       Universal Links (`applinks:tregua.social`), incluindo os caminhos `/profile/*` e
       `/t/*`. Sem ele o app funciona, mas os links abrem no Safari em vez do app.
 - [ ] Página em `https://tregua.social/t/` que mande para a App Store: é onde cai quem
-      encosta o bloco sem ter o app
+      encosta o seixo sem ter o app
 - [ ] Página de ajuda em `https://tregua.social/support.html` (o app já aponta para ela)
 
 ## Remover ou revisar do Foqos
@@ -39,11 +39,11 @@
 - [ ] Tela "Sobre / Licenças" com o aviso MIT do Foqos
 
 ## Verificação das tags
-- [x] Só blocos Trégua iniciam ou encerram uma sessão (`Foqos/Utils/TreguaTag.swift`,
+- [x] Só seixos Trégua iniciam ou encerram uma sessão (`Foqos/Utils/TreguaTag.swift`,
       chamado em `NFCScannerUtil.handleTagData`)
 - [x] Assinatura Ed25519 de `tregua:v1:<UID>` na URI `https://tregua.social/t/v1/<assinatura>`,
       conferida offline com a chave pública
-- [x] O app se recusa a regravar um bloco Trégua com o link de um perfil (`NFCWriter`)
+- [x] O app se recusa a regravar um seixo Trégua com o link de um perfil (`NFCWriter`)
 - [x] Cada leitura válida é avisada à API sem bloquear nada (`TreguaActivationReporter`)
 - [x] Testes com o mesmo vetor fixo da API (`foqosTests/TreguaTagTests.swift`)
 - [x] Compila no Xcode 26.6 e os 169 testes unitários passam no simulador (iPhone 17, iOS 26.5)

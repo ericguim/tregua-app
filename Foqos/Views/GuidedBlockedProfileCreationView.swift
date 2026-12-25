@@ -86,8 +86,8 @@ private enum GuidedProfileStep: Int, CaseIterable, Identifiable {
         "Adicione sites específicos e escolha como eles são bloqueados no Safari."
     case .strictUnlocks:
       return
-        "Alguns modos aceitam qualquer bloco Trégua, QR code ou código de barras. "
-        + "Aqui você exige um bloco ou código específico. Pode adicionar mais de um."
+        "Alguns modos aceitam qualquer seixo Trégua, QR code ou código de barras. "
+        + "Aqui você exige um seixo ou código específico. Pode adicionar mais de um."
     case .schedule:
       return "O horário inicia este perfil sozinho nos dias escolhidos."
     case .breaks:

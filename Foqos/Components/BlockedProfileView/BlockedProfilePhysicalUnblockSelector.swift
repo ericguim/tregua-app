@@ -31,13 +31,13 @@ struct BlockedProfilePhysicalUnblockSelector: View {
     VStack(alignment: .leading, spacing: 12) {
       HStack(alignment: .top, spacing: 12) {
         physicalUnblockColumn(
-          title: "Bloco Trégua",
-          description: "Adicione os blocos Trégua que podem desbloquear este perfil durante a sessão.",
+          title: "Seixo Trégua",
+          description: "Adicione os seixos Trégua que podem desbloquear este perfil durante a sessão.",
           systemImage: "wave.3.right.circle.fill",
           assetImage: "NFCStickerLogo",
           items: nfcItems,
           emptyButtonTitle: "Definir",
-          addButtonTitle: "Adicionar bloco",
+          addButtonTitle: "Adicionar seixo",
           onAdd: addNFCTag
         )
 

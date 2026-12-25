@@ -4,9 +4,9 @@ import SwiftUI
 class NFCPauseTimerBlockingStrategy: BlockingStrategy {
   static var id: String = "NFCPauseTimerBlockingStrategy"
 
-  var name: String = "Bloco + pausa com tempo"
+  var name: String = "Seixo + pausa com tempo"
   var description: String =
-    "Escolha quanto dura a pausa. Encoste no bloco uma vez para pausar e de novo, durante a pausa, para parar de vez."
+    "Escolha quanto dura a pausa. Encoste no seixo uma vez para pausar e de novo, durante a pausa, para parar de vez."
   var color: Color = .orange
   var pickerCategory: BlockingStrategyPickerCategory = .forever
 
@@ -95,7 +95,7 @@ class NFCPauseTimerBlockingStrategy: BlockingStrategy {
         && !session.blockedProfile.canUnblock(withCode: tagId, type: .nfc)
       {
         self.onErrorMessage?(
-          "Este bloco não pode desbloquear este perfil. O perfil só aceita os blocos escolhidos em Desbloqueios físicos."
+          "Este seixo não pode desbloquear este perfil. O perfil só aceita os seixos escolhidos em Desbloqueios físicos."
         )
         return
       }

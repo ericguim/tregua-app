@@ -184,7 +184,7 @@ extension NFCWriter: NFCTagReaderSessionDelegate {
           $0.wellKnownTypeURIPayload()?.absoluteString.hasPrefix(TreguaTag.prefix) == true
         } ?? false
       if isTreguaTag {
-        session.invalidate(errorMessage: "Este é um bloco Trégua e não pode ser regravado.")
+        session.invalidate(errorMessage: "Este é um seixo Trégua e não pode ser regravado.")
         return
       }
       self.write(message, to: tag, session: session, capacity: capacity)

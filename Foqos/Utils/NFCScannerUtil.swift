@@ -26,7 +26,7 @@ class NFCScannerUtil: NSObject {
       delegate: self,
       queue: nil
     )
-    nfcSession?.alertMessage = "Aproxime o iPhone do bloco Trégua para usar " + profileName
+    nfcSession?.alertMessage = "Aproxime o iPhone do seixo Trégua para usar " + profileName
     nfcSession?.begin()
   }
 
@@ -177,7 +177,7 @@ extension NFCScannerUtil: NFCTagReaderSessionDelegate {
       if TreguaTag.acceptsUnsignedTags {
         print("⚠️ Unsigned tag accepted (debug build without production key): \(failure)")
       } else {
-        session.invalidate(errorMessage: "Esta tag não é um bloco Trégua.")
+        session.invalidate(errorMessage: "Esta tag não é um seixo Trégua.")
         return
       }
     } else if let url {

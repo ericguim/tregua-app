@@ -1268,7 +1268,7 @@
 				INFOPLIST_FILE = foqos/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Trégua";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-				INFOPLIST_KEY_NFCReaderUsageDescription = "O Trégua usa NFC para ler o seu bloco e iniciar ou encerrar o bloqueio.";
+				INFOPLIST_KEY_NFCReaderUsageDescription = "O Trégua usa NFC para ler o seu seixo e iniciar ou encerrar o bloqueio.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "O Trégua usa a câmera para ler QR codes e códigos de barras que iniciam ou encerram o bloqueio.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
@@ -1316,7 +1316,7 @@
 				INFOPLIST_FILE = foqos/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Trégua";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-				INFOPLIST_KEY_NFCReaderUsageDescription = "O Trégua usa NFC para ler o seu bloco e iniciar ou encerrar o bloqueio.";
+				INFOPLIST_KEY_NFCReaderUsageDescription = "O Trégua usa NFC para ler o seu seixo e iniciar ou encerrar o bloqueio.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "O Trégua usa a câmera para ler QR codes e códigos de barras que iniciam ou encerram o bloqueio.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;

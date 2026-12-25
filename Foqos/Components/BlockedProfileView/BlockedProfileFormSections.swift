@@ -470,7 +470,7 @@ struct BlockedProfileSessionSafeguardsFields: View {
     } message: {
       Text(
         "Sem o desbloqueio de emergência, você perde a forma reserva de encerrar a sessão. "
-          + "Se o bloco ou código exigido for perdido, quebrar ou não estiver por perto, "
+          + "Se o seixo ou código exigido for perdido, quebrar ou não estiver por perto, "
           + "talvez você não consiga encerrar a sessão e fique sem acesso a apps e "
           + "recursos deste iPhone."
       )

@@ -4,9 +4,9 @@ import SwiftUI
 class NFCTimerBlockingStrategy: BlockingStrategy {
   static var id: String = "NFCTimerBlockingStrategy"
 
-  var name: String = "Tempo + bloco"
+  var name: String = "Tempo + seixo"
   var description: String =
-    "Escolha quanto dura o bloqueio. Para parar antes, encoste em qualquer bloco Trégua. Use Desbloqueios físicos para aceitar só os blocos que você escolher."
+    "Escolha quanto dura o bloqueio. Para parar antes, encoste em qualquer seixo Trégua. Use Desbloqueios físicos para aceitar só os seixos que você escolher."
   var color: Color = .mint
   var pickerCategory: BlockingStrategyPickerCategory = .timers
 
@@ -87,7 +87,7 @@ class NFCTimerBlockingStrategy: BlockingStrategy {
         && !session.blockedProfile.canUnblock(withCode: tag, type: .nfc)
       {
         self.onErrorMessage?(
-          "Este bloco não pode desbloquear este perfil. O perfil só aceita os blocos escolhidos em Desbloqueios físicos."
+          "Este seixo não pode desbloquear este perfil. O perfil só aceita os seixos escolhidos em Desbloqueios físicos."
         )
         return
       }

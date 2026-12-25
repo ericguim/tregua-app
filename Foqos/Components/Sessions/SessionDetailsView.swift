@@ -40,7 +40,7 @@ private struct SessionInfoSection: View {
 
   var body: some View {
     Section("Informações da sessão") {
-      InfoRow(label: "Bloco ou código", value: session.tag)
+      InfoRow(label: "Seixo ou código", value: session.tag)
       InfoRow(label: "Perfil", value: session.blockedProfile.name)
       InfoRow(label: "Início automático", value: session.forceStarted ? "Sim" : "Não")
     }
