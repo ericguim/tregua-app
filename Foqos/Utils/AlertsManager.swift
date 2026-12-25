@@ -18,7 +18,7 @@ class AlertsManager: ObservableObject {
       updatedAlerts.append(
         HomeAlert(
           type: .screenTimeAccess,
-          title: "Acesso ao Tempo de Uso necessário",
+          title: "Libere o Tempo de Uso",
           message: "O bloqueio fica parado até o acesso voltar.",
           detailMessage:
             "O Trégua precisa de acesso ao Tempo de Uso para bloquear apps e sites. Libere o acesso para voltar a bloquear.",
