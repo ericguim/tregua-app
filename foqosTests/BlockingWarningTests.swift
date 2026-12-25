@@ -166,7 +166,7 @@ final class BlockingWarningTests: ModelRegressionTestCase {
         "\(SoftUnblockGrantScheduler.activityId):\(grant.profileId)|\(session.id)|\(grant.id)")
     XCTAssertEqual(
       DeviceActivityMonitorExtension.endingAccess(for: activity, session: session, at: date),
-      "Temporary Access")
+      "Acesso temporário")
     XCTAssertNil(
       DeviceActivityMonitorExtension.endingAccess(
         for: activity, session: session, at: grant.expiresAt))
