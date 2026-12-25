@@ -9,13 +9,13 @@ struct ChartConfigurationSheet: View {
   var body: some View {
     NavigationStack {
       List {
-        Section("Visibility") {
-          Toggle("Show Chart", isOn: $showHabitTracker)
+        Section("Exibição") {
+          Toggle("Mostrar gráfico", isOn: $showHabitTracker)
             .tint(themeManager.themeColor)
         }
         .listRowInsets(EdgeInsets(top: 12, leading: 16, bottom: 12, trailing: 16))
 
-        Section("Chart Type") {
+        Section("Tipo de gráfico") {
           ForEach(HabitChartType.allCases, id: \.self) { type in
             Button {
               chartType = type
@@ -64,7 +64,7 @@ struct ChartConfigurationSheet: View {
           }
         }
       }
-      .navigationTitle("Manage chart")
+      .navigationTitle("Ajustar gráfico")
       .navigationBarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .topBarTrailing) {

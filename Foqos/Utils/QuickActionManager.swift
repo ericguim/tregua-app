@@ -34,7 +34,7 @@ final class QuickActionManager: ObservableObject {
     UIApplication.shared.shortcutItems = profiles.prefix(Self.maxShortcutItems).map { profile in
       UIApplicationShortcutItem(
         type: Self.startProfileActionType,
-        localizedTitle: "Start \(profile.name)",
+        localizedTitle: "Iniciar \(profile.name)",
         localizedSubtitle: nil,
         icon: UIApplicationShortcutIcon(type: .play),
         userInfo: [Self.profileIdUserInfoKey: profile.id.uuidString as NSString]

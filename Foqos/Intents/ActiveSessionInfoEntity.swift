@@ -5,12 +5,12 @@ import SwiftData
 struct ActiveSessionInfoEntity: AppEntity, Identifiable {
   var id: String
 
-  @Property(title: "Profile Name") var profileName: String
-  @Property(title: "Started At") var startedAt: Date
-  @Property(title: "Ends At") var endsAt: Date?
+  @Property(title: "Nome do perfil") var profileName: String
+  @Property(title: "Início") var startedAt: Date
+  @Property(title: "Término") var endsAt: Date?
 
   static var typeDisplayRepresentation = TypeDisplayRepresentation(
-    name: "Active Session Info"
+    name: "Informações da sessão ativa"
   )
 
   static var defaultQuery = ActiveSessionInfoQuery()

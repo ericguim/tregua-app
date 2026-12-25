@@ -150,17 +150,17 @@ struct LabeledCodeScannerView: View {
             Image(systemName: "camera.fill")
               .font(.system(size: 30))
 
-            Text("Camera Access Required")
+            Text("Acesso à câmera necessário")
               .font(.headline)
 
-            Text("To scan QR codes, you need to grant camera access to Trégua.")
+            Text("Para ler QR codes, permita que o Trégua use a câmera.")
               .font(.subheadline)
               .multilineTextAlignment(.center)
               .foregroundColor(.secondary)
               .padding(.horizontal)
 
             ActionButton(
-              title: "Open Settings",
+              title: "Abrir Ajustes",
               backgroundColor: .red,
               iconName: "gearshape.fill"
             ) {
@@ -173,13 +173,13 @@ struct LabeledCodeScannerView: View {
           .frame(maxWidth: .infinity)
           .padding(.vertical, 30)
         } else {
-          Text("Error: \(errorMessage ?? "Unknown error")")
+          Text("Erro: \(errorMessage ?? "Erro desconhecido")")
             .foregroundColor(.red)
             .padding()
         }
       } else {
 
-        Text("Scanner Paused or Not Available")
+        Text("Leitor pausado ou indisponível")
           .foregroundColor(.secondary)
           .padding()
       }
@@ -213,9 +213,9 @@ struct LabeledCodeScannerView: View {
             .clipShape(Circle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Camera zoom")
+        .accessibilityLabel("Zoom da câmera")
         .accessibilityValue(camera.formattedZoomFactor(camera.zoomFactor))
-        .accessibilityHint("Cycles through the available zoom levels")
+        .accessibilityHint("Alterna entre os níveis de zoom")
       }
 
       Spacer()
@@ -230,7 +230,7 @@ struct LabeledCodeScannerView: View {
           .clipShape(Circle())
       }
       .buttonStyle(.plain)
-      .accessibilityLabel(isTorchOn ? "Turn flashlight off" : "Turn flashlight on")
+      .accessibilityLabel(isTorchOn ? "Desligar lanterna" : "Ligar lanterna")
     }
     .foregroundStyle(.white)
     .frame(maxWidth: .infinity)

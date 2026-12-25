@@ -4,9 +4,9 @@ import SwiftUI
 final class QRSoftUnblockBlockingStrategy: BlockingStrategy {
   static var id: String = SoftUnblockSessionLifecycleHandler.qrStrategyId
 
-  var name: String = "Temporary Access + QR"
+  var name: String = "Acesso temporário + QR code"
   var description: String =
-    "Block your apps, but allow a few short opens when you need them. Scan a QR code or barcode to stop the session."
+    "Bloqueia os apps, mas permite algumas aberturas rápidas quando você precisar. Escaneie um QR code ou código de barras para encerrar a sessão."
   var color: Color = .purple
   var pickerCategory: BlockingStrategyPickerCategory = .forever
 
@@ -44,7 +44,7 @@ final class QRSoftUnblockBlockingStrategy: BlockingStrategy {
       initialConfiguration: SoftUnblockStrategyData.decode(profile.strategyData),
       onStart: { configuration in
         guard let data = SoftUnblockStrategyData.encode(configuration) else {
-          self.onErrorMessage?("Failed to save the temporary access settings.")
+          self.onErrorMessage?("Não foi possível salvar os ajustes de acesso temporário.")
           return
         }
 
@@ -54,7 +54,7 @@ final class QRSoftUnblockBlockingStrategy: BlockingStrategy {
         do {
           try context.save()
         } catch {
-          self.onErrorMessage?("Failed to save the temporary access settings.")
+          self.onErrorMessage?("Não foi possível salvar os ajustes de acesso temporário.")
           return
         }
 
@@ -90,8 +90,8 @@ final class QRSoftUnblockBlockingStrategy: BlockingStrategy {
     session: BlockedProfileSession
   ) -> (any View)? {
     LabeledCodeScannerView(
-      heading: "Scan to stop",
-      subtitle: "Point your camera at a QR code or barcode to stop this profile."
+      heading: "Escaneie para encerrar",
+      subtitle: "Aponte a câmera para um QR code ou código de barras para encerrar o perfil."
     ) { result in
       switch result {
       case .success(let result):
@@ -101,7 +101,7 @@ final class QRSoftUnblockBlockingStrategy: BlockingStrategy {
           && !session.blockedProfile.canUnblock(withCode: code, type: .qrCode)
         {
           self.onErrorMessage?(
-            "This QR code or barcode can't stop this profile."
+            "Este código não encerra este perfil."
           )
           return
         }
@@ -119,7 +119,7 @@ final class QRSoftUnblockBlockingStrategy: BlockingStrategy {
     do {
       try context.save()
     } catch {
-      onErrorMessage?("Failed to save the completed session.")
+      onErrorMessage?("Não foi possível salvar a sessão concluída.")
     }
 
     appBlocker.deactivateRestrictions()

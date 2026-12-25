@@ -106,7 +106,7 @@ class MonthlyInsightsUtil: ObservableObject {
     )
 
     var dayAggregates: [MonthlyDayAggregate] = []
-    let dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+    let dayNames = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"]
 
     for dayOffset in 0..<daysInMonth {
       guard let currentDay = calendar.date(byAdding: .day, value: dayOffset, to: monthStart) else {

@@ -10,17 +10,17 @@ enum ProfilePasswordMode: String, Identifiable {
 
   var title: String {
     switch self {
-    case .setup: return "Protect Your Profile"
-    case .unlock: return "A Little Help from a Friend"
-    case .change: return "Choose a New Password"
+    case .setup: return "Proteja seu perfil"
+    case .unlock: return "Uma ajudinha de alguém"
+    case .change: return "Escolha uma nova senha"
     }
   }
 
   var buttonTitle: String {
     switch self {
-    case .setup: return "Protect Profile"
-    case .unlock: return "Unlock Profile"
-    case .change: return "Update Password"
+    case .setup: return "Proteger perfil"
+    case .unlock: return "Desbloquear perfil"
+    case .change: return "Atualizar senha"
     }
   }
 }
@@ -117,14 +117,14 @@ struct ProfilePasswordView: View {
         }
       }
       .scrollDismissesKeyboard(.interactively)
-      .navigationTitle(isUnlocking ? "Unlock Profile" : "Profile Password")
+      .navigationTitle(isUnlocking ? "Desbloquear perfil" : "Senha do perfil")
       .navigationBarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
           Button(action: { dismiss() }) {
             Image(systemName: "xmark")
           }
-          .accessibilityLabel("Cancel")
+          .accessibilityLabel("Cancelar")
         }
 
       }
@@ -148,22 +148,22 @@ struct ProfilePasswordView: View {
 
   private var description: String {
     if isUnlocking {
-      return "Enter the password for \(profile.name) to make changes. Your trusted person can help."
+      return "Digite a senha de \(profile.name) para fazer mudanças. Sua pessoa de confiança pode ajudar."
     }
     return
-      "Let someone you trust choose a password for \(profile.name). You’ll need it to edit, duplicate, or delete this profile."
+      "Peça a alguém de confiança para escolher uma senha para \(profile.name). Ela será pedida para editar, duplicar ou apagar o perfil."
   }
 
   private var protectionNote: String {
     isUnlocking
-      ? "Your profile locks again when you close the editor or leave the app."
-      : "There’s no password recovery. Make sure someone you trust keeps it safe."
+      ? "O perfil volta a ficar bloqueado quando você fecha o editor ou sai do app."
+      : "Não dá para recuperar a senha. Garanta que alguém de confiança a guarde."
   }
 
   private var passwordFields: some View {
     Group {
       Section {
-        SecureField("Password", text: $password)
+        SecureField("Senha", text: $password)
           .textContentType(.none)
           .textInputAutocapitalization(.never)
           .autocorrectionDisabled()
@@ -174,9 +174,9 @@ struct ProfilePasswordView: View {
           }
           .accessibilityIdentifier("profilePassword")
       } header: {
-        Text(isUnlocking ? "Password" : "Choose a password")
+        Text(isUnlocking ? "Senha" : "Escolha uma senha")
       } footer: {
-        Text("\(password.count)/\(ProfileLockUtil.maximumPasswordLength) characters")
+        Text("\(password.count)/\(ProfileLockUtil.maximumPasswordLength) caracteres")
           .font(.caption)
           .foregroundStyle(
             password.count > ProfileLockUtil.maximumPasswordLength ? .red : .secondary)
@@ -184,7 +184,7 @@ struct ProfilePasswordView: View {
 
       if !isUnlocking {
         Section {
-          SecureField("Enter it again", text: $confirmation)
+          SecureField("Digite de novo", text: $confirmation)
             .textContentType(.none)
             .textInputAutocapitalization(.never)
             .autocorrectionDisabled()
@@ -193,10 +193,10 @@ struct ProfilePasswordView: View {
             .onSubmit { submit() }
             .accessibilityIdentifier("profilePasswordConfirmation")
         } header: {
-          Text("Confirm password")
+          Text("Confirmar senha")
         } footer: {
           if !confirmation.isEmpty && password != confirmation {
-            Text("Passwords don’t match yet.")
+            Text("As senhas ainda não são iguais.")
               .font(.caption)
               .foregroundStyle(.secondary)
           }

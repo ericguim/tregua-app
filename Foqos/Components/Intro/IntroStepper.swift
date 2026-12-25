@@ -17,7 +17,7 @@ struct IntroStepper: View {
     totalSteps: Int,
     onNext: @escaping () -> Void,
     onBack: @escaping () -> Void,
-    nextButtonTitle: String = "Next",
+    nextButtonTitle: String = "Avançar",
     showBackButton: Bool = true
   ) {
     self.currentStep = currentStep
@@ -38,7 +38,7 @@ struct IntroStepper: View {
             HStack {
               Image(systemName: "chevron.left")
                 .font(.system(size: 14, weight: .semibold))
-              Text("Back")
+              Text("Voltar")
                 .font(.system(size: 16, weight: .semibold))
             }
             .foregroundColor(.primary)

@@ -25,7 +25,7 @@ enum NotificationResult {
 class TimersUtil {
   // Constants for background task identifiers
   static let backgroundProcessingTaskIdentifier =
-    "com.foqos.backgroundprocessing"
+    "social.tregua.app.backgroundprocessing"
   static let backgroundTaskUserDefaultsKey = "com.foqos.backgroundtasks"
 
   private var backgroundTasks: [String: [String: Any]] {

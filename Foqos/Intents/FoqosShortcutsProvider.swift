@@ -5,65 +5,65 @@ struct FoqosShortcutsProvider: AppShortcutsProvider {
     AppShortcut(
       intent: StartProfileIntent(),
       phrases: [
-        "Start a profile in \(.applicationName)",
-        "Start \(\.$profile) in \(.applicationName)",
-        "Start blocking with \(.applicationName)",
+        "Iniciar um perfil no \(.applicationName)",
+        "Iniciar \(\.$profile) no \(.applicationName)",
+        "Começar a bloquear com \(.applicationName)",
       ],
-      shortTitle: "Start Profile",
+      shortTitle: "Iniciar perfil",
       systemImageName: "play.circle"
     )
     AppShortcut(
       intent: StopActiveSessionIntent(),
       phrases: [
-        "Stop my session in \(.applicationName)",
-        "Stop blocking with \(.applicationName)",
+        "Encerrar minha sessão no \(.applicationName)",
+        "Parar de bloquear com \(.applicationName)",
       ],
-      shortTitle: "Stop Session",
+      shortTitle: "Encerrar sessão",
       systemImageName: "stop.circle"
     )
     AppShortcut(
       intent: PauseActiveSessionIntent(),
       phrases: [
-        "Pause my session in \(.applicationName)",
-        "Pause blocking with \(.applicationName)",
+        "Pausar minha sessão no \(.applicationName)",
+        "Pausar o bloqueio com \(.applicationName)",
       ],
-      shortTitle: "Pause Session",
+      shortTitle: "Pausar sessão",
       systemImageName: "pause.circle"
     )
     AppShortcut(
       intent: StartBreakIntent(),
       phrases: [
-        "Start a break in \(.applicationName)",
-        "Take a break with \(.applicationName)",
+        "Começar um intervalo no \(.applicationName)",
+        "Fazer um intervalo com \(.applicationName)",
       ],
-      shortTitle: "Start Break",
+      shortTitle: "Iniciar intervalo",
       systemImageName: "cup.and.saucer"
     )
     AppShortcut(
       intent: EndBreakIntent(),
       phrases: [
-        "End my break in \(.applicationName)",
-        "Stop my break in \(.applicationName)",
+        "Encerrar meu intervalo no \(.applicationName)",
+        "Parar meu intervalo no \(.applicationName)",
       ],
-      shortTitle: "End Break",
+      shortTitle: "Encerrar intervalo",
       systemImageName: "play.circle"
     )
     AppShortcut(
       intent: CheckSessionActiveIntent(),
       phrases: [
-        "Am I blocking apps with \(.applicationName)",
-        "Is my session active in \(.applicationName)",
+        "Estou bloqueando apps com \(.applicationName)",
+        "Minha sessão está ativa no \(.applicationName)",
       ],
-      shortTitle: "Check Session",
+      shortTitle: "Verificar sessão",
       systemImageName: "checkmark.circle"
     )
     AppShortcut(
       intent: GetActiveSessionInfoIntent(),
       phrases: [
-        "What profile is active in \(.applicationName)",
-        "Get my session info in \(.applicationName)",
+        "Qual perfil está ativo no \(.applicationName)",
+        "Ver minha sessão no \(.applicationName)",
       ],
-      shortTitle: "Session Info",
+      shortTitle: "Informações da sessão",
       systemImageName: "info.circle"
     )
   }

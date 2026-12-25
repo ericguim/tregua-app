@@ -23,8 +23,8 @@ class PhysicalReader {
     onFailure: @escaping (String) -> Void
   ) -> some View {
     return LabeledCodeScannerView(
-      heading: "Scan to set",
-      subtitle: "Point your camera at a QR/Barcode code to set a physical unblock."
+      heading: "Escaneie para definir",
+      subtitle: "Aponte a câmera para um QR code ou código de barras para usá-lo como desbloqueio físico."
     ) { result in
       switch result {
       case .success(let scanResult):

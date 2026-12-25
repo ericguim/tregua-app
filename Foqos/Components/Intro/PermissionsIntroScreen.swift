@@ -10,7 +10,7 @@ struct PermissionsIntroScreen: View {
   var body: some View {
     VStack(spacing: 0) {
       // Header
-      Text("One Last Step")
+      Text("Só falta um passo")
         .font(.system(size: 34, weight: .bold))
         .foregroundColor(.primary)
         .multilineTextAlignment(.center)
@@ -63,7 +63,7 @@ struct PermissionsIntroScreen: View {
       // Message text
       VStack(spacing: 16) {
         Text(
-          "Trégua needs Screen Time access to block your chosen apps and websites during focus sessions."
+          "O Trégua precisa de acesso ao Tempo de Uso para bloquear os apps e sites que você escolher."
         )
         .font(.system(size: 15))
         .foregroundColor(.primary)
@@ -71,7 +71,7 @@ struct PermissionsIntroScreen: View {
         .lineSpacing(4)
 
         Text(
-          "Your trust matters. Trégua is built on [Foqos](https://github.com/foqos-community/foqos), an open-source project, so you can see exactly how blocking works. No account required. No tracking."
+          "Você não precisa criar conta, e o Trégua não sabe quais apps você bloqueia: essa escolha nunca sai do seu iPhone."
         )
         .font(.system(size: 16))
         .foregroundColor(.secondary)

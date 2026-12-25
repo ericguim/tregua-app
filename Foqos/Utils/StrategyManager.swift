@@ -69,11 +69,11 @@ class StrategyManager: ObservableObject {
   }
 
   func defaultReminderMessage(forProfile profile: BlockedProfiles?) -> String {
-    let baseMessage = "Get back to productivity"
+    let baseMessage = "Hora de voltar ao que importa"
     guard let profile else {
       return baseMessage
     }
-    return baseMessage + " by enabling \(profile.name)"
+    return baseMessage + ": ative \(profile.name)"
   }
 
   func loadActiveSession(context: ModelContext) {
@@ -125,7 +125,7 @@ class StrategyManager: ObservableObject {
     guard let expiredSession = activeSession,
       SessionTimeCalculator.isCountdownExpired(for: expiredSession)
     else {
-      errorMessage = "The session can only be reset after its timer reaches zero."
+      errorMessage = "A sessão só pode ser reiniciada quando o tempo chegar a zero."
       return
     }
 
@@ -147,7 +147,7 @@ class StrategyManager: ObservableObject {
     do {
       try context.save()
     } catch {
-      errorMessage = "The session was reset, but its history could not be saved."
+      errorMessage = "A sessão foi reiniciada, mas o histórico não pôde ser salvo."
     }
 
     SharedData.flushActiveSession()
@@ -193,7 +193,7 @@ class StrategyManager: ObservableObject {
     context: ModelContext
   ) {
     guard let profileUUID = UUID(uuidString: profileId) else {
-      self.errorMessage = "failed to parse profile in tag"
+      self.errorMessage = "Não foi possível ler o perfil gravado na tag"
       return
     }
 
@@ -205,7 +205,7 @@ class StrategyManager: ObservableObject {
         )
       else {
         self.errorMessage =
-          "Failed to find a profile stored locally that matches the tag"
+          "Nenhum perfil deste iPhone corresponde à tag"
         return
       }
 
@@ -248,7 +248,7 @@ class StrategyManager: ObservableObject {
         )
       }
     } catch {
-      self.errorMessage = "Something went wrong fetching profile"
+      self.errorMessage = "Algo deu errado ao buscar o perfil"
     }
   }
 
@@ -265,7 +265,7 @@ class StrategyManager: ObservableObject {
         )
       else {
         self.errorMessage =
-          "Failed to find a profile stored locally that matches the tag"
+          "Nenhum perfil deste iPhone corresponde à tag"
         return
       }
 
@@ -278,7 +278,7 @@ class StrategyManager: ObservableObject {
 
       if let duration = durationInMinutes {
         if duration < 15 || duration > 1440 {
-          self.errorMessage = "Duration must be between 15 and 1440 minutes"
+          self.errorMessage = "A duração precisa ficar entre 15 e 1440 minutos"
           return
         }
 
@@ -307,7 +307,7 @@ class StrategyManager: ObservableObject {
         )
       }
     } catch {
-      self.errorMessage = "Something went wrong fetching profile"
+      self.errorMessage = "Algo deu errado ao buscar o perfil"
     }
   }
 
@@ -344,7 +344,7 @@ class StrategyManager: ObservableObject {
     try context.save()
     let isNowActive = getActiveSession(context: context)?.blockedProfile.id == profileID
     guard isNowActive == isActive else {
-      throw FoqosControlError.actionFailed("Trégua could not update the profile. Try again.")
+      throw FoqosControlError.actionFailed("O Trégua não conseguiu atualizar o perfil. Tente de novo.")
     }
   }
 
@@ -418,7 +418,7 @@ class StrategyManager: ObservableObject {
         )
       else {
         self.errorMessage =
-          "Failed to find a profile stored locally that matches the tag"
+          "Nenhum perfil deste iPhone corresponde à tag"
         return
       }
 
@@ -456,7 +456,7 @@ class StrategyManager: ObservableObject {
         session: localActiveSession
       )
     } catch {
-      self.errorMessage = "Something went wrong fetching profile"
+      self.errorMessage = "Algo deu errado ao buscar o perfil"
     }
   }
 
@@ -851,7 +851,7 @@ class StrategyManager: ObservableObject {
       return true
     }
     errorMessage =
-      "You can stop this session at \(unlockTime.formatted(date: .omitted, time: .shortened))."
+      "Você pode encerrar esta sessão às \(unlockTime.formatted(date: .omitted, time: .shortened))."
     return false
   }
 
@@ -864,7 +864,7 @@ class StrategyManager: ObservableObject {
     let message = profile.customReminderMessage ?? defaultReminderMessage(forProfile: profile)
     timersUtil
       .scheduleNotification(
-        title: profileName + " time!",
+        title: "Hora de \(profileName)",
         message: message,
         seconds: TimeInterval(reminderTimeInSeconds)
       )

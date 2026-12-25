@@ -7,7 +7,7 @@ struct HomeDashboardView: View {
   let profiles: [BlockedProfiles]
   let sessions: [BlockedProfileSession]
   let alerts: [HomeAlert]
-  let onSupportTapped: () -> Void
+  let onHelpTapped: () -> Void
   let onSettingsTapped: () -> Void
   let onAlertTapped: (HomeAlert) -> Void
   let onGuidedCreationTapped: () -> Void
@@ -42,9 +42,9 @@ struct HomeDashboardView: View {
     ScrollView(showsIndicators: false) {
       VStack(alignment: .leading, spacing: 30) {
         HomeHeaderView(
-          onSupportTapped: onSupportTapped,
+          onHelpTapped: onHelpTapped,
           onSettingsTapped: onSettingsTapped,
-          showsSupportTitle: !showsProfileInsights,
+          showsHelpTitle: !showsProfileInsights,
           titleFont: showsProfileInsights ? .title2 : .largeTitle
         )
 
@@ -101,7 +101,7 @@ struct HomeDashboardView: View {
       }
     }
     .padding(.top, 1)
-    .navigationTitle("Home")
+    .navigationTitle("Início")
     .toolbar(.hidden, for: .navigationBar)
   }
 
@@ -112,9 +112,9 @@ struct HomeDashboardView: View {
           .id(selectedProfile.id)
       } else {
         ContentUnavailableView(
-          "No Profiles",
+          "Nenhum perfil",
           systemImage: "chart.line.uptrend.xyaxis",
-          description: Text("Create a profile to see its focus insights here.")
+          description: Text("Crie um perfil para ver suas estatísticas aqui.")
         )
       }
     }
@@ -149,7 +149,7 @@ private struct HomeDashboardPreview: View {
         configurations: ModelConfiguration(isStoredInMemoryOnly: true)
       )
       profile = BlockedProfiles(
-        name: "Deep Work",
+        name: "Foco total",
         blockingStrategyId: ManualBlockingStrategy.id,
         domains: ["example.com"]
       )
@@ -169,7 +169,7 @@ private struct HomeDashboardPreview: View {
       profiles: hasProfiles ? [profile] : [],
       sessions: hasProfiles ? [session] : [],
       alerts: [],
-      onSupportTapped: {},
+      onHelpTapped: {},
       onSettingsTapped: {},
       onAlertTapped: { _ in },
       onGuidedCreationTapped: {},

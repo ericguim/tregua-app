@@ -35,13 +35,13 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
   }
 
   override func configuration(shielding webDomain: WebDomain) -> ShieldConfiguration {
-    return createCustomShieldConfiguration(for: .website, title: webDomain.domain ?? "Website")
+    return createCustomShieldConfiguration(for: .website, title: webDomain.domain ?? "Site")
   }
 
   override func configuration(shielding webDomain: WebDomain, in category: ActivityCategory)
     -> ShieldConfiguration
   {
-    return createCustomShieldConfiguration(for: .website, title: webDomain.domain ?? "Website")
+    return createCustomShieldConfiguration(for: .website, title: webDomain.domain ?? "Site")
   }
 
   private func createCustomShieldConfiguration(for type: BlockedContentType, title: String)
@@ -102,7 +102,7 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
     }
 
     let accessMinutes = configuration.accessDurationInMinutes
-    let buttonText = "Open for \(accessMinutes)m"
+    let buttonText = "Abrir por \(accessMinutes) min"
     let randomMessage = getFunBlockMessage(
       for: .app,
       title: application.localizedDisplayName ?? presentation.resourceName
@@ -135,7 +135,7 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
       ),
       primaryButtonBackgroundColor: .white,
       secondaryButtonLabel: ShieldConfiguration.Label(
-        text: "Back",
+        text: "Voltar",
         color: .white
       )
     )
@@ -146,8 +146,8 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
   ) -> ShieldConfiguration {
     let usageText =
       session.maximumUnblockCount == 1
-      ? "You already used your open for this session."
-      : "You used all \(session.maximumUnblockCount) opens for this session."
+      ? "Você já usou sua abertura desta sessão."
+      : "Você já usou as \(session.maximumUnblockCount) aberturas desta sessão."
     let subtitle = [usageText, allowanceResetDescription(for: session)]
       .compactMap { $0 }
       .joined(separator: " ")
@@ -157,7 +157,7 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
       backgroundColor: UIColor(ThemeManager.shared.themeColor),
       icon: makeEmojiIcon("🔒", size: 96),
       title: ShieldConfiguration.Label(
-        text: "No opens left",
+        text: "Sem aberturas",
         color: .white
       ),
       subtitle: ShieldConfiguration.Label(
@@ -165,7 +165,7 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
         color: UIColor.white.withAlphaComponent(0.88)
       ),
       primaryButtonLabel: ShieldConfiguration.Label(
-        text: "Back",
+        text: "Voltar",
         color: .black
       ),
       primaryButtonBackgroundColor: .white,
@@ -185,9 +185,9 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
       1
     )
     if remainingMinutes >= 60 {
-      return "Resets in \(remainingMinutes / 60)h"
+      return "Renova em \(remainingMinutes / 60)h"
     }
-    return "Resets in \(remainingMinutes)m"
+    return "Renova em \(remainingMinutes) min"
   }
 
   private func breakAllowanceIndicator(for session: SoftUnblockSessionState) -> String {
@@ -210,7 +210,7 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
     if let categoryToken = category?.token {
       guard !profile.enableAllowMode else { return nil }
 
-      let categoryName = category?.localizedDisplayName ?? "this category"
+      let categoryName = category?.localizedDisplayName ?? "esta categoria"
       return (
         resource: .category(categoryToken),
         resourceName: categoryName
@@ -218,7 +218,7 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
     }
 
     guard let applicationToken = application.token else { return nil }
-    let applicationName = application.localizedDisplayName ?? "this app"
+    let applicationName = application.localizedDisplayName ?? "este app"
     return (
       resource: .application(applicationToken),
       resourceName: applicationName
@@ -233,41 +233,41 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
     // Curated message "bundles" where the emoji and copy are designed to match.
     // This keeps things fun without feeling chaotic or mismatched.
     let messages: [FunMessage] = [
-      ("📵", "Not right now", "\(title) can wait. You’re choosing your time on purpose.", "Back"),
-      ("🧠", "Brain check", "Do you actually want \(title)… or was it autopilot?", "Return"),
+      ("📵", "Agora não", "\(title) pode esperar. Este tempo é seu.", "Voltar"),
+      ("🧠", "Só conferindo", "Você quer mesmo abrir \(title) ou foi no automático?", "Voltar"),
       (
-        "🎯", "Stay on target", "One small step toward your goal first. Then decide on \(title).",
-        "Continue"
+        "🎯", "Um passo antes", "Dê primeiro um pequeno passo no que importa. Depois você decide sobre \(title).",
+        "Continuar"
       ),
       (
-        "⏳", "Give it 2 minutes", "Finish the next tiny thing. \(title) will still be there after.",
-        "Keep going"
+        "⏳", "Espere 2 minutos", "Termine a próxima coisinha. \(title) continua lá depois.",
+        "Seguir em frente"
       ),
-      ("🛡️", "Shield up", "Focus is protected. You’ve got this.", "Onward"),
-      ("🔒", "Locked in", "This block is temporary. Your momentum isn’t.", "Stay here"),
-      ("🧱", "Boundary set", "You made a plan. This is you sticking to it.", "Back"),
-      ("✨", "Glow mode", "You’re building attention — that’s the real flex.", "Nice"),
-      ("🫶", "Be kind to you", "No shame. Just a gentle nudge back to what matters.", "Got it"),
+      ("🛡️", "Trégua ativa", "Seu foco está protegido.", "Seguir"),
+      ("🔒", "Foco ligado", "O bloqueio é passageiro. O que você faz agora fica.", "Ficar aqui"),
+      ("🧱", "Combinado é combinado", "Você fez um plano. Este é você cumprindo.", "Voltar"),
+      ("✨", "Treino de atenção", "Cada vez que você resiste, fica mais fácil.", "Boa"),
+      ("🫶", "Sem culpa", "É só um lembrete gentil do que importa.", "Entendi"),
       (
-        "🌐", "Not this detour", "\(title) isn’t part of the mission right now.", "Return"
-      ),
-      (
-        "🕸️", "Avoid the trap", "One click turns into twenty. Let’s not.", "Back"
-      ),
-      ("🛡️", "Protected zone", "We’re keeping your attention where you wanted it.", "Got it"),
-      ("🔒", "Locked in", "This is a temporary block for a long-term win.", "Return"),
-      (
-        "🎯", "Back to the task", "Close the detour. Finish the task. Then come back on purpose.",
-        "Back to work"
+        "🌐", "Sem desvio", "\(title) não faz parte do plano agora.", "Voltar"
       ),
       (
-        "⏳", "Protect the time", "A few minutes can become an hour. Keep your momentum.",
-        "Stay focused"
+        "🕸️", "Olha a armadilha", "Um clique vira vinte. Hoje não.", "Voltar"
       ),
-      ("📵", "Not missing anything", "You’re not missing anything important right now.", "Back"),
-      ("✨", "Momentum mode", "Tiny choices like this add up fast.", "Continue"),
+      ("🛡️", "Zona de trégua", "Sua atenção está onde você quis deixá-la.", "Entendi"),
+      ("🔒", "Foco ligado", "Um bloqueio curto por um ganho longo.", "Voltar"),
+      (
+        "🎯", "De volta à tarefa", "Termine o que começou. Depois volte porque quer.",
+        "Voltar à tarefa"
+      ),
+      (
+        "⏳", "Proteja seu tempo", "Alguns minutos viram uma hora sem você notar.",
+        "Manter o foco"
+      ),
+      ("📵", "Nada urgente aqui", "Você não está perdendo nada importante agora.", "Voltar"),
+      ("✨", "Escolha pequena", "Escolhas pequenas como esta somam rápido.", "Continuar"),
     ]
-    guard !messages.isEmpty else { return ("🧠", "Quick pause", "Not right now.", "Back") }
+    guard !messages.isEmpty else { return ("🧠", "Respire", "Agora não.", "Voltar") }
 
     let comps = Calendar.current.dateComponents([.year, .month, .day], from: Date())
     let dayKey =

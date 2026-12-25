@@ -28,15 +28,15 @@ struct BlockedProfileDataExportView: View {
 
   private var defaultFilename: String {
     let timestamp = Int(Date().timeIntervalSince1970)
-    return "foqos_\(content.rawValue)_\(timestamp)"
+    return "tregua_\(content.rawValue)_\(timestamp)"
   }
 
   var body: some View {
     NavigationStack {
       Form {
-        Section(header: Text("Profiles")) {
+        Section(header: Text("Perfis")) {
           if profiles.isEmpty {
-            Text("No profiles yet")
+            Text("Nenhum perfil ainda")
               .foregroundStyle(.secondary)
           } else {
             ForEach(profiles) { profile in
@@ -55,33 +55,33 @@ struct BlockedProfileDataExportView: View {
         }
 
         Section(
-          header: Text("CSV Contents"),
-          footer: Text("Older sessions may only contain the most recent break.")
+          header: Text("Conteúdo do CSV"),
+          footer: Text("Sessões antigas podem trazer só o intervalo mais recente.")
         ) {
-          Picker("Include", selection: $content) {
-            Text("Sessions").tag(DataExportContent.sessions)
-            Text("Individual Breaks").tag(DataExportContent.breaks)
+          Picker("Incluir", selection: $content) {
+            Text("Sessões").tag(DataExportContent.sessions)
+            Text("Cada intervalo").tag(DataExportContent.breaks)
           }
         }
 
         Section(
-          header: Text("Sorting"),
-          footer: Text("Controls the order of sessions in the CSV based on their start time.")
+          header: Text("Ordenação"),
+          footer: Text("Define a ordem das sessões no CSV pelo horário de início.")
         ) {
-          Picker("Sort order", selection: $sortDirection) {
-            Text("Ascending (oldest first)").tag(DataExportSortDirection.ascending)
-            Text("Descending (newest first)").tag(DataExportSortDirection.descending)
+          Picker("Ordem", selection: $sortDirection) {
+            Text("Mais antigas primeiro").tag(DataExportSortDirection.ascending)
+            Text("Mais recentes primeiro").tag(DataExportSortDirection.descending)
           }
           .pickerStyle(.menu)
         }
 
         Section(
-          header: Text("Date & Time"),
+          header: Text("Data e hora"),
           footer: Text(
-            "Choose how timestamps are exported. UTC is portable across tools. Local uses your device's time zone. All timestamps use ISO 8601."
+            "Escolha como as datas são exportadas. UTC funciona em qualquer ferramenta. Local usa o fuso do aparelho. Todas seguem o padrão ISO 8601."
           )
         ) {
-          Picker("Time zone", selection: $timeZone) {
+          Picker("Fuso horário", selection: $timeZone) {
             Text("UTC").tag(DataExportTimeZone.utc)
             Text("Local").tag(DataExportTimeZone.local)
           }
@@ -89,7 +89,7 @@ struct BlockedProfileDataExportView: View {
         }
 
         ActionButton(
-          title: "Export as CSV",
+          title: "Exportar como CSV",
           backgroundColor: themeManager.themeColor,
           isLoading: isGenerating,
           isDisabled: isExportDisabled
@@ -99,7 +99,7 @@ struct BlockedProfileDataExportView: View {
         .listRowBackground(Color.clear)
         .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
       }
-      .navigationTitle("Export Data")
+      .navigationTitle("Exportar dados")
       .navigationBarTitleDisplayMode(.inline)
       .fileExporter(
         isPresented: $isExportPresented,
@@ -113,7 +113,7 @@ struct BlockedProfileDataExportView: View {
         }
       )
       .alert(
-        "Export Error",
+        "Erro ao exportar",
         isPresented: Binding(
           get: { errorMessage != nil },
           set: { if !$0 { errorMessage = nil } }
@@ -121,7 +121,7 @@ struct BlockedProfileDataExportView: View {
       ) {
         Button("OK", role: .cancel) { errorMessage = nil }
       } message: {
-        Text(errorMessage ?? "Unknown error")
+        Text(errorMessage ?? "Erro desconhecido")
       }
     }
   }

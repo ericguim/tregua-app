@@ -30,7 +30,7 @@ struct ProfileWidgetEntryView: View {
       case .accessoryRectangular:
         VStack(alignment: .leading, spacing: 3) {
           Text(entry.profileName ?? "Trégua").font(.headline).lineLimit(1)
-          Text("\(WidgetActivitySummary.durationLabel(entry.activity.weeklyDuration)) this week")
+          Text("\(WidgetActivitySummary.durationLabel(entry.activity.weeklyDuration)) nesta semana")
             .font(.caption)
           status(compact: false)
         }
@@ -93,7 +93,7 @@ struct ProfileWidgetEntryView: View {
       }
       .progressViewStyle(.circular)
       .widgetAccentable()
-      .accessibilityLabel("Focusing, ends \(end.formatted(date: .omitted, time: .shortened))")
+      .accessibilityLabel("Em foco até \(end.formatted(date: .omitted, time: .shortened))")
     } else if let range = entry.breakOrPauseRange {
       // Drains instead of filling and skips the accent tint, so a break doesn't read as focus time
       // on a monochrome Lock Screen.
@@ -106,16 +106,16 @@ struct ProfileWidgetEntryView: View {
       }
       .progressViewStyle(.circular)
       .accessibilityLabel(
-        "\(entry.statusLabel), ends \(range.upperBound.formatted(date: .omitted, time: .shortened))"
+        "\(entry.statusLabel) até \(range.upperBound.formatted(date: .omitted, time: .shortened))"
       )
     } else if let timer = entry.timer {
       circularBadge(symbol: "hourglass") {
         circularTimerValue(timer)
       }
-      .accessibilityLabel("Focusing")
+      .accessibilityLabel("Em foco")
     } else if entry.isBreakActive || entry.isPauseActive {
       circularBadge(symbol: entry.isPauseActive ? "pause.fill" : "cup.and.saucer.fill") {
-        Text(entry.isPauseActive ? "Paused" : "Break")
+        Text(entry.isPauseActive ? "Em pausa" : "Intervalo")
       }
       .accessibilityLabel(entry.statusLabel)
     } else if entry.isDataUnavailable || entry.selectedProfileId == nil {
@@ -126,7 +126,7 @@ struct ProfileWidgetEntryView: View {
         Text(circularDuration(duration))
       }
       .accessibilityLabel(
-        "\(WidgetActivitySummary.durationLabel(duration)) focused \(isMonthly ? "this month" : "this week")"
+        "\(WidgetActivitySummary.durationLabel(duration)) de foco \(isMonthly ? "neste mês" : "nesta semana")"
       )
     }
   }
@@ -195,7 +195,7 @@ struct ProfileWidgetEntryView: View {
       .scaledToFit()
       .frame(width: compact ? 22 : 26, height: compact ? 22 : 26)
       .accessibilityHidden(true)
-      Text(entry.profileName ?? "Your focus")
+      Text(entry.profileName ?? "Seu foco")
         .font(.system(size: compact ? 12 : 14, weight: .semibold))
         .lineLimit(1)
       Spacer(minLength: 0)
@@ -210,10 +210,10 @@ struct ProfileWidgetEntryView: View {
   }
 
   private var profileDetail: String {
-    guard let profile = entry.profileInfo else { return "FOQOS" }
-    if profile.enableStrictMode { return "Strict mode" }
-    if profile.enableAllowMode { return "Allow mode" }
-    return "\(profile.selectedItemCount) selected"
+    guard let profile = entry.profileInfo else { return "TRÉGUA" }
+    if profile.enableStrictMode { return "Modo estrito" }
+    if profile.enableAllowMode { return "Modo permitir" }
+    return "\(profile.selectedItemCount) selecionados"
   }
 
   private func metric(size: CGFloat, showsCaption: Bool = true) -> some View {
@@ -228,7 +228,7 @@ struct ProfileWidgetEntryView: View {
       .lineLimit(1)
       .foregroundStyle(.primary)
       if showsCaption {
-        Text(isMonthly ? "focused this month" : "focused this week")
+        Text(isMonthly ? "de foco neste mês" : "de foco nesta semana")
           .font(.system(size: 10, weight: .medium))
           .foregroundStyle(.secondary)
       }
@@ -261,7 +261,7 @@ struct ProfileWidgetEntryView: View {
       }
       if !compact {
         Spacer(minLength: 0)
-        Text("foqos").font(.system(size: 11, weight: .bold, design: .rounded))
+        Text("trégua").font(.system(size: 11, weight: .bold, design: .rounded))
           .foregroundStyle(.tertiary)
       }
     }
@@ -304,7 +304,7 @@ struct WidgetWeekChart: View {
       }
     }
     .accessibilityElement(children: .contain)
-    .accessibilityLabel("Weekly focus")
+    .accessibilityLabel("Foco da semana")
   }
 }
 
@@ -362,7 +362,7 @@ struct WidgetMonthGrid: View {
       }
     }
     .accessibilityElement(children: .contain)
-    .accessibilityLabel("Monthly focus. Darker cells show more time focused.")
+    .accessibilityLabel("Foco do mês. Quanto mais escura a célula, mais tempo de foco.")
   }
 
   private func dayCell<S: InsettableShape>(_ day: WidgetActivityDay, shape: S) -> some View {

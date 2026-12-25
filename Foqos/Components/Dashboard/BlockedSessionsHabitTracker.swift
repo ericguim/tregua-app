@@ -3,9 +3,9 @@ import SwiftData
 import SwiftUI
 
 enum HabitChartType: String, CaseIterable {
-  case fourWeek = "4 Week Activity"
-  case weekly = "Weekly View"
-  case monthly = "Monthly View"
+  case fourWeek = "Últimas 4 semanas"
+  case weekly = "Por semana"
+  case monthly = "Por mês"
 
   var icon: String {
     switch self {
@@ -21,11 +21,11 @@ enum HabitChartType: String, CaseIterable {
   var description: String {
     switch self {
     case .fourWeek:
-      return "View your last 28 days of focus time in a heatmap calendar"
+      return "Veja seus últimos 28 dias de foco em um calendário de calor"
     case .weekly:
-      return "See your week-by-week focus patterns with bar charts"
+      return "Compare seu foco semana a semana em barras"
     case .monthly:
-      return "Track your monthly progress with a calendar grid"
+      return "Acompanhe o mês em um calendário"
     }
   }
 }
@@ -146,8 +146,8 @@ struct BlockedSessionsHabitTracker: View {
     VStack(alignment: .leading, spacing: 10) {
       HStack(alignment: .center) {
         SectionTitle(
-          "Activity",
-          buttonText: "Manage",
+          "Atividade",
+          buttonText: "Gerenciar",
           buttonAction: { showingConfiguration = true },
           buttonIcon: "chart.line.uptrend.xyaxis"
         )

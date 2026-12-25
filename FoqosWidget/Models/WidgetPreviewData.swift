@@ -23,12 +23,12 @@ enum WidgetPreviewData {
     return ProfileWidgetEntry(
       date: activeSession == nil ? date : .now,
       selectedProfileId: profileID.uuidString,
-      profileName: "Deep work",
+      profileName: "Foco total",
       activeSession: activeSession,
       profileInfo: WidgetProfileInfo(
         enableStrictMode: true, enableAllowMode: false, selectedItemCount: 8,
         strategyID: "NFCBlockingStrategy"),
-      deepLinkURL: URL(string: "foqos://"), focusMessage: "Make room for what matters.",
+      deepLinkURL: URL(string: "foqos://"), focusMessage: "Abra espaço para o que importa.",
       useProfileURL: false,
       activity: .make(sessions: sessions, at: date), activityPeriod: period,
       themeColor: ThemeManager().themeColor

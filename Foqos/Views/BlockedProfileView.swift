@@ -110,7 +110,7 @@ struct BlockedProfileView: View {
               Image(systemName: "lock.fill")
                 .font(.title2)
                 .foregroundColor(.orange)
-              Text("A session is active. Stop it before editing this profile.")
+              Text("Há uma sessão ativa. Encerre-a antes de editar este perfil.")
                 .font(.subheadline)
                 .foregroundColor(.red)
             }
@@ -167,13 +167,13 @@ struct BlockedProfileView: View {
         .disabled(isLocked)
       }
       .scrollDismissesKeyboard(.interactively)
-      .navigationTitle(isEditing ? "Edit Profile" : "New Profile")
+      .navigationTitle(isEditing ? "Editar perfil" : "Novo perfil")
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
           Button(action: { dismiss() }) {
             Image(systemName: "xmark")
           }
-          .accessibilityLabel("Cancel")
+          .accessibilityLabel("Cancelar")
         }
 
         if isEditing, let validProfile = profile {
@@ -185,26 +185,26 @@ struct BlockedProfileView: View {
                     Button {
                       presentPassword(.unlock)
                     } label: {
-                      Label("Unlock Profile", systemImage: "lock.open")
+                      Label("Desbloquear perfil", systemImage: "lock.open")
                     }
                   } else {
                     Button {
                       presentPassword(.change)
                     } label: {
-                      Label("Change Password", systemImage: "key")
+                      Label("Trocar senha", systemImage: "key")
                     }
 
                     Button(role: .destructive) {
                       alertIdentifier = AlertIdentifier(id: .removePassword)
                     } label: {
-                      Label("Remove Password", systemImage: "lock.slash")
+                      Label("Remover senha", systemImage: "lock.slash")
                     }
                   }
                 } else {
                   Button {
                     presentPassword(.setup)
                   } label: {
-                    Label("Protect Profile", systemImage: "lock")
+                    Label("Proteger perfil", systemImage: "lock")
                   }
                 }
 
@@ -213,20 +213,20 @@ struct BlockedProfileView: View {
                 Button {
                   writeProfile()
                 } label: {
-                  Label("Write to NFC Tag", systemImage: "tag")
+                  Label("Gravar em tag NFC", systemImage: "tag")
                 }
 
                 Button {
                   showingGeneratedQRCode = true
                 } label: {
-                  Label("Generate QR code", systemImage: "qrcode")
+                  Label("Gerar QR code", systemImage: "qrcode")
                 }
 
                 Button {
-                  cloneName = validProfile.name + " Copy"
+                  cloneName = validProfile.name + " (cópia)"
                   showingClonePrompt = true
                 } label: {
-                  Label("Duplicate Profile", systemImage: "square.on.square")
+                  Label("Duplicar perfil", systemImage: "square.on.square")
                 }
                 .disabled(isLocked)
 
@@ -235,19 +235,19 @@ struct BlockedProfileView: View {
                 Button(role: .destructive) {
                   alertIdentifier = AlertIdentifier(id: .deleteProfile)
                 } label: {
-                  Label("Delete Profile", systemImage: "trash")
+                  Label("Apagar perfil", systemImage: "trash")
                 }
                 .disabled(isLocked)
               } label: {
                 Image(systemName: "ellipsis.circle")
               }
-              .accessibilityLabel("Profile Actions")
+              .accessibilityLabel("Ações do perfil")
             }
 
             Button(action: { showingInsights = true }) {
               Image(systemName: "chart.line.uptrend.xyaxis")
             }
-            .accessibilityLabel("View Insights")
+            .accessibilityLabel("Ver estatísticas")
           }
         }
 
@@ -261,7 +261,7 @@ struct BlockedProfileView: View {
               Image(systemName: "checkmark")
             }
             .disabled(!draft.isValid || isLocked)
-            .accessibilityLabel(isEditing ? "Update" : "Create")
+            .accessibilityLabel(isEditing ? "Atualizar" : "Criar")
           }
         }
       }
@@ -330,7 +330,7 @@ struct BlockedProfileView: View {
       }
       .sheet(isPresented: $showingStrictNFCWriteWarning) {
         StrictNFCWriteWarningView(
-          profileName: profile?.name ?? "this profile",
+          profileName: profile?.name ?? "este perfil",
           onCancel: {
             pendingNFCWriteURL = nil
             showingStrictNFCWriteWarning = false
@@ -345,12 +345,12 @@ struct BlockedProfileView: View {
       .background(
         TextFieldAlert(
           isPresented: $showingClonePrompt,
-          title: "Duplicate Profile",
+          title: "Duplicar perfil",
           message: nil,
           text: $cloneName,
-          placeholder: "Profile Name",
-          confirmTitle: "Create",
-          cancelTitle: "Cancel",
+          placeholder: "Nome do perfil",
+          confirmTitle: "Criar",
+          cancelTitle: "Cancelar",
           onConfirm: { enteredName in
             let trimmed = enteredName.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !trimmed.isEmpty, !isBlocking else { return }
@@ -371,17 +371,17 @@ struct BlockedProfileView: View {
         switch alert.id {
         case .error:
           return Alert(
-            title: Text("Error"),
-            message: Text(alert.errorMessage ?? "An unknown error occurred"),
+            title: Text("Erro"),
+            message: Text(alert.errorMessage ?? "Ocorreu um erro desconhecido"),
             dismissButton: .default(Text("OK"))
           )
         case .deleteProfile:
           return Alert(
-            title: Text("Delete Profile"),
+            title: Text("Apagar perfil"),
             message: Text(
-              "Are you sure you want to delete this profile? This action cannot be undone."),
+              "Quer mesmo apagar este perfil? Não dá para desfazer."),
             primaryButton: .cancel(),
-            secondaryButton: .destructive(Text("Delete")) {
+            secondaryButton: .destructive(Text("Apagar")) {
               guard !isBlocking else { return }
               if let profileToDelete = profile {
                 do {
@@ -397,10 +397,10 @@ struct BlockedProfileView: View {
           )
         case .removePassword:
           return Alert(
-            title: Text("Remove Password?"),
-            message: Text("Anyone using this device will be able to edit or delete this profile."),
+            title: Text("Remover a senha?"),
+            message: Text("Qualquer pessoa com este aparelho poderá editar ou apagar este perfil."),
             primaryButton: .cancel(),
-            secondaryButton: .destructive(Text("Remove Password")) {
+            secondaryButton: .destructive(Text("Remover senha")) {
               guard !isBlocking, let profile else { return }
               do {
                 try ProfileLockUtil.setCredential(

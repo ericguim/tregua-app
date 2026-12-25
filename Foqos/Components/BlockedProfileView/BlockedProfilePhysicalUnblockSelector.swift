@@ -31,25 +31,25 @@ struct BlockedProfilePhysicalUnblockSelector: View {
     VStack(alignment: .leading, spacing: 12) {
       HStack(alignment: .top, spacing: 12) {
         physicalUnblockColumn(
-          title: "NFC Tags",
-          description: "Add NFC tags that can unlock this profile while a session is active.",
+          title: "Bloco Trégua",
+          description: "Adicione os blocos Trégua que podem desbloquear este perfil durante a sessão.",
           systemImage: "wave.3.right.circle.fill",
           assetImage: "NFCStickerLogo",
           items: nfcItems,
-          emptyButtonTitle: "Set",
-          addButtonTitle: "Add Tag",
+          emptyButtonTitle: "Definir",
+          addButtonTitle: "Adicionar bloco",
           onAdd: addNFCTag
         )
 
         physicalUnblockColumn(
-          title: "QR/Barcode",
+          title: "QR code ou código de barras",
           description:
-            "Add QR codes or barcodes that can unlock this profile while a session is active.",
+            "Adicione os códigos que podem desbloquear este perfil durante a sessão.",
           systemImage: "qrcode.viewfinder",
           assetImage: "QRStickerLogo",
           items: qrItems,
-          emptyButtonTitle: "Set",
-          addButtonTitle: "Add Code",
+          emptyButtonTitle: "Definir",
+          addButtonTitle: "Adicionar código",
           onAdd: { showingQRCodeScanner = true }
         )
       }.padding(0)
@@ -63,18 +63,18 @@ struct BlockedProfilePhysicalUnblockSelector: View {
     .background(
       TextFieldAlert(
         isPresented: $showingRenamePrompt,
-        title: "Rename Item",
+        title: "Renomear",
         message: nil,
         text: $renameItemName,
-        placeholder: "Item Name",
-        confirmTitle: "Save",
-        cancelTitle: "Cancel",
+        placeholder: "Nome",
+        confirmTitle: "Salvar",
+        cancelTitle: "Cancelar",
         onConfirm: { _ in
           applyRename()
         }
       )
     )
-    .alert("Error", isPresented: $showingError) {
+    .alert("Erro", isPresented: $showingError) {
       Button("OK") {}
     } message: {
       Text(errorMessage)
@@ -88,7 +88,7 @@ struct BlockedProfilePhysicalUnblockSelector: View {
           },
           onFailure: { _ in
             showingQRCodeScanner = false
-            showError("Failed to read QR code, please try again or use a different code.")
+            showError("Não foi possível ler o código. Tente de novo ou use outro.")
           }
         )
       )
@@ -184,13 +184,13 @@ struct BlockedProfilePhysicalUnblockSelector: View {
           renameItemID = item.id
           showingRenamePrompt = true
         } label: {
-          Label("Rename", systemImage: "pencil")
+          Label("Renomear", systemImage: "pencil")
         }
 
         Button(role: .destructive) {
           removeItem(item.id)
         } label: {
-          Label("Delete", systemImage: "trash")
+          Label("Apagar", systemImage: "trash")
         }
       } label: {
         Image(systemName: "ellipsis.circle")
@@ -250,7 +250,7 @@ struct BlockedProfilePhysicalUnblockSelector: View {
     let normalizedCodeValue = PhysicalUnblockItem.normalizedCodeValue(codeValue, type: type)
 
     guard !normalizedCodeValue.isEmpty else {
-      showError("The scanned code was empty.")
+      showError("O código lido está vazio.")
       return
     }
 
@@ -259,7 +259,7 @@ struct BlockedProfilePhysicalUnblockSelector: View {
         $0.type == type && $0.codeValue == normalizedCodeValue
       })
     else {
-      showError("That \(type.displayName.lowercased()) is already in this list.")
+      showError("Esse item já está nesta lista.")
       return
     }
 

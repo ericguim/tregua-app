@@ -31,7 +31,7 @@ class RequestAuthorizer: ObservableObject {
         await MainActor.run {
           self.isAuthorized = false
           self.authorizationErrorMessage =
-            "\(authorizationError.localizedDescription)\n\nDomain: \(authorizationError.domain)\nCode: \(authorizationError.code)"
+            "\(authorizationError.localizedDescription)\n\nDomínio: \(authorizationError.domain)\nCódigo: \(authorizationError.code)"
           self.showAuthorizationError = true
         }
       }

@@ -16,8 +16,8 @@ struct DomainPicker: View {
 
   private var message: String {
     return allowMode
-      ? "Apple limits this to 50 domains. Add domains that you want to remain accessible during sessions."
-      : "Apple limits this to 50 domains. Add domains that you want to restrict during sessions."
+      ? "A Apple limita a 50 sites. Adicione os que devem continuar funcionando durante a sessão."
+      : "A Apple limita a 50 sites. Adicione os que devem ser bloqueados durante a sessão."
   }
 
   var body: some View {
@@ -25,7 +25,7 @@ struct DomainPicker: View {
       Form {
         Section {
           HStack {
-            TextField("Enter domain (e.g., example.com)", text: $newDomain)
+            TextField("Digite o site (ex.: exemplo.com.br)", text: $newDomain)
               .autocapitalization(.none)
               .keyboardType(.URL)
               .textContentType(.URL)
@@ -41,10 +41,10 @@ struct DomainPicker: View {
             .disabled(newDomain.isEmpty || domains.count >= maxDomains)
           }
         } header: {
-          Text("Add Domain")
+          Text("Adicionar site")
         } footer: {
           Text(
-            "Enter a domain (e.g., reddit.com, facebook.com, instagram.com). This will also \(allowMode ? "allow" : "block") all subpaths (e.g., reddit.com/r/popular) automatically."
+            "Digite o endereço do site (ex.: globo.com, facebook.com, instagram.com). Isso também \(allowMode ? "permite" : "bloqueia") todas as páginas dele (ex.: globo.com/esportes)."
           )
           .font(.caption)
         }
@@ -57,13 +57,13 @@ struct DomainPicker: View {
           .onDelete(perform: deleteDomains)
 
           if domains.isEmpty {
-            Text("No domains added")
+            Text("Nenhum site adicionado")
               .foregroundStyle(.secondary)
               .font(.subheadline)
           }
         } header: {
           HStack {
-            Text(allowMode ? "Allowed Domains" : "Blocked Domains")
+            Text(allowMode ? "Sites permitidos" : "Sites bloqueados")
             Spacer()
             Text("\(domains.count)/\(maxDomains)")
               .foregroundStyle(.secondary)
@@ -74,24 +74,24 @@ struct DomainPicker: View {
               .font(.caption)
 
             if domains.count >= maxDomains {
-              Text("⚠️ Maximum of 50 domains reached (Apple's limit)")
+              Text("⚠️ Limite de 50 sites atingido (regra da Apple)")
                 .font(.caption)
                 .foregroundStyle(.orange)
             }
           }
         }
       }
-      .navigationTitle(allowMode ? "Allow Domains" : "Block Domains")
+      .navigationTitle(allowMode ? "Permitir sites" : "Bloquear sites")
       .navigationBarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .topBarTrailing) {
           Button(action: { isPresented = false }) {
             Image(systemName: "checkmark")
           }
-          .accessibilityLabel("Done")
+          .accessibilityLabel("Concluir")
         }
       }
-      .alert("Error", isPresented: $showingError) {
+      .alert("Erro", isPresented: $showingError) {
         Button("OK") {}
       } message: {
         Text(errorMessage)
@@ -103,23 +103,23 @@ struct DomainPicker: View {
     let trimmedDomain = newDomain.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
 
     guard !trimmedDomain.isEmpty else {
-      showError("Please enter a domain")
+      showError("Digite um site")
       return
     }
 
     guard domains.count < maxDomains else {
-      showError("Maximum number of domains (\(maxDomains)) reached")
+      showError("Limite de \(maxDomains) sites atingido")
       return
     }
 
     guard !domains.contains(trimmedDomain) else {
-      showError("Domain already exists")
+      showError("Esse site já está na lista")
       return
     }
 
     guard isValidDomain(trimmedDomain) else {
       showError(
-        "Enter a valid domain without https:// or www. (e.g., google.com, reddit.com, facebook.com)"
+        "Digite um site válido, sem https:// nem www. (ex.: google.com, globo.com, facebook.com)"
       )
       return
     }

@@ -17,7 +17,7 @@ struct StrictNFCWriteWarningView: View {
           .accessibilityHidden(true)
 
         VStack(spacing: 12) {
-          Text("Before You Write")
+          Text("Antes de gravar")
             .font(.title2)
             .fontWeight(.bold)
             .multilineTextAlignment(.center)
@@ -37,7 +37,7 @@ struct StrictNFCWriteWarningView: View {
 
         VStack(spacing: 12) {
           ActionButton(
-            title: "Never mind",
+            title: "Deixa pra lá",
             backgroundColor: themeManager.themeColor,
             iconName: "xmark"
           ) {
@@ -45,7 +45,7 @@ struct StrictNFCWriteWarningView: View {
           }
 
           Button(action: onContinue) {
-            Text("Continue")
+            Text("Continuar")
               .font(.headline)
               .foregroundStyle(.primary)
               .frame(maxWidth: .infinity)
@@ -61,20 +61,20 @@ struct StrictNFCWriteWarningView: View {
 
   private var strictModeWarning: Text {
     let baseText = Text(
-      "You already use an NFC tag as a physical unlock for \(profileName). "
+      "Você já usa um bloco como desbloqueio físico de \(profileName). "
     )
 
     return baseText
-      + Text("Do not write over that unlock tag")
+      + Text("Não grave por cima dele")
       .fontWeight(.bold)
       + Text(
-        ". Rewriting it can change what Trégua reads later and may stop this profile from unlocking. You do not need to create another NFC tag for this profile."
+        ". Regravar pode mudar o que o Trégua lê depois e impedir o desbloqueio deste perfil. Você não precisa de outra tag para este perfil."
       )
   }
 
   private var convenienceText: String {
     return
-      "This only creates a convenience shortcut: scan the tag, tap the iOS notification, and Trégua opens this profile for you."
+      "Isto só cria um atalho: aproxime da tag, toque na notificação do iOS e o Trégua abre este perfil."
   }
 }
 

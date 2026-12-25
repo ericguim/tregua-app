@@ -48,6 +48,6 @@ struct StrategyPickerCard: View {
     }
     .buttonStyle(.plain)
     .accessibilityLabel(strategy.name)
-    .accessibilityHint("Shows details for this blocking strategy")
+    .accessibilityHint("Mostra os detalhes deste modo de bloqueio")
   }
 }

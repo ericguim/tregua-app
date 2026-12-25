@@ -17,12 +17,12 @@ struct ProfileLockStatusSection: View {
           .padding(.top, 2)
 
         VStack(alignment: .leading, spacing: 4) {
-          Text(isLocked ? "Profile Locked" : "Unlocked for Editing")
+          Text(isLocked ? "Perfil bloqueado" : "Liberado para edição")
             .font(.headline)
           Text(
             isLocked
-              ? "Unlock with your password to make changes."
-              : "Your password is still on. This profile locks again when you leave."
+              ? "Digite a senha para fazer mudanças."
+              : "A senha continua valendo. O perfil volta a ficar bloqueado quando você sair."
           )
           .font(.subheadline)
           .foregroundStyle(.secondary)
@@ -30,7 +30,7 @@ struct ProfileLockStatusSection: View {
       }
       .padding(.vertical, 4)
 
-      Button(isLocked ? "Unlock Profile" : "Lock Now", action: isLocked ? onUnlock : onLock)
+      Button(isLocked ? "Desbloquear perfil" : "Bloquear agora", action: isLocked ? onUnlock : onLock)
         .foregroundStyle(themeManager.themeColor)
         .disabled(isBlocking)
         .accessibilityIdentifier("profileLockAction")

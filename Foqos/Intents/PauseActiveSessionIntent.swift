@@ -10,9 +10,9 @@ struct PauseActiveSessionIntent: AppIntent {
     return modelContainer.mainContext
   }
 
-  static var title: LocalizedStringResource = "Pause Active Trégua Session"
+  static var title: LocalizedStringResource = "Pausar sessão ativa do Trégua"
   static var description = IntentDescription(
-    "Pause the currently active Trégua session when its strategy supports pausing."
+    "Pausa a sessão ativa do Trégua quando o modo de bloqueio permite."
   )
 
   static var openAppWhenRun: Bool = false
@@ -23,6 +23,6 @@ struct PauseActiveSessionIntent: AppIntent {
       context: modelContext
     )
 
-    return .result(dialog: "Paused profile: \(profileName)")
+    return .result(dialog: "Perfil pausado: \(profileName)")
   }
 }

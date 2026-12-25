@@ -43,7 +43,7 @@ struct AnimatedIntroContainer: View {
         totalSteps: totalSteps,
         onNext: handleNext,
         onBack: handleBack,
-        nextButtonTitle: "Continue",
+        nextButtonTitle: "Continuar",
         showBackButton: currentStep > 0
       )
       .animation(.easeInOut, value: currentStep)

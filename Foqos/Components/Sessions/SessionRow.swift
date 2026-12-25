@@ -16,7 +16,7 @@ struct SessionRow: View {
           .font(.system(size: 24, weight: .bold, design: .rounded))
           .foregroundStyle(.primary)
 
-        Text("total")
+        Text("no total")
           .font(.title3)
           .fontWeight(.semibold)
           .foregroundStyle(.secondary)

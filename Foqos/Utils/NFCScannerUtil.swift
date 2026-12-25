@@ -17,7 +17,7 @@ class NFCScannerUtil: NSObject {
 
   func scan(profileName: String) {
     guard NFCReaderSession.readingAvailable else {
-      self.onError?("NFC scanning not available on this device")
+      self.onError?("Este aparelho não lê NFC")
       return
     }
 
@@ -26,18 +26,18 @@ class NFCScannerUtil: NSObject {
       delegate: self,
       queue: nil
     )
-    nfcSession?.alertMessage = "Hold your iPhone near an NFC tag to trigger " + profileName
+    nfcSession?.alertMessage = "Aproxime o iPhone do bloco Trégua para usar " + profileName
     nfcSession?.begin()
   }
 
   func writeURL(_ url: String) {
     guard NFCReaderSession.readingAvailable else {
-      self.onError?("NFC writing not available on this device")
+      self.onError?("Este aparelho não grava NFC")
       return
     }
 
     guard URL(string: url) != nil else {
-      self.onError?("Invalid URL format")
+      self.onError?("Endereço inválido")
       return
     }
 
@@ -47,7 +47,7 @@ class NFCScannerUtil: NSObject {
     let ndefSession = NFCNDEFReaderSession(
       delegate: self, queue: nil, invalidateAfterFirstRead: false)
     ndefSession.alertMessage =
-      "Hold your iPhone near an NFC tag to write the profile."
+      "Aproxime o iPhone de uma tag NFC para gravar o perfil."
     ndefSession.begin()
   }
 }
@@ -69,7 +69,7 @@ extension NFCScannerUtil: NFCTagReaderSessionDelegate {
 
     session.connect(to: tag) { error in
       if let error = error {
-        session.invalidate(errorMessage: "Connection error: \(error.localizedDescription)")
+        session.invalidate(errorMessage: "Erro de conexão: \(error.localizedDescription)")
         return
       }
 
@@ -81,7 +81,7 @@ extension NFCScannerUtil: NFCTagReaderSessionDelegate {
       case .miFare(let tag):
         self.readMiFareTag(tag, session: session)
       default:
-        session.invalidate(errorMessage: "Unsupported tag type")
+        session.invalidate(errorMessage: "Tipo de tag não compatível")
       }
     }
   }
@@ -206,7 +206,7 @@ extension NFCScannerUtil: NFCNDEFReaderSessionDelegate {
     _ session: NFCNDEFReaderSession, didDetect tags: [NFCNDEFTag]
   ) {
     guard let tag = tags.first else {
-      session.invalidate(errorMessage: "No tag found")
+      session.invalidate(errorMessage: "Nenhuma tag encontrada")
       return
     }
 
@@ -214,26 +214,26 @@ extension NFCScannerUtil: NFCNDEFReaderSessionDelegate {
       if let error = error {
         session.invalidate(
           errorMessage:
-            "Connection error: \(error.localizedDescription)")
+            "Erro de conexão: \(error.localizedDescription)")
         return
       }
 
       tag.queryNDEFStatus { status, capacity, error in
         guard error == nil else {
-          session.invalidate(errorMessage: "Failed to query tag")
+          session.invalidate(errorMessage: "Não foi possível ler a tag")
           return
         }
 
         switch status {
         case .notSupported:
           session.invalidate(
-            errorMessage: "Tag is not NDEF compliant")
+            errorMessage: "Esta tag não é compatível")
         case .readOnly:
-          session.invalidate(errorMessage: "Tag is read-only")
+          session.invalidate(errorMessage: "Esta tag não aceita gravação")
         case .readWrite:
           self.handleReadWrite(session, tag: tag)
         @unknown default:
-          session.invalidate(errorMessage: "Unknown tag status")
+          session.invalidate(errorMessage: "Estado da tag desconhecido")
         }
       }
     }
@@ -267,7 +267,7 @@ extension NFCScannerUtil: NFCNDEFReaderSessionDelegate {
       let url = URL(string: urlString),
       let urlPayload = NFCNDEFPayload.wellKnownTypeURIPayload(url: url)
     else {
-      session.invalidate(errorMessage: "Invalid URL")
+      session.invalidate(errorMessage: "Endereço inválido")
       return
     }
 
@@ -275,9 +275,9 @@ extension NFCScannerUtil: NFCNDEFReaderSessionDelegate {
     tag.writeNDEF(message) { error in
       if let error = error {
         session.invalidate(
-          errorMessage: "Write failed: \(error.localizedDescription)")
+          errorMessage: "Falha ao gravar: \(error.localizedDescription)")
       } else {
-        session.alertMessage = "Successfully wrote URL to tag"
+        session.alertMessage = "Endereço gravado na tag"
         session.invalidate()
       }
     }

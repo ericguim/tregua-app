@@ -81,7 +81,7 @@ enum WidgetDataStore {
         )
       },
       deepLinkURL: url,
-      focusMessage: profile?.customReminderMessage ?? "Make room for what matters.",
+      focusMessage: profile?.customReminderMessage ?? "Abra espaço para o que importa.",
       useProfileURL: configuration.useProfileURL,
       activity: .make(sessions: intervals, at: date),
       activityPeriod: configuration.activityPeriod,

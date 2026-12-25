@@ -19,7 +19,7 @@ struct CustomToggle: View {
 
     attributedDescription.append(AttributedString(" "))
 
-    var learnMore = AttributedString("Learn more")
+    var learnMore = AttributedString("Saiba mais")
     learnMore.link = learnMoreURL
     learnMore.foregroundColor = themeManager.themeColor
     attributedDescription.append(learnMore)

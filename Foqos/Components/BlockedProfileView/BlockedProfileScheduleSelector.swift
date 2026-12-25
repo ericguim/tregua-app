@@ -8,7 +8,7 @@ struct BlockedProfileScheduleSelector: View {
   var disabled: Bool = false
   var disabledText: String?
 
-  private var buttonText: String { "Set schedule" }
+  private var buttonText: String { "Definir horário" }
 
   private var daysCount: Int { schedule.days.count }
 
@@ -30,7 +30,7 @@ struct BlockedProfileScheduleSelector: View {
         .padding(.top, 4)
         .font(.caption)
     } else if daysCount == 0 {
-      Text("No Schedule Set")
+      Text("Sem horário definido")
         .foregroundStyle(.gray)
     } else {
       Text(schedule.summaryText)

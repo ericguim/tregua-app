@@ -20,89 +20,89 @@ private enum GuidedProfileStep: Int, CaseIterable, Identifiable {
   var title: String {
     switch self {
     case .name:
-      return "Name"
+      return "Nome"
     case .strategy:
-      return "Method"
+      return "Modo"
     case .apps:
       return "Apps"
     case .domains:
-      return "Websites"
+      return "Sites"
     case .strictUnlocks:
-      return "Unlocks"
+      return "Desbloqueios"
     case .schedule:
-      return "Schedule"
+      return "Horário"
     case .breaks:
-      return "Breaks"
+      return "Intervalos"
     case .strictSafeguards:
-      return "Protection"
+      return "Proteção"
     case .sessionSafeguards:
-      return "Session"
+      return "Sessão"
     case .notifications:
-      return "Notifications"
+      return "Notificações"
     case .review:
-      return "Review"
+      return "Revisão"
     }
   }
 
   var introTitle: String {
     switch self {
     case .name:
-      return "Name this profile"
+      return "Dê um nome ao perfil"
     case .strategy:
-      return "Choose how it starts and stops"
+      return "Escolha como começa e termina"
     case .apps:
-      return "Choose apps and how to block them"
+      return "Escolha os apps e como bloqueá-los"
     case .domains:
-      return "Choose domains and how to block them"
+      return "Escolha os sites e como bloqueá-los"
     case .strictUnlocks:
-      return "Set physical unlocks"
+      return "Defina os desbloqueios físicos"
     case .schedule:
-      return "Add a schedule"
+      return "Adicione um horário"
     case .breaks:
-      return "Allow breaks"
+      return "Permita intervalos"
     case .strictSafeguards:
-      return "Choose session protection"
+      return "Escolha a proteção da sessão"
     case .sessionSafeguards:
-      return "Choose session controls"
+      return "Escolha os controles da sessão"
     case .notifications:
-      return "Set notifications"
+      return "Defina as notificações"
     case .review:
-      return "Review your profile"
+      return "Revise seu perfil"
     }
   }
 
   var introDescription: String {
     switch self {
     case .name:
-      return "Profiles group the apps, websites, schedules, and rules you want to use together."
+      return "Um perfil reúne os apps, sites, horários e regras que você quer usar juntos."
     case .strategy:
       return
-        "Pick the blocking method that fits this profile. "
-        + "You can mix and match how you want to start and stop."
+        "Escolha o modo de bloqueio que combina com este perfil. "
+        + "Dá para combinar formas diferentes de começar e parar."
     case .apps:
-      return "Select the apps or categories this profile should restrict or allow."
+      return "Selecione os apps ou categorias que este perfil deve bloquear ou permitir."
     case .domains:
       return
-        "Add specific domains, choose how they're blocked in Safari, and optionally sync them with Trégua for Mac."
+        "Adicione sites específicos e escolha como eles são bloqueados no Safari."
     case .strictUnlocks:
       return
-        "Some strategies let any NFC tag, QR code, or barcode unlock profiles. "
-        + "Physical unlocks require a specific tag or code. You can add more than one."
+        "Alguns modos aceitam qualquer bloco Trégua, QR code ou código de barras. "
+        + "Aqui você exige um bloco ou código específico. Pode adicionar mais de um."
     case .schedule:
-      return "Schedules can start this profile automatically on selected days."
+      return "O horário inicia este perfil sozinho nos dias escolhidos."
     case .breaks:
-      return "Timed breaks let you pause once during a session without ending the profile."
+      return "O intervalo libera os apps por um tempo, sem encerrar a sessão."
     case .strictSafeguards:
       return
-        "These settings make it harder to work around restrictions "
-        + "by deleting or installing apps."
+        "Estes ajustes dificultam burlar o bloqueio "
+        + "apagando ou instalando apps."
     case .sessionSafeguards:
       return
-        "Control how active sessions can be stopped and whether emergency unblocks are allowed."
+        "Defina como a sessão pode ser encerrada e se há desbloqueio de emergência."
     case .notifications:
-      return "Live Activities and reminders can help you manage your session."
+      return "A Atividade ao Vivo e os lembretes ajudam a acompanhar a sessão."
     case .review:
-      return "Create the profile now, or go back to adjust any section."
+      return "Crie o perfil agora ou volte para ajustar algo."
     }
   }
 }
@@ -188,7 +188,7 @@ struct GuidedBlockedProfileCreationView: View {
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
           Button(action: handleBackAction) {
-            Label("Back", systemImage: "chevron.left")
+            Label("Voltar", systemImage: "chevron.left")
           }
         }
 
@@ -196,7 +196,7 @@ struct GuidedBlockedProfileCreationView: View {
           Button(action: { dismiss() }) {
             Image(systemName: "xmark")
           }
-          .accessibilityLabel("Cancel")
+          .accessibilityLabel("Cancelar")
         }
       }
       .sheet(isPresented: $showingActivityPicker) {
@@ -228,8 +228,8 @@ struct GuidedBlockedProfileCreationView: View {
       }
       .alert(item: $alertIdentifier) { alert in
         Alert(
-          title: Text("Error"),
-          message: Text(alert.errorMessage ?? "An unknown error occurred"),
+          title: Text("Erro"),
+          message: Text(alert.errorMessage ?? "Ocorreu um erro desconhecido"),
           dismissButton: .default(Text("OK"))
         )
       }
@@ -238,7 +238,7 @@ struct GuidedBlockedProfileCreationView: View {
 
   private var stepIntroHeader: some View {
     VStack(alignment: .leading, spacing: 10) {
-      Text("Step \(currentStepIndex + 1) of \(steps.count)")
+      Text("Passo \(currentStepIndex + 1) de \(steps.count)")
         .font(.caption)
         .fontWeight(.semibold)
         .foregroundStyle(.primary)
@@ -266,7 +266,7 @@ struct GuidedBlockedProfileCreationView: View {
 
   private var currentStepIntroTitle: String {
     if currentStep == .breaks && !draft.selectedStrategyAllowsTimedBreaks {
-      return "Breaks are off"
+      return "Intervalos desativados"
     }
 
     return currentStep.introTitle
@@ -275,7 +275,7 @@ struct GuidedBlockedProfileCreationView: View {
   private var currentStepIntroDescription: String {
     if currentStep == .breaks && !draft.selectedStrategyAllowsTimedBreaks {
       return
-        "Temporary Access already gives short opens for blocked apps and categories, so timed breaks are not needed."
+        "O acesso temporário já permite aberturas rápidas, então o intervalo não é necessário."
     }
 
     return currentStep.introDescription
@@ -285,7 +285,7 @@ struct GuidedBlockedProfileCreationView: View {
   private var stepContent: some View {
     switch currentStep {
     case .name:
-      guidedCard(title: "Name") {
+      guidedCard(title: "Nome") {
         BlockedProfileNameFields(
           draft: draft,
           disabled: false,
@@ -294,7 +294,7 @@ struct GuidedBlockedProfileCreationView: View {
       }
 
     case .strategy:
-      guidedCard(title: "Blocking Strategy") {
+      guidedCard(title: "Modo de bloqueio") {
         BlockedProfileStrategyFields(
           draft: draft,
           showingStrategyPicker: $showingStrategyPicker,
@@ -304,7 +304,7 @@ struct GuidedBlockedProfileCreationView: View {
       }
 
     case .apps:
-      guidedCard(title: (draft.enableAllowMode ? "Allowed" : "Blocked") + " Apps") {
+      guidedCard(title: draft.enableAllowMode ? "Apps permitidos" : "Apps bloqueados") {
         BlockedProfileAppsFields(
           draft: draft,
           showingActivityPicker: $showingActivityPicker,
@@ -314,7 +314,7 @@ struct GuidedBlockedProfileCreationView: View {
       }
 
     case .domains:
-      guidedCard(title: (draft.enableAllowModeDomain ? "Allowed" : "Blocked") + " Domains") {
+      guidedCard(title: draft.enableAllowModeDomain ? "Sites permitidos" : "Sites bloqueados") {
         BlockedProfileDomainsFields(
           draft: draft,
           showingDomainPicker: $showingDomainPicker,
@@ -324,12 +324,12 @@ struct GuidedBlockedProfileCreationView: View {
       }
 
     case .strictUnlocks:
-      guidedCard(title: "Physical Unlocks") {
+      guidedCard(title: "Desbloqueios físicos") {
         BlockedProfileStrictUnlocksFields(draft: draft, disabled: false)
       }
 
     case .schedule:
-      guidedCard(title: "Schedule") {
+      guidedCard(title: "Horário") {
         BlockedProfileScheduleFields(
           draft: draft,
           showingSchedulePicker: $showingSchedulePicker,
@@ -338,7 +338,7 @@ struct GuidedBlockedProfileCreationView: View {
       }
 
     case .breaks:
-      guidedCard(title: "Breaks") {
+      guidedCard(title: "Intervalos") {
         BlockedProfileBreaksFields(
           draft: draft,
           disabled: false,
@@ -347,7 +347,7 @@ struct GuidedBlockedProfileCreationView: View {
       }
 
     case .strictSafeguards:
-      guidedCard(title: "Session Protection") {
+      guidedCard(title: "Proteção da sessão") {
         BlockedProfileStrictSafeguardsFields(
           draft: draft,
           disabled: false,
@@ -356,7 +356,7 @@ struct GuidedBlockedProfileCreationView: View {
       }
 
     case .sessionSafeguards:
-      guidedCard(title: "Stop Options") {
+      guidedCard(title: "Opções para encerrar") {
         BlockedProfileSessionSafeguardsFields(
           draft: draft,
           disabled: false,
@@ -365,7 +365,7 @@ struct GuidedBlockedProfileCreationView: View {
       }
 
     case .notifications:
-      guidedCard(title: "Notifications") {
+      guidedCard(title: "Notificações") {
         BlockedProfileNotificationsFields(
           draft: draft,
           profile: nil,
@@ -375,7 +375,7 @@ struct GuidedBlockedProfileCreationView: View {
       }
 
     case .review:
-      guidedCard(title: "Summary") {
+      guidedCard(title: "Resumo") {
         GuidedProfileReviewContent(draft: draft)
       }
     }
@@ -401,7 +401,7 @@ struct GuidedBlockedProfileCreationView: View {
 
   private var stepControls: some View {
     ActionButton(
-      title: isLastStep ? "Create Profile" : "Next",
+      title: isLastStep ? "Criar perfil" : "Avançar",
       backgroundColor: themeManager.themeColor,
       isDisabled: !canContinue
     ) {
@@ -459,22 +459,22 @@ private struct GuidedProfileReviewContent: View {
 
   var body: some View {
     VStack(spacing: 0) {
-      reviewRow(title: "Name", value: draft.name)
+      reviewRow(title: "Nome", value: draft.name)
       reviewDivider
-      reviewRow(title: "Strategy", value: draft.selectedStrategy?.name ?? "NFC")
+      reviewRow(title: "Modo", value: draft.selectedStrategy?.name ?? "NFC")
       reviewDivider
       reviewRow(
         title: "Apps", value: FamilyActivityUtil.getCountDisplayText(draft.selectedActivity))
       reviewDivider
-      reviewRow(title: "Domains", value: domainSummary)
+      reviewRow(title: "Sites", value: domainSummary)
       reviewDivider
-      reviewRow(title: "Schedule", value: scheduleSummary)
+      reviewRow(title: "Horário", value: scheduleSummary)
       reviewDivider
-      reviewRow(title: "Breaks", value: breaksSummary)
+      reviewRow(title: "Intervalos", value: breaksSummary)
       reviewDivider
-      reviewRow(title: "Safeguards", value: safeguardsSummary)
+      reviewRow(title: "Proteções", value: safeguardsSummary)
       reviewDivider
-      reviewRow(title: "Notifications", value: notificationsSummary)
+      reviewRow(title: "Notificações", value: notificationsSummary)
     }
   }
 
@@ -504,74 +504,74 @@ private struct GuidedProfileReviewContent: View {
 
   private var domainSummary: String {
     if draft.domains.isEmpty {
-      return "No domains selected"
+      return "Nenhum site selecionado"
     }
 
-    return "\(draft.domains.count) \(draft.domains.count == 1 ? "domain" : "domains")"
+    return "\(draft.domains.count) \(draft.domains.count == 1 ? "site" : "sites")"
   }
 
   private var scheduleSummary: String {
-    return draft.schedule.days.isEmpty ? "No schedule set" : draft.schedule.summaryText
+    return draft.schedule.days.isEmpty ? "Sem horário definido" : draft.schedule.summaryText
   }
 
   private var breaksSummary: String {
     if !draft.selectedStrategyAllowsTimedBreaks {
-      return "Not needed"
+      return "Não é necessário"
     }
 
     guard draft.enableBreaks else {
-      return "Disabled"
+      return "Desativado"
     }
 
     if draft.allowMultipleBreaks {
-      return "\(draft.breakTimeInMinutes) minutes, reusable"
+      return "\(draft.breakTimeInMinutes) minutos, em partes"
     }
 
-    return "\(draft.breakTimeInMinutes) minutes"
+    return "\(draft.breakTimeInMinutes) minutos"
   }
 
   private var safeguardsSummary: String {
     var enabled: [String] = []
 
     if draft.enableHardMode && draft.selectedStrategyAllowsHardMode {
-      enabled.append("Hard Mode: \(DateFormatters.formatMinutes(draft.hardModeDurationInMinutes))")
+      enabled.append("Modo firme: \(DateFormatters.formatMinutes(draft.hardModeDurationInMinutes))")
     }
 
     if draft.enableStrictMode {
-      enabled.append("App deletion blocked")
+      enabled.append("Apagar apps bloqueado")
     }
 
     if draft.enableBlockAppInstallation {
-      enabled.append("New app installs blocked")
+      enabled.append("Instalar apps bloqueado")
     }
 
     if draft.disableBackgroundStops {
-      enabled.append("Trégua required to stop")
+      enabled.append("Só encerra pelo Trégua")
     }
 
     if !draft.enableEmergencyUnblock {
-      enabled.append("Emergency unblock disabled")
+      enabled.append("Sem desbloqueio de emergência")
     }
 
-    return enabled.isEmpty ? "Default" : enabled.joined(separator: ", ")
+    return enabled.isEmpty ? "Padrão" : enabled.joined(separator: ", ")
   }
 
   private var notificationsSummary: String {
     var enabled: [String] = []
 
     if draft.enableLiveActivity {
-      enabled.append("Live Activity")
+      enabled.append("Atividade ao Vivo")
     }
 
     if draft.enableBlockingWarnings {
-      enabled.append("Warn before blocking")
+      enabled.append("Avisar antes de bloquear")
     }
 
     if draft.enableReminder {
-      enabled.append("Reminder")
+      enabled.append("Lembrete")
     }
 
-    return enabled.isEmpty ? "Disabled" : enabled.joined(separator: ", ")
+    return enabled.isEmpty ? "Desativado" : enabled.joined(separator: ", ")
   }
 }
 

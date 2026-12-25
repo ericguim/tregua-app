@@ -32,7 +32,7 @@ struct StrategyDetailsSheet: View {
           .padding(.horizontal, 8)
 
           ActionButton(
-            title: isSelected ? "Selected" : "Use this strategy",
+            title: isSelected ? "Selecionado" : "Usar este modo",
             backgroundColor: themeManager.themeColor,
             isDisabled: isSelected,
             action: onSelect
@@ -40,14 +40,14 @@ struct StrategyDetailsSheet: View {
         }
         .padding(24)
       }
-      .navigationTitle("Details")
+      .navigationTitle("Detalhes")
       .navigationBarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
           Button(action: onCancel) {
             Image(systemName: "xmark")
           }
-          .accessibilityLabel("Cancel")
+          .accessibilityLabel("Cancelar")
         }
       }
     }

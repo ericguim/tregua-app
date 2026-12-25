@@ -192,8 +192,6 @@
 				Intents/BreakControlIntent.swift,
 				Intents/FoqosControlError.swift,
 				Intents/ProfileControlIntent.swift,
-				LiveActivityAssets.xcassets,
-				Models/AppIconOption.swift,
 				Models/FoqosControlState.swift,
 				Models/BlockedProfiles.swift,
 				Models/BlockedProfileSessions.swift,
@@ -833,10 +831,10 @@
 				};
 			};
 			buildConfigurationList = 801B20902CB363A10073E9E2 /* Build configuration list for PBXProject "foqos" */;
-			developmentRegion = en;
+			developmentRegion = "pt-BR";
 			hasScannedForEncodings = 0;
 			knownRegions = (
-				en,
+				"pt-BR",
 				Base,
 			);
 			mainGroup = 801B208C2CB363A10073E9E2;
@@ -1254,7 +1252,6 @@
 		801B20BB2CB363A20073E9E2 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "foqos-icon-blue foqos-icon-cat foqos-icon-original foqos-icon-pop";
 				ASSETCATALOG_COMPILER_APPICON_NAME = "foqos-icon";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
@@ -1271,8 +1268,8 @@
 				INFOPLIST_FILE = foqos/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Trégua";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-				INFOPLIST_KEY_NFCReaderUsageDescription = "This app uses NFC to scan tags for item identification.";
-				INFOPLIST_KEY_NSCameraUsageDescription = "We need camera access to scan QR codes to active/deactivate profiles";
+				INFOPLIST_KEY_NFCReaderUsageDescription = "O Trégua usa NFC para ler o seu bloco e iniciar ou encerrar o bloqueio.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "O Trégua usa a câmera para ler QR codes e códigos de barras que iniciam ou encerram o bloqueio.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
@@ -1303,7 +1300,6 @@
 		801B20BC2CB363A20073E9E2 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "foqos-icon-blue foqos-icon-cat foqos-icon-original foqos-icon-pop";
 				ASSETCATALOG_COMPILER_APPICON_NAME = "foqos-icon";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
@@ -1320,8 +1316,8 @@
 				INFOPLIST_FILE = foqos/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Trégua";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-				INFOPLIST_KEY_NFCReaderUsageDescription = "This app uses NFC to scan tags for item identification.";
-				INFOPLIST_KEY_NSCameraUsageDescription = "We need camera access to scan QR codes to active/deactivate profiles";
+				INFOPLIST_KEY_NFCReaderUsageDescription = "O Trégua usa NFC para ler o seu bloco e iniciar ou encerrar o bloqueio.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "O Trégua usa a câmera para ler QR codes e códigos de barras que iniciam ou encerram o bloqueio.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;

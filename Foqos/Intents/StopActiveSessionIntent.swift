@@ -10,9 +10,9 @@ struct StopActiveSessionIntent: AppIntent {
     return modelContainer.mainContext
   }
 
-  static var title: LocalizedStringResource = "Stop Active Trégua Session"
+  static var title: LocalizedStringResource = "Encerrar sessão ativa do Trégua"
   static var description = IntentDescription(
-    "Attempts to stop any currently active Trégua session."
+    "Tenta encerrar a sessão ativa do Trégua."
   )
 
   static var openAppWhenRun: Bool = false
@@ -28,14 +28,14 @@ struct StopActiveSessionIntent: AppIntent {
     guard let blockedProfile = strategyManager.activeSession?.blockedProfile,
       strategyManager.isBlocking
     else {
-      return .result(value: true, dialog: "No active Trégua session to stop")
+      return .result(value: true, dialog: "Não há sessão do Trégua para encerrar")
     }
 
     let profileName = blockedProfile.name
 
     // Check if the profile has background stops disabled
     if blockedProfile.disableBackgroundStops {
-      return .result(value: false, dialog: "Background stop disabled for profile: \(profileName)")
+      return .result(value: false, dialog: "Este perfil só pode ser encerrado dentro do Trégua: \(profileName)")
     }
 
     // Stop the session using the manual strategy
@@ -48,6 +48,6 @@ struct StopActiveSessionIntent: AppIntent {
       return .result(value: false, dialog: "\(errorMessage)")
     }
 
-    return .result(value: true, dialog: "Stopped profile: \(profileName)")
+    return .result(value: true, dialog: "Perfil encerrado: \(profileName)")
   }
 }

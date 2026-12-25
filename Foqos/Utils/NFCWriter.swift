@@ -27,12 +27,12 @@ class NFCWriter: NSObject, ObservableObject {
 
   func writeURL(_ url: String) {
     guard NFCReaderSession.readingAvailable else {
-      self.errorMessage = "NFC writing not available on this device"
+      self.errorMessage = "Este aparelho não grava NFC"
       return
     }
 
     guard URL(string: url) != nil else {
-      self.errorMessage = "Invalid URL format"
+      self.errorMessage = "Endereço inválido"
       return
     }
 
@@ -45,7 +45,7 @@ class NFCWriter: NSObject, ObservableObject {
       delegate: self,
       queue: nil
     )
-    tagSession?.alertMessage = "Hold your iPhone near an NFC tag to write the profile."
+    tagSession?.alertMessage = "Aproxime o iPhone de uma tag NFC para gravar o perfil."
     tagSession?.begin()
 
     isScanning = true
@@ -68,9 +68,9 @@ extension NFCWriter: NFCTagReaderSessionDelegate {
           // User canceled - not an error
           break
         case .readerSessionInvalidationErrorSessionTimeout:
-          self.errorMessage = "Session timed out. Please try again."
+          self.errorMessage = "O tempo acabou. Tente de novo."
         case .readerTransceiveErrorTagConnectionLost:
-          self.errorMessage = "Tag moved away. Please hold it steady."
+          self.errorMessage = "A tag se afastou. Mantenha o iPhone parado."
         default:
           // Log the actual error for debugging
           print("⚠️ NFC Writer error: \(readerError.code.rawValue) - \(error.localizedDescription)")
@@ -82,14 +82,14 @@ extension NFCWriter: NFCTagReaderSessionDelegate {
 
   func tagReaderSession(_ session: NFCTagReaderSession, didDetect tags: [NFCTag]) {
     guard let tag = tags.first else {
-      session.invalidate(errorMessage: "No tag found")
+      session.invalidate(errorMessage: "Nenhuma tag encontrada")
       return
     }
 
     session.connect(to: tag) { error in
       if error != nil {
         session.invalidate(
-          errorMessage: "Connection error. Please hold tag steady and try again.")
+          errorMessage: "Erro de conexão. Mantenha a tag parada e tente de novo.")
         return
       }
 
@@ -102,13 +102,13 @@ extension NFCWriter: NFCTagReaderSessionDelegate {
       case .iso7816:
         // ISO7816 tags (smart cards, payment cards) cannot be written to
         session.invalidate(
-          errorMessage: "This type of card cannot be written to.")
+          errorMessage: "Este tipo de cartão não aceita gravação.")
       case .feliCa:
         // FeliCa tags (Sony) cannot be written to with NDEF
         session.invalidate(
-          errorMessage: "This type of card cannot be written to.")
+          errorMessage: "Este tipo de cartão não aceita gravação.")
       @unknown default:
-        session.invalidate(errorMessage: "Unsupported tag type")
+        session.invalidate(errorMessage: "Tipo de tag não compatível")
       }
     }
   }
@@ -120,7 +120,7 @@ extension NFCWriter: NFCTagReaderSessionDelegate {
       if error != nil {
         // Tag doesn't support NDEF queries (Amiibos, hotel cards, etc.)
         session.invalidate(
-          errorMessage: "This tag cannot be written to. Use a blank NFC tag instead.")
+          errorMessage: "Esta tag não aceita gravação. Use uma tag NFC em branco.")
         return
       }
 
@@ -128,14 +128,14 @@ extension NFCWriter: NFCTagReaderSessionDelegate {
       case .notSupported:
         // Tag detected but doesn't support NDEF (proprietary format)
         session.invalidate(
-          errorMessage: "This tag uses a proprietary format. Use a blank NFC tag instead.")
+          errorMessage: "Esta tag usa um formato fechado. Use uma tag NFC em branco.")
       case .readOnly:
         session.invalidate(
-          errorMessage: "This tag is locked and cannot be modified.")
+          errorMessage: "Esta tag está travada e não pode ser alterada.")
       case .readWrite:
         self.writeNDEFToTag(tag, session: session, capacity: capacity)
       @unknown default:
-        session.invalidate(errorMessage: "Unknown tag status")
+        session.invalidate(errorMessage: "Estado da tag desconhecido")
       }
     }
   }
@@ -146,21 +146,21 @@ extension NFCWriter: NFCTagReaderSessionDelegate {
     tag.queryNDEFStatus { status, capacity, error in
       if error != nil {
         session.invalidate(
-          errorMessage: "This tag cannot be written to. Use a blank NFC tag instead.")
+          errorMessage: "Esta tag não aceita gravação. Use uma tag NFC em branco.")
         return
       }
 
       switch status {
       case .notSupported:
         session.invalidate(
-          errorMessage: "This tag uses a proprietary format. Use a blank NFC tag instead.")
+          errorMessage: "Esta tag usa um formato fechado. Use uma tag NFC em branco.")
       case .readOnly:
         session.invalidate(
-          errorMessage: "This tag is locked and cannot be modified.")
+          errorMessage: "Esta tag está travada e não pode ser alterada.")
       case .readWrite:
         self.writeNDEFToTag(tag, session: session, capacity: capacity)
       @unknown default:
-        session.invalidate(errorMessage: "Unknown tag status")
+        session.invalidate(errorMessage: "Estado da tag desconhecido")
       }
     }
   }
@@ -171,7 +171,7 @@ extension NFCWriter: NFCTagReaderSessionDelegate {
       let url = URL(string: urlString),
       let urlPayload = NFCNDEFPayload.wellKnownTypeURIPayload(url: url)
     else {
-      session.invalidate(errorMessage: "Invalid URL format")
+      session.invalidate(errorMessage: "Endereço inválido")
       return
     }
 
@@ -198,7 +198,7 @@ extension NFCWriter: NFCTagReaderSessionDelegate {
     let messageSize = message.length
     if messageSize > capacity {
       session.invalidate(
-        errorMessage: "URL too long for this tag (\(messageSize) > \(capacity) bytes)")
+        errorMessage: "Endereço longo demais para esta tag (\(messageSize) > \(capacity) bytes)")
       return
     }
 
@@ -206,9 +206,9 @@ extension NFCWriter: NFCTagReaderSessionDelegate {
     tag.writeNDEF(message) { error in
       if error != nil {
         session.invalidate(
-          errorMessage: "Write failed. Please try again.")
+          errorMessage: "Falha ao gravar. Tente de novo.")
       } else {
-        session.alertMessage = "✓ Successfully wrote profile to tag"
+        session.alertMessage = "✓ Perfil gravado na tag"
         DispatchQueue.main.async {
           self.isScanning = false
         }

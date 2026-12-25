@@ -35,7 +35,7 @@ class DeviceActivityMonitorExtension: DeviceActivityMonitor {
 
     postWarning(
       for: activity, profile: profile, deadline: start,
-      message: "Scheduled blocking starts at \(start.formatted(date: .omitted, time: .shortened)).")
+      message: "O bloqueio programado começa às \(start.formatted(date: .omitted, time: .shortened)).")
   }
 
   override func intervalWillEndWarning(for activity: DeviceActivityName) {
@@ -66,7 +66,7 @@ class DeviceActivityMonitorExtension: DeviceActivityMonitor {
 
     postWarning(
       for: activity, profile: profile, deadline: interval.end,
-      message: "\(name) ends at \(interval.end.formatted(date: .omitted, time: .shortened)).")
+      message: "\(name) termina às \(interval.end.formatted(date: .omitted, time: .shortened)).")
   }
 
   static func endingAccess(
@@ -76,19 +76,19 @@ class DeviceActivityMonitorExtension: DeviceActivityMonitor {
     if activity == BreakTimerActivity().getDeviceActivityName(from: profileID),
       session.breakStartTime != nil, session.breakEndTime == nil
     {
-      return "Break"
+      return "Intervalo"
     }
     if activity == PauseTimerActivity().getDeviceActivityName(from: profileID),
       session.pauseStartTime != nil, session.pauseEndTime == nil
     {
-      return "Pause"
+      return "Pausa"
     }
     guard let ids = SoftUnblockGrantScheduler.identifiers(from: activity),
       ids.profileId == session.blockedProfileId, ids.sessionId == session.id,
       let grant = SoftUnblockGrantStore.grant(id: ids.grantId, sessionId: ids.sessionId),
       !grant.isExpired(at: now)
     else { return nil }
-    return "Temporary Access"
+    return "Acesso temporário"
   }
 
   private func postWarning(

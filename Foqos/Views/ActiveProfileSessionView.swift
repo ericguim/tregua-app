@@ -52,7 +52,7 @@ struct ActiveProfileSessionView: View {
   }
 
   private var breakButtonTitle: String {
-    "Hold to " + (isBreakActive ? "Stop Break" : "Start Break")
+    "Segure para " + (isBreakActive ? "encerrar o intervalo" : "começar o intervalo")
   }
 
   private var focusMessage: String {
@@ -64,7 +64,7 @@ struct ActiveProfileSessionView: View {
 
   private var strategyName: String {
     guard let strategyId = profile.blockingStrategyId else {
-      return "No Strategy"
+      return "Sem modo"
     }
     return StrategyManager.getStrategyFromId(id: strategyId).name
   }
@@ -127,7 +127,7 @@ struct ActiveProfileSessionView: View {
       alertMessage = message
       showingAlert = true
     }
-    .alert("Whoops", isPresented: $showingAlert) {
+    .alert("Ops", isPresented: $showingAlert) {
       Button("OK", role: .cancel) {
         dismissAlert()
       }
@@ -168,7 +168,7 @@ struct ActiveProfileSessionView: View {
         .contentShape(Circle())
     }
     .foregroundStyle(.primary)
-    .accessibilityLabel("Close")
+    .accessibilityLabel("Fechar")
   }
 
   #if DEBUG
@@ -211,10 +211,10 @@ struct ActiveProfileSessionView: View {
 
   private var statusMessage: String? {
     if isPauseActive {
-      return "Paused"
+      return "Em pausa"
     }
     if isBreakActive {
-      return "On a Break"
+      return "Em intervalo"
     }
     return nil
   }
@@ -236,7 +236,7 @@ struct ActiveProfileSessionView: View {
       .minimumScaleFactor(0.5)
       .contentTransition(.numericText())
       .animation(.default, value: displayTime)
-      .accessibilityLabel("Session time")
+      .accessibilityLabel("Tempo de sessão")
       .accessibilityValue(DateFormatters.formatDurationClock(displayTime))
   }
 
@@ -262,7 +262,7 @@ struct ActiveProfileSessionView: View {
         timer
 
         if let scheduledEndTime {
-          Text("Ends at \(scheduledEndTime, style: .time)")
+          Text("Termina às \(scheduledEndTime, style: .time)")
             .font(.subheadline)
             .foregroundStyle(.secondary)
         }
@@ -329,7 +329,7 @@ struct ActiveProfileSessionView: View {
     VStack(spacing: 12) {
       if isCountdownExpired && (activeSession?.canResetExpiredCountdown() ?? true) {
         VStack(spacing: 8) {
-          Text("This timer finished, but the session is still active.")
+          Text("O tempo acabou, mas a sessão continua ativa.")
             .font(.footnote)
             .fontWeight(.semibold)
             .foregroundStyle(.secondary)
@@ -337,7 +337,7 @@ struct ActiveProfileSessionView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
 
           ActiveSessionActionButton(
-            title: "Reset Session",
+            title: "Reiniciar sessão",
             iconName: "arrow.counterclockwise",
             role: .destructive,
             action: onExpiredCountdownReset
@@ -359,7 +359,7 @@ struct ActiveProfileSessionView: View {
           HStack(spacing: 12) {
             if profile.enableEmergencyUnblock {
               ActiveSessionActionButton(
-                title: "Emergency",
+                title: "Emergência",
                 iconName: "exclamationmark.triangle.fill",
                 role: .destructive,
                 action: {
@@ -383,7 +383,7 @@ struct ActiveProfileSessionView: View {
             let unlockTime = session.hardModeUnlockTime
           {
             Text(
-              "Stop available at \(unlockTime.formatted(date: .omitted, time: .shortened))"
+              "Você poderá encerrar às \(unlockTime.formatted(date: .omitted, time: .shortened))"
             )
             .font(.caption2)
             .foregroundStyle(.secondary)
@@ -427,7 +427,7 @@ struct ActiveProfileSessionView: View {
 
           Spacer()
 
-          Button("Reset") {
+          Button("Restaurar") {
             settings = .defaultValue
           }
           .font(.subheadline.weight(.semibold))
@@ -611,7 +611,7 @@ private struct SoftUnblockActiveGrantsCard: View {
           }
 
           if overflowCount > 0 {
-            Text("+\(overflowCount) more active")
+            Text("+\(overflowCount) ativos")
               .font(.caption)
               .fontWeight(.medium)
               .foregroundStyle(.secondary)
@@ -651,9 +651,9 @@ private struct SoftUnblockActiveGrantRow: View {
   private var accessibilityCountdownText: String {
     let minutes = remainingSeconds / 60
     let seconds = remainingSeconds % 60
-    let minuteLabel = minutes == 1 ? "minute" : "minutes"
-    let secondLabel = seconds == 1 ? "second" : "seconds"
-    return "\(minutes) \(minuteLabel), \(seconds) \(secondLabel) remaining"
+    let minuteLabel = minutes == 1 ? "minuto" : "minutos"
+    let secondLabel = seconds == 1 ? "segundo" : "segundos"
+    return "Faltam \(minutes) \(minuteLabel) e \(seconds) \(secondLabel)"
   }
 
   var body: some View {

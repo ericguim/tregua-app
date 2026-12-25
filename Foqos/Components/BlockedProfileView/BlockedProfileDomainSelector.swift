@@ -10,7 +10,7 @@ struct BlockedProfileDomainSelector: View {
   var disabledText: String?
 
   private var title: String {
-    return allowMode ? "Allowed" : "Blocked"
+    return allowMode ? "Permitidos" : "Bloqueados"
   }
 
   private var domainCount: Int {
@@ -19,8 +19,8 @@ struct BlockedProfileDomainSelector: View {
 
   private var buttonText: String {
     return allowMode
-      ? "Select Domains to Allow"
-      : "Select Domains to Restrict"
+      ? "Selecionar sites permitidos"
+      : "Selecionar sites bloqueados"
   }
 
   var body: some View {
@@ -41,10 +41,10 @@ struct BlockedProfileDomainSelector: View {
         .padding(.top, 4)
         .font(.caption)
     } else if domainCount == 0 {
-      Text("No domains selected")
+      Text("Nenhum site selecionado")
         .foregroundStyle(.gray)
     } else {
-      Text("\(domainCount) \(domainCount == 1 ? "domain" : "domains") selected")
+      Text(domainCount == 1 ? "1 site selecionado" : "\(domainCount) sites selecionados")
         .font(.footnote)
         .foregroundStyle(.gray)
         .padding(.top, 4)

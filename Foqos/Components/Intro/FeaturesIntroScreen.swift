@@ -9,21 +9,21 @@ struct FeaturesIntroScreen: View {
   let features = [
     Feature(
       imageName: "NFCStickerLogo",
-      title: "NFC Tags",
+      title: "Bloco Trégua",
       description:
-        "Tap your phone on an NFC tag to instantly start or stop a focus session. You can buy them on Amazon for a few dollars."
+        "Encoste o iPhone no seu bloco Trégua para começar ou encerrar uma sessão na hora."
     ),
     Feature(
       imageName: "QRStickerLogo",
-      title: "QR Codes",
+      title: "QR codes",
       description:
-        "Scan a QR code to control your focus sessions. Place codes around your space to create intentional focus triggers. You can even use barcodes."
+        "Ainda não tem um bloco? Use um QR code para controlar suas sessões. Até o código de barras de um livro serve."
     ),
     Feature(
       imageName: "TimerSticker",
-      title: "Smart Schedules",
+      title: "Horários",
       description:
-        "Set up automatic focus sessions based on your routine. Create schedules for work, study, personal time, and more."
+        "Programe sessões automáticas de acordo com a sua rotina: trabalho, estudo, descanso e o que mais quiser."
     ),
   ]
 
@@ -31,13 +31,13 @@ struct FeaturesIntroScreen: View {
     VStack(spacing: 0) {
       // Header
       VStack(spacing: 8) {
-        Text("Powerful Features")
+        Text("Como funciona")
           .font(.system(size: 34, weight: .bold))
           .foregroundColor(.primary)
           .opacity(showContent ? 1 : 0)
           .offset(y: showContent ? 0 : -20)
 
-        Text("Everything you need to stay focused")
+        Text("Três jeitos de dar uma trégua ao celular")
           .font(.system(size: 16))
           .foregroundColor(.secondary)
           .opacity(showContent ? 1 : 0)
@@ -108,7 +108,7 @@ struct FeaturesIntroScreen: View {
         Image(systemName: "hand.tap.fill")
           .font(.system(size: 14))
           .foregroundColor(.secondary)
-        Text("Tap icons to explore features")
+        Text("Toque nos ícones para conhecer cada um")
           .font(.system(size: 14))
           .foregroundColor(.secondary)
       }

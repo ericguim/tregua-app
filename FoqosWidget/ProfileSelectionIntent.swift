@@ -19,7 +19,7 @@ struct WidgetProfileEntity: AppEntity {
   }
 
   static var typeDisplayRepresentation = TypeDisplayRepresentation(
-    name: "Profile"
+    name: "Perfil"
   )
 
   static var defaultQuery = WidgetProfileQuery()
@@ -47,18 +47,18 @@ struct WidgetProfileQuery: EntityQuery {
 
 // MARK: - Widget Configuration Intent
 struct ProfileSelectionIntent: WidgetConfigurationIntent {
-  static var title: LocalizedStringResource = "Select Profile"
-  static var description = IntentDescription("Choose which profile to display in the widget")
+  static var title: LocalizedStringResource = "Selecionar perfil"
+  static var description = IntentDescription("Escolha o perfil que aparece no widget")
 
-  @Parameter(title: "Activity view", default: .week)
+  @Parameter(title: "Visão da atividade", default: .week)
   var activityPeriod: WidgetActivityPeriod
 
-  @Parameter(title: "Profile", description: "The profile to monitor in the widget")
+  @Parameter(title: "Perfil", description: "O perfil acompanhado pelo widget")
   var profile: WidgetProfileEntity?
 
   @Parameter(
-    title: "Quick Launch",
-    description: "Launch the profile directly without navigating to the app")
+    title: "Início rápido",
+    description: "Inicia o perfil direto, sem navegar pelo app")
   var useProfileURL: Bool?
 
   init() {

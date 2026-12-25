@@ -28,12 +28,12 @@ struct ProfileInsightsFilterMenu: View {
       Button {
         onSelectFilter(.thisMonth)
       } label: {
-        Label("This Month", systemImage: selectedFilter == .thisMonth ? "checkmark" : "calendar")
+        Label("Este mês", systemImage: selectedFilter == .thisMonth ? "checkmark" : "calendar")
       }
       Button {
         onSelectFilter(.lastMonth)
       } label: {
-        Label("Last Month", systemImage: selectedFilter == .lastMonth ? "checkmark" : "arrow.left")
+        Label("Mês passado", systemImage: selectedFilter == .lastMonth ? "checkmark" : "arrow.left")
       }
 
       Divider()
@@ -42,7 +42,7 @@ struct ProfileInsightsFilterMenu: View {
         onSelectFilter(.thisWeek)
       } label: {
         Label(
-          "This Week",
+          "Esta semana",
           systemImage: selectedFilter == .thisWeek
             ? "checkmark" : "calendar.day.timeline.left")
       }
@@ -50,7 +50,7 @@ struct ProfileInsightsFilterMenu: View {
         onSelectFilter(.lastWeek)
       } label: {
         Label(
-          "Last Week",
+          "Semana passada",
           systemImage: selectedFilter == .lastWeek
             ? "checkmark" : "calendar.day.timeline.right")
       }
@@ -59,7 +59,7 @@ struct ProfileInsightsFilterMenu: View {
 
       Button(action: onSelectDate) {
         Label(
-          viewMode == .week ? "Select Week..." : "Select Month...",
+          viewMode == .week ? "Escolher semana..." : "Escolher mês...",
           systemImage: isSpecificFilter ? "checkmark" : "calendar.view.day"
         )
       }
@@ -70,10 +70,10 @@ struct ProfileInsightsFilterMenu: View {
         onSelectFilter(.allSessions)
       } label: {
         Label(
-          "All Sessions", systemImage: selectedFilter == .allSessions ? "checkmark" : "list.bullet")
+          "Todas as sessões", systemImage: selectedFilter == .allSessions ? "checkmark" : "list.bullet")
       }
       Button(role: .destructive, action: onDeleteAll) {
-        Label("Delete All Sessions", systemImage: "trash")
+        Label("Apagar todas as sessões", systemImage: "trash")
       }
     } label: {
       HStack(spacing: 4) {
@@ -105,13 +105,13 @@ struct ProfileInsightsFilterMenu: View {
   private var filterMenuTitle: String {
     switch selectedFilter {
     case .thisWeek:
-      return "This Week"
+      return "Esta semana"
     case .lastWeek:
-      return "Last Week"
+      return "Semana passada"
     case .thisMonth:
-      return "This Month"
+      return "Este mês"
     case .lastMonth:
-      return "Last Month"
+      return "Mês passado"
     case .specificWeek:
       return DateFormatters.formatWeekRange(
         start: weekSummary.weekStartDate, end: weekSummary.weekEndDate)
@@ -119,7 +119,7 @@ struct ProfileInsightsFilterMenu: View {
       return DateFormatters.formatMonthRange(
         start: monthSummary.monthStartDate, end: monthSummary.monthEndDate)
     case .allSessions:
-      return "All Sessions"
+      return "Todas as sessões"
     }
   }
 

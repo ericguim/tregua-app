@@ -7,10 +7,10 @@ struct BlockedProfileHardModeFields: View {
 
   var body: some View {
     CustomToggle(
-      title: "Hard Mode",
+      title: "Modo firme",
       description: draft.selectedStrategyAllowsHardMode
-        ? "Hide the Stop button for a set time."
-        : "Unavailable for timers. Hide the Stop button instead.",
+        ? "Esconde o botão Encerrar por um tempo."
+        : "Não funciona nos modos com tempo. Neles, desative o botão Encerrar.",
       isOn: $draft.enableHardMode,
       isDisabled: disabled || !draft.selectedStrategyAllowsHardMode
     )
@@ -18,7 +18,7 @@ struct BlockedProfileHardModeFields: View {
     if draft.enableHardMode && draft.selectedStrategyAllowsHardMode {
       VStack(alignment: .leading, spacing: 10) {
         HStack {
-          Text("Lock Duration")
+          Text("Duração da trava")
           Spacer()
           Text(DateFormatters.formatMinutes(draft.hardModeDurationInMinutes))
             .fontWeight(.semibold)
@@ -35,7 +35,7 @@ struct BlockedProfileHardModeFields: View {
           step: 30
         )
         .tint(themeManager.themeColor)
-        .accessibilityLabel("Hard Mode lock duration")
+        .accessibilityLabel("Duração da trava do modo firme")
         .accessibilityValue(DateFormatters.formatMinutes(draft.hardModeDurationInMinutes))
 
         HStack {

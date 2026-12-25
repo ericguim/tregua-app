@@ -4,9 +4,9 @@ import SwiftUI
 final class NFCSoftUnblockBlockingStrategy: BlockingStrategy {
   static var id: String = SoftUnblockSessionLifecycleHandler.nfcStrategyId
 
-  var name: String = "Temporary Access + NFC"
+  var name: String = "Acesso temporário + bloco"
   var description: String =
-    "Block your apps, but allow a few short opens when you need them. Scan an NFC tag to stop the session."
+    "Bloqueia os apps, mas permite algumas aberturas rápidas quando você precisar. Encoste no bloco para encerrar a sessão."
   var color: Color = .purple
   var pickerCategory: BlockingStrategyPickerCategory = .forever
 
@@ -45,7 +45,7 @@ final class NFCSoftUnblockBlockingStrategy: BlockingStrategy {
       initialConfiguration: SoftUnblockStrategyData.decode(profile.strategyData),
       onStart: { configuration in
         guard let data = SoftUnblockStrategyData.encode(configuration) else {
-          self.onErrorMessage?("Failed to save the temporary access settings.")
+          self.onErrorMessage?("Não foi possível salvar os ajustes de acesso temporário.")
           return
         }
 
@@ -55,7 +55,7 @@ final class NFCSoftUnblockBlockingStrategy: BlockingStrategy {
         do {
           try context.save()
         } catch {
-          self.onErrorMessage?("Failed to save the temporary access settings.")
+          self.onErrorMessage?("Não foi possível salvar os ajustes de acesso temporário.")
           return
         }
 
@@ -97,7 +97,7 @@ final class NFCSoftUnblockBlockingStrategy: BlockingStrategy {
         && !session.blockedProfile.canUnblock(withCode: code, type: .nfc)
       {
         self.onErrorMessage?(
-          "This NFC tag can't stop this profile."
+          "Este bloco não encerra este perfil."
         )
         return
       }
@@ -115,7 +115,7 @@ final class NFCSoftUnblockBlockingStrategy: BlockingStrategy {
     do {
       try context.save()
     } catch {
-      onErrorMessage?("Failed to save the completed session.")
+      onErrorMessage?("Não foi possível salvar a sessão concluída.")
     }
 
     appBlocker.deactivateRestrictions()

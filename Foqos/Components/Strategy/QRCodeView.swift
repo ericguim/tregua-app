@@ -34,7 +34,7 @@ struct QRCodeView: View {
         }
 
         // Description text
-        Text("Scan this code without the app running to start/stop this profile")
+        Text("Escaneie este código com a câmera, sem abrir o app, para iniciar ou encerrar este perfil")
           .font(.body)
           .multilineTextAlignment(.center)
           .foregroundColor(.secondary)
@@ -52,7 +52,7 @@ struct QRCodeView: View {
           ) {
             HStack {
               Image(systemName: "square.and.arrow.up")
-              Text("Share QR code")
+              Text("Compartilhar QR code")
             }
             .frame(maxWidth: .infinity)
             .padding()

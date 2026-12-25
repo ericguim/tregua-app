@@ -20,13 +20,13 @@ struct SessionDetailsView: View {
           PauseSection(session: session)
         }
       }
-      .navigationTitle("Session Details")
+      .navigationTitle("Detalhes da sessão")
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
           Button(action: { dismiss() }) {
             Image(systemName: "xmark")
           }
-          .accessibilityLabel("Close")
+          .accessibilityLabel("Fechar")
         }
       }
     }
@@ -39,10 +39,10 @@ private struct SessionInfoSection: View {
   let session: BlockedProfileSession
 
   var body: some View {
-    Section("Session Info") {
-      InfoRow(label: "Tag", value: session.tag)
-      InfoRow(label: "Profile", value: session.blockedProfile.name)
-      InfoRow(label: "Force Started", value: session.forceStarted ? "Yes" : "No")
+    Section("Informações da sessão") {
+      InfoRow(label: "Bloco ou código", value: session.tag)
+      InfoRow(label: "Perfil", value: session.blockedProfile.name)
+      InfoRow(label: "Início automático", value: session.forceStarted ? "Sim" : "Não")
     }
   }
 }
@@ -53,24 +53,24 @@ private struct TimingSection: View {
   let session: BlockedProfileSession
 
   var body: some View {
-    Section("Timing") {
+    Section("Horários") {
       InfoRow(
-        label: "Started",
+        label: "Início",
         value: DateFormatters.formatDate(session.startTime)
       )
 
       if let endTime = session.endTime {
         InfoRow(
-          label: "Ended",
+          label: "Término",
           value: DateFormatters.formatDate(endTime)
         )
       } else {
-        InfoRow(label: "Ended", value: "In Progress")
+        InfoRow(label: "Término", value: "Em andamento")
           .foregroundStyle(.secondary)
       }
 
       InfoRow(
-        label: "Duration",
+        label: "Duração",
         value: DateFormatters.formatDurationHoursMinutes(session.duration)
       )
     }
@@ -83,24 +83,24 @@ private struct BreakSection: View {
   let session: BlockedProfileSession
 
   var body: some View {
-    Section("Break") {
+    Section("Intervalo") {
       if let breakStartTime = session.breakStartTime {
         InfoRow(
-          label: "Started",
+          label: "Início",
           value: DateFormatters.formatDate(breakStartTime)
         )
       }
 
       if let breakEndTime = session.breakEndTime {
         InfoRow(
-          label: "Ended",
+          label: "Término",
           value: DateFormatters.formatDate(breakEndTime)
         )
       }
 
       if session.totalBreakDuration > 0 {
         InfoRow(
-          label: "Total Duration",
+          label: "Duração total",
           value: "\(Int(session.totalBreakDuration / 60))m"
         )
       }
@@ -123,24 +123,24 @@ private struct PauseSection: View {
   }
 
   var body: some View {
-    Section("Pause") {
+    Section("Pausa") {
       if let pauseStartTime = session.pauseStartTime {
         InfoRow(
-          label: "Started",
+          label: "Início",
           value: DateFormatters.formatDate(pauseStartTime)
         )
       }
 
       if let pauseEndTime = session.pauseEndTime {
         InfoRow(
-          label: "Ended",
+          label: "Término",
           value: DateFormatters.formatDate(pauseEndTime)
         )
       }
 
       if let pauseDuration = pauseDuration {
         InfoRow(
-          label: "Duration",
+          label: "Duração",
           value: DateFormatters.formatDurationShort(pauseDuration)
         )
       }

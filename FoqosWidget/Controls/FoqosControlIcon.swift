@@ -9,16 +9,16 @@ enum FoqosControlIcon: String, AppEnum {
   case timer
   case pause
 
-  static var typeDisplayRepresentation = TypeDisplayRepresentation(name: "Icon")
+  static var typeDisplayRepresentation = TypeDisplayRepresentation(name: "Ícone")
   static var caseDisplayRepresentations: [Self: DisplayRepresentation] = [
-    .hourglass: DisplayRepresentation(title: "Hourglass", image: .init(systemName: "hourglass")),
+    .hourglass: DisplayRepresentation(title: "Ampulheta", image: .init(systemName: "hourglass")),
     .shield: DisplayRepresentation(
-      title: "Shield", image: .init(systemName: "shield.lefthalf.filled")),
-    .block: DisplayRepresentation(title: "Block", image: .init(systemName: "hand.raised.fill")),
+      title: "Escudo", image: .init(systemName: "shield.lefthalf.filled")),
+    .block: DisplayRepresentation(title: "Bloqueio", image: .init(systemName: "hand.raised.fill")),
     .nfc: DisplayRepresentation(title: "NFC", image: .init(systemName: "wave.3.right")),
-    .qrCode: DisplayRepresentation(title: "QR Code", image: .init(systemName: "qrcode")),
-    .timer: DisplayRepresentation(title: "Timer", image: .init(systemName: "timer")),
-    .pause: DisplayRepresentation(title: "Pause", image: .init(systemName: "pause.circle.fill")),
+    .qrCode: DisplayRepresentation(title: "QR code", image: .init(systemName: "qrcode")),
+    .timer: DisplayRepresentation(title: "Tempo", image: .init(systemName: "timer")),
+    .pause: DisplayRepresentation(title: "Pausa", image: .init(systemName: "pause.circle.fill")),
   ]
 
   var systemImage: String {

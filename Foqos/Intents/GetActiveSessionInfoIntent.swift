@@ -10,9 +10,9 @@ struct GetActiveSessionInfoIntent: AppIntent {
     return modelContainer.mainContext
   }
 
-  static var title: LocalizedStringResource = "Get Active Session Info"
+  static var title: LocalizedStringResource = "Obter informações da sessão ativa"
   static var description = IntentDescription(
-    "Get the profile name, start date, and optional end date for the active Trégua session."
+    "Obtém o nome do perfil, o início e, se houver, o término da sessão ativa do Trégua."
   )
 
   static var openAppWhenRun: Bool = false
@@ -27,14 +27,14 @@ struct GetActiveSessionInfoIntent: AppIntent {
     guard let activeSession = strategyManager.activeSession, activeSession.isActive else {
       return .result(
         value: Optional<ActiveSessionInfoEntity>.none,
-        dialog: "No Trégua session is active."
+        dialog: "Não há sessão do Trégua ativa."
       )
     }
 
     let sessionInfo = ActiveSessionInfoEntity(session: activeSession)
     return .result(
       value: Optional(sessionInfo),
-      dialog: "\(activeSession.blockedProfile.name) is active."
+      dialog: "\(activeSession.blockedProfile.name) está ativo."
     )
   }
 }

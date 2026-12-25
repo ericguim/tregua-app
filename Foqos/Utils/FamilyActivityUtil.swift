@@ -31,7 +31,7 @@ struct FamilyActivityUtil {
   {
     let count = countSelectedActivities(selection, allowMode: allowMode)
 
-    return "\(count) items"
+    return "\(count) itens"
   }
 
   /// Determines if a warning should be shown for allow mode category selection

@@ -16,7 +16,7 @@ struct SoftUnblockConfigurationView: View {
   init(
     profileName: String,
     initialConfiguration: SoftUnblockStrategyData,
-    actionTitle: String = "Start Blocking",
+    actionTitle: String = "Começar a bloquear",
     onStart: @escaping (SoftUnblockStrategyData) -> Void
   ) {
     self.profileName = profileName
@@ -41,19 +41,19 @@ struct SoftUnblockConfigurationView: View {
         ScrollView {
           VStack(alignment: .leading, spacing: 28) {
             VStack(alignment: .leading, spacing: 8) {
-              Text("Temporary Access")
+              Text("Acesso temporário")
                 .font(.title2.bold())
 
-              Text("Choose how many times blocked apps can open, and for how long.")
+              Text("Escolha quantas vezes os apps bloqueados podem abrir e por quanto tempo.")
                 .font(.callout)
                 .foregroundColor(.secondary)
             }
 
             VStack(alignment: .leading, spacing: 12) {
-              Text("Allowed Opens")
+              Text("Aberturas permitidas")
                 .font(.headline)
 
-              Text("Each time you open a blocked app or category, it uses one.")
+              Text("Cada vez que você abre um app ou categoria bloqueada, gasta uma.")
                 .font(.caption)
                 .foregroundColor(.secondary)
 
@@ -66,7 +66,7 @@ struct SoftUnblockConfigurationView: View {
                     .font(.system(size: 40, weight: .bold, design: .rounded))
                     .contentTransition(.numericText())
 
-                  Text(maximumUnblockCount == 1 ? "open" : "opens")
+                  Text(maximumUnblockCount == 1 ? "abertura" : "aberturas")
                     .foregroundColor(.secondary)
                 }
               }
@@ -74,7 +74,7 @@ struct SoftUnblockConfigurationView: View {
             }
 
             VStack(alignment: .leading, spacing: 12) {
-              Text("Open Time")
+              Text("Tempo aberto")
                 .font(.headline)
 
               Text(formattedDuration)
@@ -102,12 +102,12 @@ struct SoftUnblockConfigurationView: View {
 
             VStack(alignment: .leading, spacing: 12) {
               HStack {
-                Text("Reset Opens")
+                Text("Renovar aberturas")
                   .font(.headline)
 
                 Spacer()
 
-                Toggle("Reset Opens", isOn: resetEnabledBinding)
+                Toggle("Renovar aberturas", isOn: resetEnabledBinding)
                   .labelsHidden()
                   .tint(themeManager.themeColor)
               }
@@ -156,7 +156,7 @@ struct SoftUnblockConfigurationView: View {
           Button(action: { dismiss() }) {
             Image(systemName: "xmark")
           }
-          .accessibilityLabel("Cancel")
+          .accessibilityLabel("Cancelar")
         }
       }
     }
@@ -212,24 +212,24 @@ struct SoftUnblockConfigurationView: View {
   }
 
   private var formattedDuration: String {
-    accessDurationInMinutes == 60 ? "1 hour" : "\(accessDurationInMinutes) minutes"
+    accessDurationInMinutes == 60 ? "1 hora" : "\(accessDurationInMinutes) minutos"
   }
 
   private var formattedResetInterval: String {
     let interval = allowanceResetIntervalInHours ?? lastAllowanceResetIntervalInHours
-    return interval == 1 ? "1 hour" : "\(interval) hours"
+    return interval == 1 ? "1 hora" : "\(interval) horas"
   }
 
   private var resetDescription: String {
     guard let allowanceResetIntervalInHours else {
-      return "Your opens do not reset during this session."
+      return "As aberturas não se renovam durante a sessão."
     }
 
     if allowanceResetIntervalInHours == 1 {
-      return "You get all your opens back every hour."
+      return "As aberturas se renovam a cada hora."
     }
 
-    return "You get all your opens back every \(allowanceResetIntervalInHours) hours."
+    return "As aberturas se renovam a cada \(allowanceResetIntervalInHours) horas."
   }
 }
 

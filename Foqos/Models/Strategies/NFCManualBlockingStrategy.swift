@@ -4,9 +4,9 @@ import SwiftUI
 class NFCManualBlockingStrategy: BlockingStrategy {
   static var id: String = "NFCManualBlockingStrategy"
 
-  var name: String = "NFC + Manual"
+  var name: String = "Manual + bloco"
   var description: String =
-    "Start in the app. To stop, scan any NFC tag. Use Strict Unlocks if you want only selected tags to work."
+    "Comece pelo app. Para parar, encoste em qualquer bloco Trégua. Use Desbloqueios físicos para aceitar só os blocos que você escolher."
   var color: Color = .yellow
   var pickerCategory: BlockingStrategyPickerCategory = .easyToStart
 
@@ -56,7 +56,7 @@ class NFCManualBlockingStrategy: BlockingStrategy {
         && !session.blockedProfile.canUnblock(withCode: tag, type: .nfc)
       {
         self.onErrorMessage?(
-          "This NFC tag is not allowed to unblock this profile. Physical unblock setting is on for this profile"
+          "Este bloco não pode desbloquear este perfil. O perfil só aceita os blocos escolhidos em Desbloqueios físicos."
         )
         return
       }

@@ -4,9 +4,9 @@ import SwiftUI
 class ShortcutTimerBlockingStrategy: BlockingStrategy {
   static var id: String = "ShortcutTimerBlockingStrategy"
 
-  var name: String = "Timer + Manual"
+  var name: String = "Tempo + manual"
   var description: String =
-    "Choose how long blocking should last. Stop early with the Stop button."
+    "Escolha quanto dura o bloqueio. Para parar antes, use o botão Encerrar."
   var color: Color = .mint
   var pickerCategory: BlockingStrategyPickerCategory = .timers
 
@@ -57,7 +57,7 @@ class ShortcutTimerBlockingStrategy: BlockingStrategy {
     forceStart: Bool
   ) -> (any View)? {
     guard profile.strategyData != nil else {
-      self.onErrorMessage?("No timer duration specified for this profile")
+      self.onErrorMessage?("Este perfil não tem uma duração definida")
       return nil
     }
 

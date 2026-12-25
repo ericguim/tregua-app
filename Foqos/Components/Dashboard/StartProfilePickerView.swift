@@ -44,7 +44,7 @@ struct StartProfilePickerView: View {
         if profiles.isEmpty {
           EmptyView(
             iconName: "person.crop.circle.badge.plus",
-            headingText: "Create a profile before starting a focus session"
+            headingText: "Crie um perfil antes de começar uma sessão"
           )
           .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
@@ -99,7 +99,7 @@ struct StartProfilePickerView: View {
       Image(systemName: "lock.fill")
         .foregroundStyle(themeManager.themeColor)
 
-      Text("A profile is already active. Stop it before starting another one.")
+      Text("Já há um perfil ativo. Encerre-o antes de iniciar outro.")
         .font(.subheadline)
         .foregroundStyle(.secondary)
         .fixedSize(horizontal: false, vertical: true)
@@ -116,11 +116,11 @@ struct StartProfilePickerView: View {
   private var goButton: some View {
     VStack(spacing: 8) {
       ShimmerLauncherButton(
-        title: "Go",
+        title: "Ir",
         imageName: "RacingFlagStickerIcon",
         height: 64,
         isEnabled: canGo,
-        accessibilityLabel: "Start selected profile",
+        accessibilityLabel: "Iniciar o perfil selecionado",
         action: goTapped
       )
     }

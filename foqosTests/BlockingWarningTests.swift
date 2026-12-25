@@ -142,10 +142,10 @@ final class BlockingWarningTests: ModelRegressionTestCase {
     XCTAssertNil(name(StrategyTimerActivity().getDeviceActivityName(from: id)))
     XCTAssertNil(name(sessionBreak))
     session.breakEndTime = nil
-    XCTAssertEqual(name(sessionBreak), "Break")
+    XCTAssertEqual(name(sessionBreak), "Intervalo")
     XCTAssertNil(name(pause))
     session.pauseEndTime = nil
-    XCTAssertEqual(name(pause), "Pause")
+    XCTAssertEqual(name(pause), "Pausa")
   }
 
   func testOnlyAnUnexpiredGrantInTheSameSessionProducesAnEndWarning() throws {

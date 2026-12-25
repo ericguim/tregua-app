@@ -4,9 +4,9 @@ import SwiftUI
 class QRTimerBlockingStrategy: BlockingStrategy {
   static var id: String = "QRTimerBlockingStrategy"
 
-  var name: String = "QR/Barcode + Timer"
+  var name: String = "Tempo + QR code"
   var description: String =
-    "Choose how long blocking should last. To stop early, scan any QR code or barcode. Use Strict Unlocks if you want only selected codes to work."
+    "Escolha quanto dura o bloqueio. Para parar antes, escaneie qualquer QR code ou código de barras. Use Desbloqueios físicos para aceitar só os códigos que você escolher."
   var color: Color = .mint
   var pickerCategory: BlockingStrategyPickerCategory = .timers
 
@@ -80,8 +80,8 @@ class QRTimerBlockingStrategy: BlockingStrategy {
     session: BlockedProfileSession
   ) -> (any View)? {
     return LabeledCodeScannerView(
-      heading: "Scan to stop",
-      subtitle: "Point your camera at a QR code to deactivate a profile."
+      heading: "Escaneie para encerrar",
+      subtitle: "Aponte a câmera para um QR code para desativar o perfil."
     ) { result in
       switch result {
       case .success(let result):
@@ -91,7 +91,7 @@ class QRTimerBlockingStrategy: BlockingStrategy {
           && !session.blockedProfile.canUnblock(withCode: tag, type: .qrCode)
         {
           self.onErrorMessage?(
-            "This QR code is not allowed to unblock this profile. Physical unblock setting is on for this profile"
+            "Este QR code não pode desbloquear este perfil. O perfil só aceita os códigos escolhidos em Desbloqueios físicos."
           )
           return
         }

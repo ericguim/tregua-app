@@ -83,7 +83,7 @@ struct BlockedProfileListView: View {
           .environment(\.editMode, $editMode)
         }
       }
-      .navigationTitle("Profiles")
+      .navigationTitle("Perfis")
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
           Button(action: { dismiss() }) {
@@ -102,13 +102,13 @@ struct BlockedProfileListView: View {
               Button {
                 editMode = .active
               } label: {
-                Label("Edit/Move", systemImage: "pencil")
+                Label("Editar ou mover", systemImage: "pencil")
               }
 
               Button {
                 showingDataExport = true
               } label: {
-                Label("Export Data", systemImage: "square.and.arrow.up")
+                Label("Exportar dados", systemImage: "square.and.arrow.up")
               }
             } label: {
               Image(systemName: "ellipsis.circle")
@@ -119,13 +119,13 @@ struct BlockedProfileListView: View {
               Button {
                 profileCreationDestination = .guided
               } label: {
-                Label("Guided Setup", systemImage: "list.bullet.clipboard")
+                Label("Passo a passo", systemImage: "list.bullet.clipboard")
               }
 
               Button {
                 profileCreationDestination = .advanced
               } label: {
-                Label("Full Profile Editor", systemImage: "slider.horizontal.3")
+                Label("Editor completo", systemImage: "slider.horizontal.3")
               }
             } label: {
               Image(systemName: "plus")
@@ -148,24 +148,24 @@ struct BlockedProfileListView: View {
         BlockedProfileDataExportView()
       }
       .alert(
-        "Cannot Delete Active Profile",
+        "Não dá para apagar um perfil ativo",
         isPresented: $showErrorAlert
       ) {
         Button("OK", role: .cancel) {}
       } message: {
         Text(
-          "You cannot delete a profile that is currently active. Please switch to a different profile first."
+          "Este perfil está ativo. Encerre a sessão antes de apagá-lo."
         )
       }
-      .alert("Unlock to Delete", isPresented: $showingUnlockForDeletion) {
-        Button("Cancel", role: .cancel) { profileToUnlockForDeletion = nil }
-        Button("Open Profile") {
+      .alert("Desbloqueie para apagar", isPresented: $showingUnlockForDeletion) {
+        Button("Cancelar", role: .cancel) { profileToUnlockForDeletion = nil }
+        Button("Abrir perfil") {
           editMode = .inactive
           profileToEdit = profileToUnlockForDeletion
           profileToUnlockForDeletion = nil
         }
       } message: {
-        Text("Open this profile and enter its password before deleting it from the profile menu.")
+        Text("Abra o perfil e digite a senha dele antes de apagá-lo pelo menu.")
       }
     }
   }

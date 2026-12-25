@@ -10,16 +10,16 @@ struct StopProfileIntent: AppIntent {
     return modelContainer.mainContext
   }
 
-  @Parameter(title: "Profile") var profile: BlockedProfileEntity
+  @Parameter(title: "Perfil") var profile: BlockedProfileEntity
 
-  static var title: LocalizedStringResource = "Stop Trégua Profile"
+  static var title: LocalizedStringResource = "Encerrar perfil do Trégua"
 
   static var parameterSummary: some ParameterSummary {
-    Summary("Stop \(\.$profile)")
+    Summary("Encerrar \(\.$profile)")
   }
 
   static var description = IntentDescription(
-    "Stop a Trégua blocking profile."
+    "Encerra um perfil de bloqueio do Trégua."
   )
 
   @MainActor

@@ -12,24 +12,24 @@ struct ProfileSessionControl: ControlWidget {
         isOn: state.isActive,
         action: ProfileControlIntent(profileID: state.profileID)
       ) { isActive in
-        Label(isActive ? "Active" : "Start", systemImage: state.icon.systemImage)
-          .controlWidgetActionHint(isActive ? "Stop profile" : "Start profile")
+        Label(isActive ? "Ativo" : "Iniciar", systemImage: state.icon.systemImage)
+          .controlWidgetActionHint(isActive ? "Encerrar perfil" : "Iniciar perfil")
       }
       .tint(.green)
     }
-    .displayName("Trégua Profile")
+    .displayName("Perfil do Trégua")
     .description(
-      "Start a profile like the Start Trégua Profile shortcut, or stop it when background stops are allowed."
+      "Inicia um perfil, ou encerra quando o perfil permite encerrar fora do app."
     )
     .promptsForUserConfiguration()
   }
 }
 
 struct ProfileSessionControlConfiguration: ControlConfigurationIntent {
-  static var title: LocalizedStringResource = "Choose Profile"
+  static var title: LocalizedStringResource = "Escolher perfil"
 
-  @Parameter(title: "Profile") var profile: WidgetProfileEntity?
-  @Parameter(title: "Icon", default: .hourglass) var icon: FoqosControlIcon
+  @Parameter(title: "Perfil") var profile: WidgetProfileEntity?
+  @Parameter(title: "Ícone", default: .hourglass) var icon: FoqosControlIcon
 }
 
 struct ProfileSessionControlProvider: AppIntentControlValueProvider {
@@ -43,7 +43,7 @@ struct ProfileSessionControlProvider: AppIntentControlValueProvider {
   func previewValue(configuration: ProfileSessionControlConfiguration) -> Value {
     Value(
       profileID: configuration.profile?.id ?? "",
-      name: configuration.profile?.name ?? "Trégua Profile", isActive: false,
+      name: configuration.profile?.name ?? "Perfil do Trégua", isActive: false,
       icon: configuration.icon
     )
   }
@@ -53,7 +53,7 @@ struct ProfileSessionControlProvider: AppIntentControlValueProvider {
     let profile = profiles.first { $0.id == configuration.profile?.id }
     let state = FoqosControlState(session: SharedData.getActiveSharedSession())
     return Value(
-      profileID: profile?.id ?? "", name: profile?.name ?? "Choose Profile",
+      profileID: profile?.id ?? "", name: profile?.name ?? "Escolher perfil",
       isActive: state.isProfileActive(profile?.id), icon: configuration.icon
     )
   }

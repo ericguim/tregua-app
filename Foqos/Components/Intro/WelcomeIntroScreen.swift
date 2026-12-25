@@ -14,13 +14,13 @@ struct WelcomeIntroScreen: View {
     VStack(spacing: 0) {
       // Heading
       VStack(spacing: 8) {
-        Text("Welcome to Trégua")
+        Text("Boas-vindas ao Trégua")
           .font(.system(size: 34, weight: .bold))
           .foregroundColor(.primary)
           .opacity(showContent ? 1 : 0)
           .offset(y: showContent ? 0 : -20)
 
-        Text("Live your best life with focus and intention.")
+        Text("Uma pausa entre você e o celular.")
           .font(.system(size: 16))
           .foregroundColor(.secondary)
           .opacity(showContent ? 1 : 0)
@@ -87,7 +87,7 @@ struct WelcomeIntroScreen: View {
       // Message text
       VStack(spacing: 12) {
         Text(
-          "Your attention belongs to you. Block apps and find focus."
+          "Sua atenção é sua. Escolha o que bloquear e viva o resto."
         )
         .font(.system(size: 18, weight: .medium))
         .foregroundColor(.secondary)

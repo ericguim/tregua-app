@@ -5,7 +5,7 @@ class ManualBlockingStrategy: BlockingStrategy {
   static var id: String = "ManualBlockingStrategy"
 
   var name: String = "Manual"
-  var description: String = "Start and stop in the app. You do not need to scan anything."
+  var description: String = "Comece e pare pelo app, sem escanear nada."
   var color: Color = .blue
   var pickerCategory: BlockingStrategyPickerCategory = .easyToStart
 

@@ -5,9 +5,9 @@ struct StartBreakIntent: AppIntent {
   @Dependency(key: "ModelContainer")
   private var modelContainer: ModelContainer
 
-  static var title: LocalizedStringResource = "Start Trégua Break"
+  static var title: LocalizedStringResource = "Iniciar intervalo do Trégua"
   static var description = IntentDescription(
-    "Start a break from the active Trégua session using its remaining break allowance. Breaks must be enabled for the profile."
+    "Inicia um intervalo na sessão ativa do Trégua, usando o tempo que resta. O perfil precisa permitir intervalos."
   )
   static var openAppWhenRun: Bool = false
 
@@ -18,8 +18,8 @@ struct StartBreakIntent: AppIntent {
     )
 
     if result.didChange {
-      return .result(dialog: "Started a break from \(result.profileName).")
+      return .result(dialog: "Intervalo de \(result.profileName) iniciado.")
     }
-    return .result(dialog: "A break is already active for \(result.profileName).")
+    return .result(dialog: "\(result.profileName) já está em intervalo.")
   }
 }

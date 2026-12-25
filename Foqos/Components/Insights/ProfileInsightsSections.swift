@@ -59,7 +59,7 @@ struct ProfileInsightsSections: View {
             Button(role: .destructive) {
               onDeleteSession(session)
             } label: {
-              Label("Delete", systemImage: "trash")
+              Label("Apagar", systemImage: "trash")
             }
           }
         }
@@ -67,24 +67,24 @@ struct ProfileInsightsSections: View {
     }
 
     if showsSummary {
-      Section("Summary") {
+      Section("Resumo") {
         InsightsSummaryRow(
           icon: "clock.fill",
-          label: "Total Focus Time",
+          label: "Tempo total de foco",
           value: DateFormatters.formatDurationHoursMinutes(
             totalFocusTime)
         )
 
         InsightsSummaryRow(
           icon: "cup.and.saucer.fill",
-          label: "Total Break Time",
+          label: "Tempo total de intervalo",
           value: DateFormatters.formatDurationHoursMinutes(
             totalBreakTime)
         )
 
         InsightsSummaryRow(
           icon: "tag.fill",
-          label: "Profile ID",
+          label: "ID do perfil",
           value: String(profileId.uuidString.prefix(8)) + "..."
         )
       }

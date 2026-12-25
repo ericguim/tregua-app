@@ -55,30 +55,30 @@ enum BlockingStrategyPickerCategory: String, CaseIterable {
   var title: String {
     switch self {
     case .mostPopular:
-      return "Most popular"
+      return "Mais usados"
     case .easyToStart:
-      return "Easy to start"
+      return "Fáceis de começar"
     case .timers:
-      return "Timers"
+      return "Com tempo"
     case .forever:
-      return "Advanced"
+      return "Avançados"
     case .moreOptions:
-      return "More options"
+      return "Mais opções"
     }
   }
 
   var description: String {
     switch self {
     case .mostPopular:
-      return "Physical triggers that make starting and stopping more deliberate."
+      return "Um objeto físico para começar e parar com intenção."
     case .easyToStart:
-      return "Start from the app, then choose how intentional stopping should be."
+      return "Comece pelo app e escolha o quanto parar deve exigir de você."
     case .timers:
-      return "Choose a duration first, then let the session end automatically."
+      return "Escolha a duração e deixe a sessão terminar sozinha."
     case .forever:
-      return "Flexible strategies for temporary access and timed pauses."
+      return "Modos flexíveis, com acesso temporário e pausas com tempo."
     case .moreOptions:
-      return "Additional ways to control a focus session."
+      return "Outras formas de controlar uma sessão de foco."
     }
   }
 }
@@ -98,11 +98,11 @@ enum BlockingStrategyTag: String, Hashable {
     case .qr:
       return "QR"
     case .timer:
-      return "Timer"
+      return "Tempo"
     case .pause:
-      return "Pause"
+      return "Pausa"
     case .manualStart:
-      return "Manual Start"
+      return "Início manual"
     case .beta:
       return "Beta"
     }
@@ -116,7 +116,7 @@ struct BlockingStrategySessionAction {
 
   static func stop(isEnabled: Bool = true) -> BlockingStrategySessionAction {
     return BlockingStrategySessionAction(
-      title: isEnabled ? "Stop" : "Stop Locked",
+      title: isEnabled ? "Encerrar" : "Encerrar bloqueado",
       systemImageName: isEnabled ? "stop.fill" : "lock.fill",
       assetImageName: nil
     )
@@ -175,7 +175,7 @@ extension BlockingStrategy {
   ) -> BlockingStrategySessionAction {
     guard isEnabled else {
       return BlockingStrategySessionAction(
-        title: hasPauseMode && !isPauseActive ? "Pause Locked" : "Stop Locked",
+        title: hasPauseMode && !isPauseActive ? "Pausa bloqueada" : "Encerrar bloqueado",
         systemImageName: "lock.fill",
         assetImageName: nil
       )
@@ -186,7 +186,7 @@ extension BlockingStrategy {
     }
 
     return BlockingStrategySessionAction(
-      title: isPauseActive ? "End" : "Pause",
+      title: isPauseActive ? "Encerrar" : "Pausar",
       systemImageName: isPauseActive ? "stop.fill" : "pause.fill",
       assetImageName: isPauseActive ? nil : "PauseStickerIcon"
     )

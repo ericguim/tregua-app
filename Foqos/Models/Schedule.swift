@@ -11,25 +11,25 @@ enum Weekday: Int, CaseIterable, Codable, Equatable {
 
   var name: String {
     switch self {
-    case .sunday: return "Sunday"
-    case .monday: return "Monday"
-    case .tuesday: return "Tuesday"
-    case .wednesday: return "Wednesday"
-    case .thursday: return "Thursday"
-    case .friday: return "Friday"
-    case .saturday: return "Saturday"
+    case .sunday: return "Domingo"
+    case .monday: return "Segunda"
+    case .tuesday: return "Terça"
+    case .wednesday: return "Quarta"
+    case .thursday: return "Quinta"
+    case .friday: return "Sexta"
+    case .saturday: return "Sábado"
     }
   }
 
   var shortLabel: String {
     switch self {
-    case .sunday: return "Su"
-    case .monday: return "Mo"
-    case .tuesday: return "Tu"
-    case .wednesday: return "We"
-    case .thursday: return "Th"
-    case .friday: return "Fr"
-    case .saturday: return "Sa"
+    case .sunday: return "Dom"
+    case .monday: return "Seg"
+    case .tuesday: return "Ter"
+    case .wednesday: return "Qua"
+    case .thursday: return "Qui"
+    case .friday: return "Sex"
+    case .saturday: return "Sáb"
     }
   }
 }
@@ -111,7 +111,7 @@ struct BlockedProfileSchedule: Codable, Equatable {
   }
 
   var summaryText: String {
-    guard isActive else { return "No Schedule Set" }
+    guard isActive else { return "Sem horário definido" }
 
     let daysSummary =
       days
@@ -187,21 +187,18 @@ struct BlockedProfileSchedule: Codable, Equatable {
     let formatter = DateFormatter()
 
     if calendar.isDateInToday(nextStart) {
-      formatter.dateFormat = "'Today at' h:mm a"
+      formatter.dateFormat = "'Hoje às' HH:mm"
     } else if calendar.isDateInTomorrow(nextStart) {
-      formatter.dateFormat = "'Tomorrow at' h:mm a"
+      formatter.dateFormat = "'Amanhã às' HH:mm"
     } else {
-      formatter.dateFormat = "EEEE, MMM d 'at' h:mm a"
+      formatter.dateFormat = "EEEE, d 'de' MMM 'às' HH:mm"
     }
 
     let message = formatter.string(from: nextStart)
-    return includePrefix ? "Next start: \(message)" : message
+    return includePrefix ? "Próximo início: \(message)" : message
   }
 
   private func formattedTimeString(hour24: Int, minute: Int) -> String {
-    var hour = hour24 % 12
-    if hour == 0 { hour = 12 }
-    let isPM = hour24 >= 12
-    return "\(hour):\(String(format: "%02d", minute)) \(isPM ? "PM" : "AM")"
+    String(format: "%02d:%02d", hour24, minute)
   }
 }

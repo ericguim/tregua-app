@@ -49,7 +49,7 @@ struct HomeView: View {
       profiles: profiles,
       sessions: recentCompletedSessions,
       alerts: alertsManager.alerts,
-      onSupportTapped: { presentation.showDonationView = true },
+      onHelpTapped: { presentation.showHelpView = true },
       onSettingsTapped: { presentation.showSettingsView = true },
       onAlertTapped: presentAlert,
       onGuidedCreationTapped: { presentation.showGuidedProfileCreationView = true },
@@ -149,7 +149,7 @@ struct HomeView: View {
 
   private func startProfile(_ profile: BlockedProfiles) {
     guard !isBlocking else {
-      showErrorAlert(message: "Stop the active profile before starting another one.")
+      showErrorAlert(message: "Encerre o perfil ativo antes de iniciar outro.")
       return
     }
 
@@ -164,7 +164,7 @@ struct HomeView: View {
     quickActionManager.pendingProfileId = nil
 
     guard let profile = profiles.first(where: { $0.id == profileId }) else {
-      showErrorAlert(message: "That profile no longer exists.")
+      showErrorAlert(message: "Esse perfil não existe mais.")
       return
     }
 
@@ -221,7 +221,7 @@ struct HomeView: View {
   }
 
   private func showErrorAlert(message: String) {
-    presentation.alertTitle = "Whoops"
+    presentation.alertTitle = "Ops"
     presentation.alertMessage = message
     presentation.showingAlert = true
   }
@@ -235,7 +235,6 @@ struct HomeView: View {
 #Preview {
   HomeView()
     .environmentObject(RequestAuthorizer())
-    .environmentObject(TipManager())
     .environmentObject(AlertsManager())
     .environmentObject(NavigationManager())
     .environmentObject(StrategyManager())

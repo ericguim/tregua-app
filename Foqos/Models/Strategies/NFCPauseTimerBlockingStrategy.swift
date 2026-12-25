@@ -4,9 +4,9 @@ import SwiftUI
 class NFCPauseTimerBlockingStrategy: BlockingStrategy {
   static var id: String = "NFCPauseTimerBlockingStrategy"
 
-  var name: String = "NFC + Pause Timer"
+  var name: String = "Bloco + pausa com tempo"
   var description: String =
-    "Choose how long a pause should last. Scan an NFC tag once to pause. Scan it again during the pause to fully stop."
+    "Escolha quanto dura a pausa. Encoste no bloco uma vez para pausar e de novo, durante a pausa, para parar de vez."
   var color: Color = .orange
   var pickerCategory: BlockingStrategyPickerCategory = .forever
 
@@ -95,7 +95,7 @@ class NFCPauseTimerBlockingStrategy: BlockingStrategy {
         && !session.blockedProfile.canUnblock(withCode: tagId, type: .nfc)
       {
         self.onErrorMessage?(
-          "This NFC tag is not allowed to unblock this profile. Physical unblock setting is on for this profile"
+          "Este bloco não pode desbloquear este perfil. O perfil só aceita os blocos escolhidos em Desbloqueios físicos."
         )
         return
       }
@@ -118,7 +118,7 @@ class NFCPauseTimerBlockingStrategy: BlockingStrategy {
     if isPauseActive {
       nfcScanner.scan(profileName: session.blockedProfile.name)
     } else {
-      nfcScanner.scan(profileName: "\(session.blockedProfile.name) - Pause")
+      nfcScanner.scan(profileName: "\(session.blockedProfile.name) - Pausa")
     }
 
     return nil

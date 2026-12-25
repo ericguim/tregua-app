@@ -23,8 +23,8 @@ struct AppPicker: View {
 
   private var detailedMessage: String {
     return allowMode
-      ? "Apps inside selected categories each count toward Apple's 50-app limit."
-      : "Select up to 50 apps or categories. Each category counts as one item."
+      ? "Cada app dentro de uma categoria conta para o limite de 50 apps da Apple."
+      : "Selecione até 50 apps ou categorias. Cada categoria conta como um item."
   }
 
   private var isOverLimit: Bool {
@@ -42,7 +42,7 @@ struct AppPicker: View {
   var body: some View {
     NavigationStack {
       ZStack {
-        Text(verbatim: "Updating view state because of bug in iOS...")
+        Text(verbatim: "Atualizando a lista...")
           .foregroundStyle(.clear)
           .accessibilityHidden(true)
           .opacity(updateFlag ? 1 : 0)
@@ -63,7 +63,7 @@ struct AppPicker: View {
           Button(action: { refreshID = UUID() }) {
             Image(systemName: "arrow.clockwise")
           }
-          .accessibilityLabel("Refresh")
+          .accessibilityLabel("Atualizar")
         }
 
         ToolbarItem(placement: .principal) {
@@ -83,30 +83,30 @@ struct AppPicker: View {
             .font(.subheadline)
             .monospacedDigit()
           }
-          .accessibilityLabel("\(selectedCount) of 50 items selected")
-          .accessibilityHint("Shows selection limit details")
+          .accessibilityLabel("\(selectedCount) de 50 itens selecionados")
+          .accessibilityHint("Mostra os detalhes do limite de seleção")
         }
 
         ToolbarItem(placement: .topBarTrailing) {
           Button(action: handleDone) {
             Image(systemName: "checkmark")
           }
-          .accessibilityLabel("Done")
+          .accessibilityLabel("Concluir")
         }
       }
-      .alert("Apple's 50-App Limit", isPresented: $showLimitInfo) {
+      .alert("Limite de 50 apps da Apple", isPresented: $showLimitInfo) {
         Button("OK", role: .cancel) {}
       } message: {
         Text(detailedMessage)
       }
-      .alert("Over 50 App Limit", isPresented: $showLimitAlert) {
-        Button("Cancel", role: .cancel) {}
+      .alert("Acima do limite de 50", isPresented: $showLimitAlert) {
+        Button("Cancelar", role: .cancel) {}
         Button("OK") {
           isPresented = false
         }
       } message: {
         Text(
-          "You have selected more than 50 apps and sites. This can lead to issues due to Apple's hard limit of 50."
+          "Você selecionou mais de 50 apps e sites. A Apple limita a 50, e o bloqueio pode falhar acima disso."
         )
       }
     }

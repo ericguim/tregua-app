@@ -19,9 +19,9 @@ struct BlockedProfileNameFields: View {
 
   var body: some View {
     TextField(
-      showsFieldLabels ? "Profile Name" : "",
+      showsFieldLabels ? "Nome do perfil" : "",
       text: $draft.name,
-      prompt: Text("Profile Name")
+      prompt: Text("Nome do perfil")
     )
     .textContentType(.none)
     .disabled(disabled)
@@ -33,7 +33,7 @@ struct BlockedProfileNameSection: View {
   var disabled: Bool
 
   var body: some View {
-    Section("Name") {
+    Section("Nome") {
       BlockedProfileNameFields(draft: draft, disabled: disabled)
     }
   }
@@ -50,7 +50,7 @@ struct BlockedProfileStrategyFields: View {
   var body: some View {
     Button(action: { showingStrategyPicker = true }) {
       HStack {
-        Text("Choose Strategy")
+        Text("Escolher modo")
           .foregroundStyle(themeManager.themeColor)
         Spacer()
         Image(systemName: "chevron.right")
@@ -97,7 +97,7 @@ struct BlockedProfileStrategySection: View {
           onUpdateStartSettings?(settingsKind)
         } label: {
           HStack {
-            Text("Update Start Settings")
+            Text("Mudar ajustes de início")
               .foregroundStyle(themeManager.themeColor)
             Spacer()
             Image(systemName: "chevron.right")
@@ -107,14 +107,14 @@ struct BlockedProfileStrategySection: View {
         .disabled(disabled)
 
         CustomToggle(
-          title: "Ask Me Every Time",
-          description: "Turn off to use the saved settings automatically.",
+          title: "Perguntar sempre",
+          description: "Desative para usar os ajustes salvos sem perguntar.",
           isOn: $draft.askForStartSettings,
           isDisabled: disabled
         )
       }
     } header: {
-      Text("Blocking Strategy")
+      Text("Modo de bloqueio")
     }
   }
 }
@@ -136,21 +136,21 @@ struct BlockedProfileAppsFields: View {
     ProfileFieldDivider(isVisible: showsSeparators)
 
     CustomToggle(
-      title: "Allow Only Selected Apps",
+      title: "Permitir só os apps selecionados",
       description:
-        "Only selected apps stay available during sessions. Turning this on clears your blocked-app selection.",
+        "Só os apps selecionados funcionam durante a sessão. Ao ativar, sua seleção de apps bloqueados é limpa.",
       isOn: $draft.enableAllowMode,
       isDisabled: disabled || !draft.selectedStrategySupportsAllowMode,
       errorMessage: draft.selectedStrategySupportsAllowMode
-        ? nil : "Allow-only mode isn't supported with Temporary Access."
+        ? nil : "Não funciona junto com o acesso temporário."
     )
 
     ProfileFieldDivider(isVisible: showsSeparators)
 
     CustomToggle(
-      title: "Block Websites in Safari",
+      title: "Bloquear sites no Safari",
       description:
-        "Also block selected websites in Safari. When off, Safari stays unrestricted.",
+        "Bloqueia também no Safari os sites selecionados. Desativado, o Safari fica livre.",
       isOn: $draft.enableSafariBlocking,
       isDisabled: disabled
     )
@@ -166,7 +166,7 @@ struct BlockedProfileAppsSection: View {
   var disabled: Bool
 
   var body: some View {
-    Section((draft.enableAllowMode ? "Allowed" : "Blocked") + " Apps") {
+    Section(draft.enableAllowMode ? "Apps permitidos" : "Apps bloqueados") {
       BlockedProfileAppsFields(
         draft: draft,
         showingActivityPicker: $showingActivityPicker,
@@ -193,40 +193,21 @@ struct BlockedProfileDomainsFields: View {
     ProfileFieldDivider(isVisible: showsSeparators)
 
     CustomToggle(
-      title: "Sync to Mac",
+      title: "Permitir só os sites selecionados",
       description:
-        "Block the same selected domains on your Mac with the Trégua for Mac app.",
-      isOn: $draft.enableMacSync,
-      isDisabled: disabled,
-      learnMoreURL: URL(string: "https://tregua.social/mac.html")
-    )
-    .onChange(of: draft.enableMacSync) { _, newValue in
-      if newValue {
-        draft.enableAllowModeDomain = false
-        draft.enableAdultContentBlocking = false
-      }
-    }
-
-    ProfileFieldDivider(isVisible: showsSeparators)
-
-    CustomToggle(
-      title: "Allow Only Selected Domains",
-      description:
-        "Only selected domains stay available during sessions.",
+        "Só os sites selecionados funcionam durante a sessão.",
       isOn: $draft.enableAllowModeDomain,
-      isDisabled: disabled || draft.enableMacSync,
-      errorMessage: draft.enableMacSync ? "Allow-only mode isn't supported on Mac." : nil
+      isDisabled: disabled
     )
 
     ProfileFieldDivider(isVisible: showsSeparators)
 
     CustomToggle(
-      title: "Block Adult Websites",
+      title: "Bloquear sites adultos",
       description:
-        "Use Apple's adult-content filter during sessions. You can still add extra domains to block.",
+        "Usa o filtro de conteúdo adulto da Apple durante a sessão. Você ainda pode bloquear outros sites.",
       isOn: $draft.enableAdultContentBlocking,
-      isDisabled: disabled || draft.enableMacSync,
-      errorMessage: draft.enableMacSync ? "Adult website blocking isn't supported on Mac." : nil
+      isDisabled: disabled
     )
     .onChange(of: draft.enableAllowModeDomain) { _, newValue in
       if newValue {
@@ -247,7 +228,7 @@ struct BlockedProfileDomainsSection: View {
   var disabled: Bool
 
   var body: some View {
-    Section((draft.enableAllowModeDomain ? "Allowed" : "Blocked") + " Domains") {
+    Section(draft.enableAllowModeDomain ? "Sites permitidos" : "Sites bloqueados") {
       BlockedProfileDomainsFields(
         draft: draft,
         showingDomainPicker: $showingDomainPicker,
@@ -274,7 +255,7 @@ struct BlockedProfileStrictUnlocksSection: View {
   var disabled: Bool
 
   var body: some View {
-    Section("Physical Unlocks") {
+    Section("Desbloqueios físicos") {
       BlockedProfileStrictUnlocksFields(draft: draft, disabled: disabled)
     }
   }
@@ -300,7 +281,7 @@ struct BlockedProfileScheduleSection: View {
   var disabled: Bool
 
   var body: some View {
-    Section("Schedule") {
+    Section("Horário") {
       BlockedProfileScheduleFields(
         draft: draft,
         showingSchedulePicker: $showingSchedulePicker,
@@ -324,9 +305,9 @@ struct BlockedProfileBreaksFields: View {
   var body: some View {
     if draft.selectedStrategyAllowsTimedBreaks {
       CustomToggle(
-        title: "Allow Timed Breaks",
+        title: "Permitir intervalos",
         description:
-          "Take a break during your session. The break will automatically end after the selected duration.",
+          "Faça um intervalo durante a sessão. Ele termina sozinho depois do tempo escolhido.",
         isOn: $draft.enableBreaks,
         isDisabled: disabled
       )
@@ -339,17 +320,17 @@ struct BlockedProfileBreaksFields: View {
         ProfileFieldDivider(isVisible: showsSeparators)
 
         CustomToggle(
-          title: "Allow Multiple Breaks",
-          description: "Take multiple breaks until your total break duration is used.",
+          title: "Permitir vários intervalos",
+          description: "Faça vários intervalos até gastar o tempo total.",
           isOn: $draft.allowMultipleBreaks,
           isDisabled: disabled
         )
       }
     } else {
       ProfileFieldNotice(
-        title: "Breaks are off for Temporary Access",
+        title: "Sem intervalos no acesso temporário",
         message:
-          "This strategy already gives short opens for blocked apps and categories, so timed breaks are not needed for this profile."
+          "Este modo já permite aberturas rápidas, então o perfil não precisa de intervalos."
       )
     }
   }
@@ -357,7 +338,7 @@ struct BlockedProfileBreaksFields: View {
   private var breakDurationPicker: some View {
     VStack(alignment: .leading, spacing: 10) {
       HStack {
-        Text("Break Duration")
+        Text("Duração do intervalo")
 
         Spacer()
 
@@ -399,7 +380,7 @@ struct BlockedProfileBreaksSection: View {
   var disabled: Bool
 
   var body: some View {
-    Section("Breaks") {
+    Section("Intervalos") {
       BlockedProfileBreaksFields(draft: draft, disabled: disabled)
     }
   }
@@ -433,9 +414,9 @@ struct BlockedProfileStrictSafeguardsFields: View {
 
   var body: some View {
     CustomToggle(
-      title: "Prevent App Deletion",
+      title: "Impedir que apps sejam apagados",
       description:
-        "Stop apps from being deleted during sessions, including Trégua.",
+        "Nenhum app pode ser apagado durante a sessão, nem o Trégua.",
       isOn: $draft.enableStrictMode,
       isDisabled: disabled
     )
@@ -443,9 +424,9 @@ struct BlockedProfileStrictSafeguardsFields: View {
     ProfileFieldDivider(isVisible: showsSeparators)
 
     CustomToggle(
-      title: "Prevent New App Installs",
+      title: "Impedir novos apps",
       description:
-        "Stop new apps from being installed during sessions.",
+        "Nenhum app novo pode ser instalado durante a sessão.",
       isOn: $draft.enableBlockAppInstallation,
       isDisabled: disabled
     )
@@ -465,9 +446,9 @@ struct BlockedProfileSessionSafeguardsFields: View {
     ProfileFieldDivider(isVisible: showsSeparators)
 
     CustomToggle(
-      title: "Require Trégua to Stop",
+      title: "Encerrar só pelo Trégua",
       description:
-        "Prevent this profile from being stopped by Control Center, Shortcuts, NFC links, or QR links outside the app.",
+        "Impede encerrar este perfil fora do app: pela Central de Controle, por Atalhos ou por links de NFC e QR code.",
       isOn: $draft.disableBackgroundStops,
       isDisabled: disabled
     )
@@ -475,23 +456,23 @@ struct BlockedProfileSessionSafeguardsFields: View {
     ProfileFieldDivider(isVisible: showsSeparators)
 
     CustomToggle(
-      title: "Emergency Unblock",
+      title: "Desbloqueio de emergência",
       description:
-        "Allow limited emergency unblocks during active sessions.",
+        "Permite alguns desbloqueios de emergência durante a sessão.",
       isOn: emergencyUnblockBinding,
       isDisabled: disabled
     )
-    .alert("You Could Lock Yourself Out", isPresented: $showingEmergencyUnblockWarning) {
-      Button("Cancel", role: .cancel) {}
-      Button("I Understand the Risks", role: .destructive) {
+    .alert("Você pode ficar sem saída", isPresented: $showingEmergencyUnblockWarning) {
+      Button("Cancelar", role: .cancel) {}
+      Button("Entendo os riscos", role: .destructive) {
         draft.enableEmergencyUnblock = false
       }
     } message: {
       Text(
-        "Turning off Emergency Unblock removes your backup way to end an active session. "
-          + "If a required NFC tag, QR code, or barcode is lost, damaged, or unavailable, "
-          + "you may be unable to stop the session and could be locked out of apps and "
-          + "features on this phone."
+        "Sem o desbloqueio de emergência, você perde a forma reserva de encerrar a sessão. "
+          + "Se o bloco ou código exigido for perdido, quebrar ou não estiver por perto, "
+          + "talvez você não consiga encerrar a sessão e fique sem acesso a apps e "
+          + "recursos deste iPhone."
       )
     }
   }
@@ -516,7 +497,7 @@ struct BlockedProfileStrictSafeguardsSection: View {
   var disabled: Bool
 
   var body: some View {
-    Section("Session Protection") {
+    Section("Proteção da sessão") {
       BlockedProfileStrictSafeguardsFields(draft: draft, disabled: disabled)
     }
   }
@@ -527,7 +508,7 @@ struct BlockedProfileSessionSafeguardsSection: View {
   var disabled: Bool
 
   var body: some View {
-    Section("Stop Options") {
+    Section("Opções para encerrar") {
       BlockedProfileSessionSafeguardsFields(draft: draft, disabled: disabled)
     }
   }
@@ -551,9 +532,9 @@ struct BlockedProfileNotificationsFields: View {
   @ViewBuilder
   private var notificationFields: some View {
     CustomToggle(
-      title: "Live Activity",
+      title: "Atividade ao Vivo",
       description:
-        "Show session progress on the Lock Screen.",
+        "Mostra o andamento da sessão na Tela Bloqueada.",
       isOn: $draft.enableLiveActivity,
       isDisabled: disabled
     )
@@ -561,9 +542,9 @@ struct BlockedProfileNotificationsFields: View {
     ProfileFieldDivider(isVisible: showsSeparators)
 
     CustomToggle(
-      title: "Warn before blocking",
+      title: "Avisar antes de bloquear",
       description:
-        "Get a reminder 15 minutes before a schedule starts, or 1–5 minutes before a break, pause, or Temporary Access ends.",
+        "Receba um aviso 15 minutos antes de um horário começar, ou de 1 a 5 minutos antes de um intervalo, pausa ou acesso temporário terminar.",
       isOn: $draft.enableBlockingWarnings,
       isDisabled: disabled
     )
@@ -576,7 +557,7 @@ struct BlockedProfileNotificationsFields: View {
     }
 
     if draft.enableBlockingWarnings && !hasNotificationPermission {
-      Text("Allow notifications in Settings to receive blocking warnings.")
+      Text("Permita as notificações nos Ajustes para receber os avisos.")
         .font(.caption)
         .foregroundStyle(.secondary)
     }
@@ -584,9 +565,9 @@ struct BlockedProfileNotificationsFields: View {
     ProfileFieldDivider(isVisible: showsSeparators)
 
     CustomToggle(
-      title: "Reminder",
+      title: "Lembrete",
       description:
-        "Remind you to start this profile when it ends.",
+        "Lembra você de iniciar este perfil de novo depois que ele termina.",
       isOn: $draft.enableReminder,
       isDisabled: disabled
     )
@@ -595,7 +576,7 @@ struct BlockedProfileNotificationsFields: View {
       ProfileFieldDivider(isVisible: showsSeparators)
 
       HStack {
-        Text("Reminder time")
+        Text("Tempo do lembrete")
         Spacer()
         TextField(
           "",
@@ -621,9 +602,9 @@ struct BlockedProfileNotificationsFields: View {
         .disabled(disabled)
         .font(.subheadline)
         .foregroundStyle(disabled ? Color.secondary : Color.primary)
-        .accessibilityLabel("Reminder time in minutes")
+        .accessibilityLabel("Tempo do lembrete em minutos")
 
-        Text("minutes")
+        Text("minutos")
           .font(.subheadline)
           .foregroundColor(.secondary)
       }
@@ -632,9 +613,9 @@ struct BlockedProfileNotificationsFields: View {
       ProfileFieldDivider(isVisible: showsSeparators)
 
       VStack(alignment: .leading) {
-        Text("Reminder message")
+        Text("Mensagem do lembrete")
         TextField(
-          "Reminder message",
+          "Mensagem do lembrete",
           text: $draft.customReminderMessage,
           prompt: Text(strategyManager.defaultReminderMessage(forProfile: profile)),
           axis: .vertical
@@ -656,7 +637,7 @@ struct BlockedProfileNotificationsFields: View {
           UIApplication.shared.open(url)
         }
       } label: {
-        Text("Manage notification settings")
+        Text("Gerenciar notificações")
           .foregroundStyle(themeManager.themeColor)
           .font(.caption)
       }
@@ -670,7 +651,7 @@ struct BlockedProfileNotificationsSection: View {
   var disabled: Bool
 
   var body: some View {
-    Section("Notifications") {
+    Section("Notificações") {
       BlockedProfileNotificationsFields(
         draft: draft,
         profile: profile,

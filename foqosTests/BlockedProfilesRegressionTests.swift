@@ -75,7 +75,7 @@ final class BlockedProfilesRegressionTests: ModelRegressionTestCase {
         PhysicalUnblockItem(name: "Empty", type: .nfc, codeValue: "  "),
       ])
     XCTAssertEqual(profile.physicalUnblockItems?.count, 2)
-    XCTAssertEqual(profile.physicalUnblockItems?.first?.name, "QR Code")
+    XCTAssertEqual(profile.physicalUnblockItems?.first?.name, "QR code")
     XCTAssertTrue(profile.canUnblock(withCode: "https://example.com", type: .qrCode))
     XCTAssertTrue(profile.canUnblock(withCode: " abc123 ", type: .nfc))
     XCTAssertFalse(profile.canUnblock(withCode: "ABC123", type: .nfc))

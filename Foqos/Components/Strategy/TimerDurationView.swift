@@ -26,7 +26,7 @@ struct TimerDurationView: View {
   init(
     profileName: String,
     initialConfiguration: StrategyTimerData = .defaultConfiguration,
-    actionTitle: String = "Set Duration",
+    actionTitle: String = "Definir duração",
     onDurationSelected: @escaping (StrategyTimerData) -> Void
   ) {
     self.profileName = profileName
@@ -41,11 +41,11 @@ struct TimerDurationView: View {
       VStack(spacing: 32) {
         // Header
         VStack(alignment: .leading, spacing: 12) {
-          Text("Timer Settings")
+          Text("Ajustes de tempo")
             .font(.title2).bold()
 
           Text(
-            "Select how long you want \(profileName) to last."
+            "Escolha quanto tempo \(profileName) deve durar."
           )
           .font(.callout)
           .foregroundColor(.secondary)
@@ -169,13 +169,13 @@ struct TimerDurationView: View {
     let minutes = totalMinutes % 60
 
     if hours == 0 {
-      return "\(minutes) minutes"
+      return "\(minutes) minutos"
     } else if minutes == 0 {
-      return hours == 1 ? "1 hour" : "\(hours) hours"
+      return hours == 1 ? "1 hora" : "\(hours) horas"
     } else {
-      let hourText = hours == 1 ? "hour" : "hours"
-      let minuteText = minutes == 1 ? "minute" : "minutes"
-      return "\(hours) \(hourText) and \(minutes) \(minuteText)"
+      let hourText = hours == 1 ? "hora" : "horas"
+      let minuteText = minutes == 1 ? "minuto" : "minutos"
+      return "\(hours) \(hourText) e \(minutes) \(minuteText)"
     }
   }
 
@@ -206,11 +206,11 @@ struct TimerDurationView: View {
   private var hideStopButtonToggle: some View {
     Toggle(isOn: $hideStopButton) {
       VStack(alignment: .leading, spacing: 2) {
-        Text("Disable Stop Button")
+        Text("Desativar botão Encerrar")
           .font(.body)
           .fontWeight(.medium)
 
-        Text("Prevent early stopping during timer sessions")
+        Text("Impede encerrar antes do tempo")
           .font(.caption)
           .foregroundColor(.secondary)
           .fixedSize(horizontal: false, vertical: true)
@@ -235,7 +235,7 @@ struct TimerDurationPreviewSheetHost: View {
     Color.clear
       .sheet(isPresented: $show) {
         TimerDurationView(
-          profileName: "Work Focus",
+          profileName: "Trabalho",
           onDurationSelected: { timerData in
             print("Selected duration: \(timerData.durationInMinutes) minutes")
           }

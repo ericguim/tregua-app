@@ -14,9 +14,9 @@ struct ProfileControlWidget: Widget {
           ProfileWidgetBackground()
         }
     }
-    .configurationDisplayName("Trégua Profile")
+    .configurationDisplayName("Perfil do Trégua")
     .description(
-      "Your focus, at a glance. Weekly charts, a monthly activity grid, and your profile in your theme."
+      "Seu foco num relance: gráfico da semana, calendário do mês e seu perfil nas cores do tema."
     )
     .supportedFamilies([
       .systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular, .accessoryInline,

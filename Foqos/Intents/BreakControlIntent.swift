@@ -2,11 +2,11 @@ import AppIntents
 import SwiftData
 
 struct BreakControlIntent: SetValueIntent, LiveActivityIntent {
-  static var title: LocalizedStringResource = "Set Trégua Break State"
+  static var title: LocalizedStringResource = "Definir intervalo do Trégua"
   static var isDiscoverable = false
 
-  @Parameter(title: "Session ID") var sessionID: String
-  @Parameter(title: "On Break") var value: Bool
+  @Parameter(title: "ID da sessão") var sessionID: String
+  @Parameter(title: "Em intervalo") var value: Bool
 
   #if !FOQOS_WIDGET_EXTENSION
     @Dependency(key: "ModelContainer") private var modelContainer: ModelContainer

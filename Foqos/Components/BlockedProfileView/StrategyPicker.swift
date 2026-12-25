@@ -39,7 +39,7 @@ struct StrategyPicker: View {
         .padding(.vertical, 18)
       }
       .background(Color(.systemGroupedBackground))
-      .navigationTitle("Blocking Strategy")
+      .navigationTitle("Modo de bloqueio")
       .navigationBarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .topBarTrailing) {
@@ -48,7 +48,7 @@ struct StrategyPicker: View {
           } label: {
             Image(systemName: "checkmark")
           }
-          .accessibilityLabel("Done")
+          .accessibilityLabel("Concluir")
         }
       }
       .sheet(item: $strategyDetails) { details in

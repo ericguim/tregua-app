@@ -10,15 +10,15 @@ enum PauseActiveSessionError: LocalizedError, Equatable {
   var errorDescription: String? {
     switch self {
     case .noActiveSession:
-      return "No active Trégua session to pause."
+      return "Não há sessão do Trégua ativa para pausar."
     case .unsupportedStrategy(let profileName):
-      return "\(profileName) does not use a strategy that supports pausing."
+      return "O modo de bloqueio de \(profileName) não permite pausar."
     case .alreadyPaused(let profileName):
-      return "\(profileName) is already paused."
+      return "\(profileName) já está em pausa."
     case .breakActive(let profileName):
-      return "End the active break before pausing \(profileName)."
+      return "Encerre o intervalo atual antes de pausar \(profileName)."
     case .schedulingFailed(let profileName, let reason):
-      return "Could not pause \(profileName): \(reason)"
+      return "Não foi possível pausar \(profileName): \(reason)"
     }
   }
 }

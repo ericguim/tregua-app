@@ -7,7 +7,7 @@ struct HomeAlertsView: View {
   var body: some View {
     if !alerts.isEmpty {
       VStack(alignment: .leading, spacing: 10) {
-        SectionTitle("Alerts")
+        SectionTitle("Avisos")
 
         ScrollView(.horizontal, showsIndicators: false) {
           HStack(spacing: 12) {
@@ -116,7 +116,7 @@ struct HomeAlertDetailView: View {
         }
         .padding(24)
       }
-      .navigationTitle("Details")
+      .navigationTitle("Detalhes")
       .navigationBarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
@@ -125,7 +125,7 @@ struct HomeAlertDetailView: View {
           } label: {
             Image(systemName: "xmark")
           }
-          .accessibilityLabel("Cancel")
+          .accessibilityLabel("Cancelar")
         }
       }
     }

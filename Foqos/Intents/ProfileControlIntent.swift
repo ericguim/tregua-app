@@ -2,11 +2,11 @@ import AppIntents
 import SwiftData
 
 struct ProfileControlIntent: SetValueIntent, LiveActivityIntent {
-  static var title: LocalizedStringResource = "Set Trégua Profile State"
+  static var title: LocalizedStringResource = "Definir estado do perfil Trégua"
   static var isDiscoverable = false
 
-  @Parameter(title: "Profile ID") var profileID: String
-  @Parameter(title: "Active") var value: Bool
+  @Parameter(title: "ID do perfil") var profileID: String
+  @Parameter(title: "Ativo") var value: Bool
 
   #if !FOQOS_WIDGET_EXTENSION
     @Dependency(key: "ModelContainer") private var modelContainer: ModelContainer

@@ -18,11 +18,11 @@ class AlertsManager: ObservableObject {
       updatedAlerts.append(
         HomeAlert(
           type: .screenTimeAccess,
-          title: "Screen Time access needed",
-          message: "Blocking is paused until access is restored.",
+          title: "Acesso ao Tempo de Uso necessário",
+          message: "O bloqueio fica parado até o acesso voltar.",
           detailMessage:
-            "Trégua needs Screen Time access to block apps and websites. Grant access again to restore blocking.",
-          primaryActionTitle: "Allow Screen Time Access",
+            "O Trégua precisa de acesso ao Tempo de Uso para bloquear apps e sites. Libere o acesso para voltar a bloquear.",
+          primaryActionTitle: "Permitir acesso ao Tempo de Uso",
           iconName: "exclamationmark.shield.fill"
         ))
     }
@@ -34,11 +34,11 @@ class AlertsManager: ObservableObject {
         .map { profile in
           HomeAlert(
             type: .scheduleOutOfSync(profileId: profile.id),
-            title: "Schedule needs repair",
-            message: "\(profile.name)'s schedule is not running.",
+            title: "O horário precisa de reparo",
+            message: "O horário de \(profile.name) não está funcionando.",
             detailMessage:
-              "\(profile.name)'s schedule is saved, but iOS is no longer monitoring it. This usually can happen when you combine foqos with other blocking apps, it is recommended to turn those apps off.",
-            primaryActionTitle: "Fix Schedule",
+              "O horário de \(profile.name) está salvo, mas o iOS parou de acompanhá-lo. Isso costuma acontecer quando há outro app de bloqueio em uso. Recomendamos desativar o outro app.",
+            primaryActionTitle: "Corrigir horário",
             iconName: "calendar.badge.exclamationmark"
           )
         }
@@ -62,11 +62,11 @@ class AlertsManager: ObservableObject {
       return nil
     case .scheduleOutOfSync(let profileId):
       if profile(with: profileId, in: profiles) == nil {
-        return "The affected profile could not be found."
+        return "O perfil afetado não foi encontrado."
       }
 
       if isBlocking {
-        return "Stop the active profile before repairing this schedule."
+        return "Encerre o perfil ativo antes de corrigir este horário."
       }
 
       return nil

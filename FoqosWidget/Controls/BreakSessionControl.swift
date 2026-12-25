@@ -8,19 +8,19 @@ struct BreakSessionControl: ControlWidget {
       kind: "FoqosBreakSessionControl", provider: BreakSessionControlProvider()
     ) { state in
       ControlWidgetToggle(
-        "Trégua Break", isOn: state.isBreakActive,
+        "Intervalo do Trégua", isOn: state.isBreakActive,
         action: BreakControlIntent(sessionID: state.session?.id ?? "")
       ) { isOnBreak in
         Label(
-          isOnBreak ? "On Break" : (state.session == nil ? "No Session" : "Start Break"),
+          isOnBreak ? "Em intervalo" : (state.session == nil ? "Sem sessão" : "Iniciar intervalo"),
           systemImage: "cup.and.saucer.fill"
         )
-        .controlWidgetActionHint(isOnBreak ? "End break" : "Start break")
+        .controlWidgetActionHint(isOnBreak ? "Encerrar intervalo" : "Iniciar intervalo")
       }
       .tint(.orange)
     }
-    .displayName("Trégua Break")
-    .description("Start or end a break in your active session using its remaining break allowance.")
+    .displayName("Intervalo do Trégua")
+    .description("Inicia ou encerra um intervalo na sessão ativa, usando o tempo que resta.")
   }
 }
 

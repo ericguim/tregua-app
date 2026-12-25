@@ -82,7 +82,7 @@ private struct EmergencyAccessContent: View {
             .frame(width: 44, height: 44)
             .accessibilityHidden(true)
 
-          Text("Emergency Access")
+          Text("Acesso de emergência")
             .font(.title2.bold())
         }
 
@@ -119,15 +119,15 @@ private struct EmergencyAccessContent: View {
 
   private var remainingText: String {
     switch remainingUnblocks {
-    case 0: return "No unblocks left"
-    case 1: return "1 unblock left"
-    default: return "\(remainingUnblocks) unblocks left"
+    case 0: return "Nenhum desbloqueio restante"
+    case 1: return "1 desbloqueio restante"
+    default: return "\(remainingUnblocks) desbloqueios restantes"
     }
   }
 
   private var unblockButton: some View {
     ActionButton(
-      title: "Emergency Unblock",
+      title: "Desbloqueio de emergência",
       backgroundColor: .red,
       iconName: "exclamationmark.triangle.fill",
       iconColor: .white,
@@ -141,13 +141,13 @@ private struct EmergencyAccessContent: View {
     }
     .lineLimit(1)
     .minimumScaleFactor(0.7)
-    .accessibilityHint("Ends your current session.")
+    .accessibilityHint("Encerra a sessão atual.")
   }
 
   private var resetDate: some View {
     Group {
       if let nextResetDate {
-        Text("Next reset: \(nextResetDate, format: .dateTime.month(.abbreviated).day())")
+        Text("Próxima renovação: \(nextResetDate, format: .dateTime.month(.abbreviated).day())")
       }
     }
     .font(.subheadline)
@@ -163,15 +163,15 @@ private struct EmergencyAccessContent: View {
           confirmation = .changeInterval(weeks)
         } label: {
           if weeks == resetPeriodInWeeks {
-            Label("\(weeks) weeks", systemImage: "checkmark")
+            Label("\(weeks) semanas", systemImage: "checkmark")
           } else {
-            Text("\(weeks) weeks")
+            Text("\(weeks) semanas")
           }
         }
       }
     } label: {
       HStack(spacing: 4) {
-        Text("\(resetPeriodInWeeks) weeks")
+        Text("\(resetPeriodInWeeks) semanas")
         Image(systemName: "chevron.down")
           .font(.caption2.weight(.semibold))
       }
@@ -189,8 +189,8 @@ private struct EmergencyAccessContent: View {
     }
     .tint(.primary)
     .disabled(isPerformingEmergencyUnblock)
-    .accessibilityLabel("Reset interval")
-    .accessibilityValue("\(resetPeriodInWeeks) weeks")
+    .accessibilityLabel("Intervalo de renovação")
+    .accessibilityValue("\(resetPeriodInWeeks) semanas")
   }
 
   private func confirmationAlert(_ confirmation: Confirmation) -> Alert {
@@ -198,21 +198,21 @@ private struct EmergencyAccessContent: View {
     case .lastUnblock:
       let message =
         nextResetDate.map {
-          "This ends your session. No emergency unblocks until \($0.formatted(date: .abbreviated, time: .shortened))."
-        } ?? "This ends your session and uses your last emergency unblock."
+          "Isto encerra a sessão. Você fica sem desbloqueios de emergência até \($0.formatted(date: .abbreviated, time: .shortened))."
+        } ?? "Isto encerra a sessão e usa seu último desbloqueio de emergência."
 
       return Alert(
-        title: Text("Use your last unblock?"),
+        title: Text("Usar seu último desbloqueio?"),
         message: Text(message),
-        primaryButton: .destructive(Text("Use last unblock"), action: onUnblock),
-        secondaryButton: .cancel(Text("Keep it"))
+        primaryButton: .destructive(Text("Usar o último"), action: onUnblock),
+        secondaryButton: .cancel(Text("Guardar"))
       )
 
     case .changeInterval(let weeks):
       return Alert(
-        title: Text("Reset in \(weeks) weeks?"),
-        message: Text("This restarts the wait from today."),
-        primaryButton: .default(Text("Change interval")) { onResetPeriodChange(weeks) },
+        title: Text("Renovar em \(weeks) semanas?"),
+        message: Text("A contagem recomeça hoje."),
+        primaryButton: .default(Text("Mudar intervalo")) { onResetPeriodChange(weeks) },
         secondaryButton: .cancel()
       )
     }

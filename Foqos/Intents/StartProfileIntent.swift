@@ -10,20 +10,20 @@ struct StartProfileIntent: LiveActivityIntent {
     return modelContainer.mainContext
   }
 
-  @Parameter(title: "Profile") var profile: BlockedProfileEntity
+  @Parameter(title: "Perfil") var profile: BlockedProfileEntity
 
-  @Parameter(title: "Duration minutes (Optional)") var durationInMinutes: Int?
+  @Parameter(title: "Duração em minutos (opcional)") var durationInMinutes: Int?
 
-  static var title: LocalizedStringResource = "Start Trégua Profile"
+  static var title: LocalizedStringResource = "Iniciar perfil do Trégua"
 
   static var parameterSummary: some ParameterSummary {
-    Summary("Start \(\.$profile)") {
+    Summary("Iniciar \(\.$profile)") {
       \.$durationInMinutes
     }
   }
 
   static var description = IntentDescription(
-    "Start a Trégua blocking profile. Optionally specify a timer duration in minutes (15-1440)."
+    "Inicia um perfil de bloqueio do Trégua. Se quiser, informe a duração em minutos (15 a 1440)."
   )
 
   @MainActor

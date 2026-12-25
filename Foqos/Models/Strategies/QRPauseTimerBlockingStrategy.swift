@@ -5,9 +5,9 @@ import SwiftUI
 class QRPauseTimerBlockingStrategy: BlockingStrategy {
   static var id: String = "QRPauseTimerBlockingStrategy"
 
-  var name: String = "QR/Barcode + Pause Timer"
+  var name: String = "QR code + pausa com tempo"
   var description: String =
-    "Choose how long a pause should last. Scan a QR code or barcode once to pause. Scan it again during the pause to fully stop."
+    "Escolha quanto dura a pausa. Escaneie um QR code ou código de barras uma vez para pausar e de novo, durante a pausa, para parar de vez."
   var color: Color = .indigo
   var pickerCategory: BlockingStrategyPickerCategory = .forever
 
@@ -86,11 +86,11 @@ class QRPauseTimerBlockingStrategy: BlockingStrategy {
     session: BlockedProfileSession
   ) -> (any View)? {
     let isPauseActive = session.isPauseActive
-    let heading = isPauseActive ? "Scan to stop" : "Scan to pause"
+    let heading = isPauseActive ? "Escaneie para encerrar" : "Escaneie para pausar"
     let subtitle =
       isPauseActive
-      ? "Point your camera at a QR code to fully stop this profile."
-      : "Point your camera at a QR code to temporarily pause this profile."
+      ? "Aponte a câmera para um QR code para encerrar o perfil de vez."
+      : "Aponte a câmera para um QR code para pausar o perfil por um tempo."
 
     return LabeledCodeScannerView(
       heading: heading,
@@ -105,7 +105,7 @@ class QRPauseTimerBlockingStrategy: BlockingStrategy {
           && !session.blockedProfile.canUnblock(withCode: tag, type: .qrCode)
         {
           self.onErrorMessage?(
-            "This QR code is not allowed to unblock this profile. Physical unblock setting is on for this profile"
+            "Este QR code não pode desbloquear este perfil. O perfil só aceita os códigos escolhidos em Desbloqueios físicos."
           )
           return
         }

@@ -63,7 +63,7 @@ struct StrategyStartSettingsView: View {
   @ObservedObject var draft: BlockedProfileDraft
 
   private var profileName: String {
-    draft.name.isEmpty ? "this profile" : draft.name
+    draft.name.isEmpty ? "este perfil" : draft.name
   }
 
   @ViewBuilder
@@ -73,7 +73,7 @@ struct StrategyStartSettingsView: View {
       TimerDurationView(
         profileName: profileName,
         initialConfiguration: StrategyTimerData.decode(draft.strategyData),
-        actionTitle: "Save Settings"
+        actionTitle: "Salvar ajustes"
       ) { configuration in
         draft.strategyData = StrategyTimerData.toData(from: configuration)
       }
@@ -86,7 +86,7 @@ struct StrategyStartSettingsView: View {
       PauseDurationView(
         profileName: profileName,
         initialDurationMinutes: configuration.pauseDurationInMinutes,
-        actionTitle: "Save Settings"
+        actionTitle: "Salvar ajustes"
       ) { durationInMinutes in
         draft.strategyData = StrategyPauseTimerData.toData(
           from: StrategyPauseTimerData(
@@ -99,7 +99,7 @@ struct StrategyStartSettingsView: View {
       SoftUnblockConfigurationView(
         profileName: profileName,
         initialConfiguration: SoftUnblockStrategyData.decode(draft.strategyData),
-        actionTitle: "Save Settings"
+        actionTitle: "Salvar ajustes"
       ) { configuration in
         draft.strategyData = SoftUnblockStrategyData.encode(configuration)
       }

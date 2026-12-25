@@ -6,25 +6,21 @@ struct SchedulePicker: View {
   @Binding var schedule: BlockedProfileSchedule
   @Binding var isPresented: Bool
 
-  private let hours12: [Int] = Array(1...12)
+  private let hours: [Int] = Array(0...23)
   private let minutes: [Int] = Array(stride(from: 0, through: 55, by: 5))
 
-  @State private var startDisplayHour: Int = 9
+  @State private var startHour: Int = 9
   @State private var startMinute: Int = 0
-  @State private var startIsPM: Bool = false
-  @State private var endDisplayHour: Int = 10
+  @State private var endHour: Int = 10
   @State private var endMinute: Int = 0
-  @State private var endIsPM: Bool = false
   @State private var selectedDays: [Weekday] = []
   @State private var showStartPicker: Bool = false
   @State private var showEndPicker: Bool = false
 
   private let minimumDurationMinutes: Int = 60
 
-  private var startTotalMinutes: Int {
-    hour12To24(startDisplayHour, isPM: startIsPM) * 60 + startMinute
-  }
-  private var endTotalMinutes: Int { hour12To24(endDisplayHour, isPM: endIsPM) * 60 + endMinute }
+  private var startTotalMinutes: Int { startHour * 60 + startMinute }
+  private var endTotalMinutes: Int { endHour * 60 + endMinute }
 
   private var durationMinutes: Int {
     // If end is before start, it's a cross-day schedule
@@ -46,15 +42,15 @@ struct SchedulePicker: View {
       return ""
     }
 
-    return "Schedule must be at least 1 hour long."
+    return "O horário precisa ter pelo menos 1 hora."
   }
 
   private var draftSchedule: BlockedProfileSchedule {
     BlockedProfileSchedule(
       days: selectedDays,
-      startHour: hour12To24(startDisplayHour, isPM: startIsPM),
+      startHour: startHour,
       startMinute: startMinute,
-      endHour: hour12To24(endDisplayHour, isPM: endIsPM),
+      endHour: endHour,
       endMinute: endMinute
     )
   }
@@ -78,7 +74,7 @@ struct SchedulePicker: View {
             .padding(.vertical, 12)
 
             Text(
-              "Choose when this profile starts and ends. To end early, use the strategy you set up earlier. The schedule must be at least 1 hour long."
+              "Escolha quando este perfil começa e termina. Para encerrar antes, use o modo que você configurou. O horário precisa ter pelo menos 1 hora."
             )
             .font(.subheadline)
             .foregroundStyle(.primary)
@@ -137,10 +133,10 @@ struct SchedulePicker: View {
           }
           .frame(maxWidth: .infinity, alignment: .center)
         } header: {
-          Text("Days")
+          Text("Dias")
         } footer: {
           if !selectedDays.isEmpty {
-            Text("Schedules take 15 minutes to update")
+            Text("Mudanças no horário levam 15 minutos para valer")
               .font(.caption)
               .foregroundStyle(.secondary)
           }
@@ -149,30 +145,28 @@ struct SchedulePicker: View {
         Section {
           Button(action: toggleStartPicker) {
             HStack {
-              Text("When to start")
+              Text("Quando começa")
               Spacer()
-              Text(
-                formattedTimeString(hour: startDisplayHour, minute: startMinute, isPM: startIsPM)
-              )
-              .foregroundStyle(.secondary)
+              Text(formattedTimeString(hour: startHour, minute: startMinute))
+                .foregroundStyle(.secondary)
             }
           }
           .buttonStyle(.plain)
           .disabled(selectedDays.isEmpty)
 
           if showStartPicker {
-            timePickers(hour: $startDisplayHour, minute: $startMinute, isPM: $startIsPM)
+            timePickers(hour: $startHour, minute: $startMinute)
           }
         } header: {
-          Text("Start Time")
+          Text("Início")
         }
 
         Section {
           Button(action: toggleEndPicker) {
             HStack {
-              Text("When to end")
+              Text("Quando termina")
               Spacer()
-              Text(formattedTimeString(hour: endDisplayHour, minute: endMinute, isPM: endIsPM))
+              Text(formattedTimeString(hour: endHour, minute: endMinute))
                 .foregroundStyle(.secondary)
             }
           }
@@ -180,10 +174,10 @@ struct SchedulePicker: View {
           .disabled(selectedDays.isEmpty)
 
           if showEndPicker {
-            timePickers(hour: $endDisplayHour, minute: $endMinute, isPM: $endIsPM)
+            timePickers(hour: $endHour, minute: $endMinute)
           }
         } header: {
-          Text("End Time")
+          Text("Término")
         } footer: {
           if let validationMessage {
             Text(validationMessage)
@@ -193,7 +187,7 @@ struct SchedulePicker: View {
         }
 
         Section {
-          Button("Remove Schedule") {
+          Button("Remover horário") {
             resetToDefault()
 
             applySelection()
@@ -201,24 +195,16 @@ struct SchedulePicker: View {
           }
           .foregroundStyle(.red)
           .frame(maxWidth: .infinity, alignment: .center)
-        } footer: {
-          VStack(alignment: .center, spacing: 4) {
-            Text(
-              "If you're looking for more granularity, you can use Shortcuts. \(Text("[Here is a quick video](https://youtube.com/shorts/1xZeO9lg5f8)").foregroundStyle(themeManager.themeColor))"
-            )
-            .font(.caption)
-            .foregroundStyle(.secondary)
-          }
         }
       }
-      .navigationTitle("Schedule")
+      .navigationTitle("Horário")
       .navigationBarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
           Button(action: { isPresented = false }) {
             Image(systemName: "xmark")
           }
-          .accessibilityLabel("Cancel")
+          .accessibilityLabel("Cancelar")
         }
 
         ToolbarItem(placement: .topBarTrailing) {
@@ -229,7 +215,7 @@ struct SchedulePicker: View {
             Image(systemName: "checkmark")
           }
           .disabled(!isValid)
-          .accessibilityLabel("Save")
+          .accessibilityLabel("Salvar")
         }
       }
       .onAppear(perform: loadFromBinding)
@@ -237,12 +223,10 @@ struct SchedulePicker: View {
   }
 
   @ViewBuilder
-  private func timePickers(hour: Binding<Int>, minute: Binding<Int>, isPM: Binding<Bool>)
-    -> some View
-  {
+  private func timePickers(hour: Binding<Int>, minute: Binding<Int>) -> some View {
     HStack {
-      Picker("Hour", selection: hour) {
-        ForEach(hours12, id: \.self) { h in
+      Picker("Hora", selection: hour) {
+        ForEach(hours, id: \.self) { h in
           Text(String(format: "%02d", h)).tag(h)
         }
       }
@@ -254,18 +238,10 @@ struct SchedulePicker: View {
         .font(.headline)
         .foregroundStyle(.secondary)
 
-      Picker("Minute", selection: minute) {
+      Picker("Minuto", selection: minute) {
         ForEach(minutes, id: \.self) { m in
           Text(String(format: "%02d", m)).tag(m)
         }
-      }
-      .labelsHidden()
-      .pickerStyle(.wheel)
-      .frame(maxWidth: .infinity)
-
-      Picker("AM/PM", selection: isPM) {
-        Text("AM").tag(false)
-        Text("PM").tag(true)
       }
       .labelsHidden()
       .pickerStyle(.wheel)
@@ -279,20 +255,20 @@ struct SchedulePicker: View {
     selectedDays = schedule.days
 
     // Start time
-    setDisplay(from24Hour: schedule.startHour, forStart: true)
+    startHour = schedule.startHour
     startMinute = roundedToFive(schedule.startMinute)
 
     // End time
-    setDisplay(from24Hour: schedule.endHour, forStart: false)
+    endHour = schedule.endHour
     endMinute = roundedToFive(schedule.endMinute)
   }
 
   private func applySelection() {
     schedule.days = selectedDays.sorted { $0.rawValue < $1.rawValue }
 
-    schedule.startHour = hour12To24(startDisplayHour, isPM: startIsPM)
+    schedule.startHour = startHour
     schedule.startMinute = startMinute
-    schedule.endHour = hour12To24(endDisplayHour, isPM: endIsPM)
+    schedule.endHour = endHour
     schedule.endMinute = endMinute
   }
 
@@ -306,43 +282,20 @@ struct SchedulePicker: View {
     return up
   }
 
-  private func setDisplay(from24Hour hour24: Int, forStart: Bool) {
-    let converted = from24ToDisplay(hour24)
-    if forStart {
-      startDisplayHour = converted.hour
-      startIsPM = converted.isPM
-    } else {
-      endDisplayHour = converted.hour
-      endIsPM = converted.isPM
-    }
-  }
-
-  private func from24ToDisplay(_ hour24: Int) -> (hour: Int, isPM: Bool) {
-    let isPM = hour24 >= 12
-    var hour = hour24 % 12
-    if hour == 0 { hour = 12 }
-    return (hour, isPM)
-  }
-
-  private func hour12To24(_ hour12: Int, isPM: Bool) -> Int {
-    if hour12 == 12 { return isPM ? 12 : 0 }
-    return isPM ? hour12 + 12 : hour12
-  }
-
   private func shortLabel(for day: Weekday) -> String {
     switch day {
-    case .sunday: return "Su"
-    case .monday: return "Mo"
-    case .tuesday: return "Tu"
-    case .wednesday: return "We"
-    case .thursday: return "Th"
-    case .friday: return "Fr"
-    case .saturday: return "Sa"
+    case .sunday: return "D"
+    case .monday: return "S"
+    case .tuesday: return "T"
+    case .wednesday: return "Q"
+    case .thursday: return "Q"
+    case .friday: return "S"
+    case .saturday: return "S"
     }
   }
 
-  private func formattedTimeString(hour: Int, minute: Int, isPM: Bool) -> String {
-    "\(hour):\(String(format: "%02d", minute)) \(isPM ? "PM" : "AM")"
+  private func formattedTimeString(hour: Int, minute: Int) -> String {
+    String(format: "%02d:%02d", hour, minute)
   }
 
   private func toggleStartPicker() {
@@ -360,14 +313,12 @@ struct SchedulePicker: View {
   }
 
   private func resetToDefault() {
-    // Reset to default values: empty days, 9AM-5PM
+    // Reset to default values: empty days, 9h-17h
     selectedDays = []
-    startDisplayHour = 9
+    startHour = 9
     startMinute = 0
-    startIsPM = false
-    endDisplayHour = 5
+    endHour = 17
     endMinute = 0
-    endIsPM = true
   }
 }
 

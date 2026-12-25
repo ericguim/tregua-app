@@ -6,28 +6,29 @@ class ThemeManager: ObservableObject {
 
   // Single source of truth for all theme colors
   static let availableColors: [(name: String, color: Color)] = [
-    ("Grimace Purple", Color(hex: "#894fa3")),
-    ("Ocean Blue", Color(hex: "#007aff")),
-    ("Mint Fresh", Color(hex: "#00c6bf")),
-    ("Lime Zest", Color(hex: "#7fd800")),
-    ("Sunset Coral", Color(hex: "#ff5966")),
-    ("Hot Pink", Color(hex: "#ff2da5")),
-    ("Tangerine", Color(hex: "#ff9300")),
-    ("Lavender Dream", Color(hex: "#ba8eff")),
-    ("San Diego Merlot", Color(hex: "#7a1e3a")),
-    ("Forest Green", Color(hex: "#0b6e4f")),
-    ("Miami Vice", Color(hex: "#ff6ec7")),
-    ("Electric Lemonade", Color(hex: "#ccff00")),
-    ("Neon Grape", Color(hex: "#b026ff")),
-    ("Slate Stone", Color(hex: "#708090")),
-    ("Warm Sandstone", Color(hex: "#c4a77d")),
-    ("Midnight Navy", Color(hex: "#191970")),
-    ("Cherry Bomb", Color(hex: "#de3163")),
-    ("Turquoise Wave", Color(hex: "#40e0d0")),
-    ("Golden Hour", Color(hex: "#ffb347")),
+    ("Terracota", Color(hex: "#c8693a")),
+    ("Roxo", Color(hex: "#894fa3")),
+    ("Azul oceano", Color(hex: "#007aff")),
+    ("Menta", Color(hex: "#00c6bf")),
+    ("Limão", Color(hex: "#7fd800")),
+    ("Coral", Color(hex: "#ff5966")),
+    ("Rosa-choque", Color(hex: "#ff2da5")),
+    ("Tangerina", Color(hex: "#ff9300")),
+    ("Lavanda", Color(hex: "#ba8eff")),
+    ("Vinho", Color(hex: "#7a1e3a")),
+    ("Verde floresta", Color(hex: "#0b6e4f")),
+    ("Rosa neon", Color(hex: "#ff6ec7")),
+    ("Verde-limão elétrico", Color(hex: "#ccff00")),
+    ("Uva neon", Color(hex: "#b026ff")),
+    ("Ardósia", Color(hex: "#708090")),
+    ("Arenito", Color(hex: "#c4a77d")),
+    ("Azul meia-noite", Color(hex: "#191970")),
+    ("Cereja", Color(hex: "#de3163")),
+    ("Turquesa", Color(hex: "#40e0d0")),
+    ("Dourado", Color(hex: "#ffb347")),
   ]
 
-  private static let defaultColorName = "Grimace Purple"
+  private static let defaultColorName = "Terracota"
 
   @AppStorage(
     "foqosThemeColorName", store: UserDefaults(suiteName: "group.social.tregua.app"))

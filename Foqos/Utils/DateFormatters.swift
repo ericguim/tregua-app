@@ -75,9 +75,9 @@ enum DateFormatters {
   static func formatSessionDate(_ date: Date) -> String {
     let calendar = Calendar.current
     if calendar.isDateInToday(date) {
-      return "Today"
+      return "Hoje"
     } else if calendar.isDateInYesterday(date) {
-      return "Yesterday"
+      return "Ontem"
     }
 
     let formatter = DateFormatter()
@@ -122,7 +122,7 @@ enum DateFormatters {
 
   static func formatDashboardDate(_ date: Date) -> String {
     let formatter = DateFormatter()
-    formatter.dateFormat = "MMM d, yyyy"
+    formatter.dateFormat = "d 'de' MMM 'de' yyyy"
     return formatter.string(from: date)
   }
 

@@ -18,8 +18,8 @@ struct HomeProfilesListView: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 10) {
       SectionTitle(
-        "Profiles",
-        buttonText: "Manage",
+        "Perfis",
+        buttonText: "Gerenciar",
         buttonAction: onManageTapped,
         buttonIcon: "brain.head.profile"
       )
@@ -129,7 +129,7 @@ private struct HomeProfileRow: View {
       }
       .buttonStyle(.plain)
       .accessibilityLabel(
-        selectsInsights ? "Show \(profile.name) insights" : "Edit \(profile.name)"
+        selectsInsights ? "Mostrar estatísticas de \(profile.name)" : "Editar \(profile.name)"
       )
       .accessibilityAddTraits(isSelected ? [.isSelected] : [])
 
@@ -140,7 +140,7 @@ private struct HomeProfileRow: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Show \(profile.name) insights")
+        .accessibilityLabel("Mostrar estatísticas de \(profile.name)")
       }
 
       actionMenu
@@ -163,11 +163,11 @@ private struct HomeProfileRow: View {
     Menu {
 
       Button(action: onStatsTapped) {
-        Label("Insights", systemImage: "chart.line.uptrend.xyaxis")
+        Label("Estatísticas", systemImage: "chart.line.uptrend.xyaxis")
       }
 
       Button(action: onEditTapped) {
-        Label("Edit", systemImage: "pencil")
+        Label("Editar", systemImage: "pencil")
       }
 
       if isActive {
@@ -177,7 +177,7 @@ private struct HomeProfileRow: View {
         .disabled(!canStop)
       } else {
         Button(action: onStartTapped) {
-          Label("Start", systemImage: "play.fill")
+          Label("Iniciar", systemImage: "play.fill")
         }
         .disabled(!canStart)
       }
@@ -188,6 +188,6 @@ private struct HomeProfileRow: View {
         .frame(width: 32, height: 44)
         .contentShape(Rectangle())
     }
-    .accessibilityLabel("More actions for \(profile.name)")
+    .accessibilityLabel("Mais ações para \(profile.name)")
   }
 }

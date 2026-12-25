@@ -10,16 +10,16 @@ enum BreakSessionError: LocalizedError, Equatable {
   var errorDescription: String? {
     switch self {
     case .noActiveSession:
-      return "Start a Trégua session before taking a break."
+      return "Inicie uma sessão do Trégua antes de fazer um intervalo."
     case .breaksUnavailable(let profileName):
       return
-        "A break is not available for \(profileName). Check its break settings and blocking strategy."
+        "O perfil \(profileName) não permite intervalo agora. Confira os intervalos e o modo de bloqueio dele."
     case .pauseActive(let profileName):
-      return "End the active pause before taking a break from \(profileName)."
+      return "Encerre a pausa atual antes de fazer um intervalo de \(profileName)."
     case .allowanceExhausted(let profileName):
-      return "No break time remains for \(profileName)."
+      return "Não resta tempo de intervalo em \(profileName)."
     case .schedulingFailed(let reason):
-      return "Could not schedule the end of the break: \(reason)"
+      return "Não foi possível programar o fim do intervalo: \(reason)"
     }
   }
 }

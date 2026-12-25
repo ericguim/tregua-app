@@ -17,15 +17,15 @@ enum FoqosControlError: LocalizedError, Equatable {
   var errorDescription: String? {
     switch self {
     case .appUnavailable:
-      return "Open Trégua and try the control again."
+      return "Abra o Trégua e tente usar o controle de novo."
     case .profileUnavailable:
-      return "Choose an existing Trégua profile in this control's settings."
+      return "Escolha um perfil do Trégua nos ajustes deste controle."
     case .anotherProfileActive:
-      return "Another Trégua profile is already active."
+      return "Outro perfil do Trégua já está ativo."
     case .backgroundStopDisabled:
-      return "Background stops are disabled for this profile. Stop it in Trégua."
+      return "Este perfil só pode ser encerrado dentro do Trégua."
     case .sessionChanged:
-      return "The active session has changed. Try the control again."
+      return "A sessão ativa mudou. Tente usar o controle de novo."
     case .actionFailed(let message):
       return message
     }

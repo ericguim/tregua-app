@@ -2,11 +2,6 @@ import FamilyControls
 import SwiftData
 import SwiftUI
 
-let AMZN_STORE_LINK = "https://amzn.to/4fbMuTM"
-let TEMU_STORE_LINK =
-  "https://www.temu.com/ca/nfc-sticker-with--blank-chip-operating-at-13-56mhz-is-a-rewritable-label-with-504--of-memory-compatible-with-nfc-enabled-smartphones-g-601102251435878.html"
-let ALIEXPRESS_STORE_LINK = "https://www.aliexpress.com/item/1005010075431327.html"
-
 struct SettingsView: View {
   @Environment(\.dismiss) private var dismiss
   @Environment(\.modelContext) private var context
@@ -15,7 +10,9 @@ struct SettingsView: View {
   @EnvironmentObject var strategyManager: StrategyManager
 
   @State private var showResetBlockingAlert = false
-  @State private var showDebugView = false
+  #if DEBUG
+    @State private var showDebugView = false
+  #endif
 
   private var appVersion: String {
     Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
@@ -25,23 +22,23 @@ struct SettingsView: View {
   var body: some View {
     NavigationStack {
       Form {
-        Section("Theme") {
+        Section("Tema") {
           HStack {
             Image(systemName: "paintpalette.fill")
               .foregroundStyle(themeManager.themeColor)
               .font(.title3)
 
             VStack(alignment: .leading, spacing: 2) {
-              Text("Appearance")
+              Text("Aparência")
                 .font(.headline)
-              Text("Customize the look of your app")
+              Text("Deixe o app com a sua cara")
                 .font(.caption)
                 .foregroundStyle(.secondary)
             }
           }
           .padding(.vertical, 8)
 
-          Picker("Theme Color", selection: $themeManager.selectedColorName) {
+          Picker("Cor do tema", selection: $themeManager.selectedColorName) {
             ForEach(ThemeManager.availableColors, id: \.name) { colorOption in
               HStack {
                 Circle()
@@ -57,15 +54,13 @@ struct SettingsView: View {
           }
         }
 
-        AppIconPicker()
-
-        Section("Help & Troubleshooting") {
+        Section("Ajuda") {
           Link(destination: URL(string: "https://tregua.social/support.html")!) {
             HStack {
               VStack(alignment: .leading, spacing: 2) {
-                Text("Help Center")
+                Text("Central de ajuda")
                   .foregroundColor(.primary)
-                Text("Setup guides and common questions")
+                Text("Guias e dúvidas comuns")
                   .font(.caption)
                   .foregroundColor(.secondary)
               }
@@ -75,9 +70,9 @@ struct SettingsView: View {
             }
           }
 
-          Link(destination: URL(string: "https://tregua.social/blocking-native-apps.html")!) {
+          Link(destination: URL(string: "https://tregua.social/support.html#safari")!) {
             HStack {
-              Text("Block Safari & Settings")
+              Text("Bloquear o Safari e os Ajustes")
                 .foregroundColor(.primary)
               Spacer()
               Image(systemName: "arrow.up.right.square")
@@ -85,31 +80,33 @@ struct SettingsView: View {
             }
           }
 
-          HStack {
-            Text("Debug Mode")
-              .foregroundColor(.primary)
-            Spacer()
-            Image(systemName: "chevron.right")
-              .foregroundColor(.secondary)
-              .font(.caption)
-          }
-          .onTapGesture {
-            showDebugView = true
-          }
+          #if DEBUG
+            HStack {
+              Text("Modo de depuração")
+                .foregroundColor(.primary)
+              Spacer()
+              Image(systemName: "chevron.right")
+                .foregroundColor(.secondary)
+                .font(.caption)
+            }
+            .onTapGesture {
+              showDebugView = true
+            }
+          #endif
 
           if !strategyManager.isBlocking {
             Button {
               showResetBlockingAlert = true
             } label: {
-              Text("Fix Stuck Blocking")
+              Text("Corrigir bloqueio travado")
                 .foregroundColor(themeManager.themeColor)
             }
           }
         }
 
-        Section("About") {
+        Section("Sobre") {
           HStack {
-            Text("Version")
+            Text("Versão")
               .foregroundStyle(.primary)
             Spacer()
             Text("v\(appVersion)")
@@ -117,7 +114,7 @@ struct SettingsView: View {
           }
 
           HStack {
-            Text("Screen Time Access")
+            Text("Acesso ao Tempo de Uso")
               .foregroundStyle(.primary)
             Spacer()
             HStack(spacing: 8) {
@@ -126,76 +123,41 @@ struct SettingsView: View {
                 .frame(width: 8, height: 8)
               Text(
                 requestAuthorizer.getAuthorizationStatus() == .approved
-                  ? "Authorized" : "Not Authorized"
+                  ? "Permitido" : "Não permitido"
               )
               .foregroundStyle(.secondary)
               .font(.subheadline)
             }
           }
 
-          HStack {
-            Text("Made in")
-              .foregroundStyle(.primary)
-            Spacer()
-            Text("Calgary AB 🇨🇦")
-              .foregroundStyle(.secondary)
-          }
-        }
-
-        Section("Buy NFC Tags") {
-          Link(destination: URL(string: AMZN_STORE_LINK)!) {
-            HStack {
-              Text("Amazon")
-                .foregroundColor(.primary)
-              Spacer()
-              Image(systemName: "arrow.up.right.square")
-                .foregroundColor(.secondary)
-            }
-          }
-          Link(destination: URL(string: TEMU_STORE_LINK)!) {
-            HStack {
-              Text("Temu")
-                .foregroundColor(.primary)
-              Spacer()
-              Image(systemName: "arrow.up.right.square")
-                .foregroundColor(.secondary)
-            }
-          }
-
-          Link(destination: URL(string: ALIEXPRESS_STORE_LINK)!) {
-            HStack {
-              Text("AliExpress")
-                .foregroundColor(.primary)
-              Spacer()
-              Image(systemName: "arrow.up.right.square")
-                .foregroundColor(.secondary)
-            }
-          }
+          NavigationLink("Licenças e créditos") { LicensesView() }
         }
 
       }
-      .navigationTitle("Settings")
+      .navigationTitle("Ajustes")
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
           Button(action: { dismiss() }) {
             Image(systemName: "xmark")
           }
-          .accessibilityLabel("Close")
+          .accessibilityLabel("Fechar")
         }
       }
-      .alert("Fix Stuck Blocking?", isPresented: $showResetBlockingAlert) {
-        Button("Cancel", role: .cancel) {}
-        Button("Fix Blocking", role: .destructive) {
+      .alert("Corrigir bloqueio travado?", isPresented: $showResetBlockingAlert) {
+        Button("Cancelar", role: .cancel) {}
+        Button("Corrigir", role: .destructive) {
           strategyManager.resetBlockingState(context: context)
         }
       } message: {
         Text(
-          "Clear stuck restrictions on this iPhone and your synced Mac. Your profiles and history will be kept."
+          "Remove bloqueios que ficaram presos neste iPhone. Seus perfis e seu histórico são mantidos."
         )
       }
-      .sheet(isPresented: $showDebugView) {
-        DebugView()
-      }
+      #if DEBUG
+        .sheet(isPresented: $showDebugView) {
+          DebugView()
+        }
+      #endif
     }
   }
 }

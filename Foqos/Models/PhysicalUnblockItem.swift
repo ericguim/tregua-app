@@ -14,8 +14,8 @@ struct PhysicalUnblockItem: Codable, Hashable, Identifiable, Sendable {
 
     var displayName: String {
       switch self {
-      case .nfc: return "NFC Tag"
-      case .qrCode: return "QR Code"
+      case .nfc: return "Bloco Trégua"
+      case .qrCode: return "QR code"
       }
     }
   }
@@ -46,7 +46,7 @@ struct PhysicalUnblockItem: Codable, Hashable, Identifiable, Sendable {
     if let legacyNFCTagId, !legacyNFCTagId.isEmpty {
       items.append(
         PhysicalUnblockItem(
-          name: "NFC Tag",
+          name: "Bloco Trégua",
           type: .nfc,
           codeValue: legacyNFCTagId
         )
@@ -56,7 +56,7 @@ struct PhysicalUnblockItem: Codable, Hashable, Identifiable, Sendable {
     if let legacyQRCodeId, !legacyQRCodeId.isEmpty {
       items.append(
         PhysicalUnblockItem(
-          name: "QR Code",
+          name: "QR code",
           type: .qrCode,
           codeValue: legacyQRCodeId
         )

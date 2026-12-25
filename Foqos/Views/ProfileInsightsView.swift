@@ -22,7 +22,7 @@ struct ProfileInsightsView: View {
           } label: {
             Image(systemName: "xmark")
           }
-          .accessibilityLabel("Close")
+          .accessibilityLabel("Fechar")
         }
       }
     }

@@ -1,9 +1,9 @@
 import SwiftUI
 
 struct HomeHeaderView: View {
-  let onSupportTapped: () -> Void
+  let onHelpTapped: () -> Void
   let onSettingsTapped: () -> Void
-  var showsSupportTitle = true
+  var showsHelpTitle = true
   var titleFont: Font = .largeTitle
 
   #if DEBUG
@@ -22,13 +22,13 @@ struct HomeHeaderView: View {
       Spacer()
       HStack(spacing: 8) {
         RoundedButton(
-          showsSupportTitle ? "Support" : "",
-          action: onSupportTapped,
-          imageName: "SupportStickerLogo"
+          showsHelpTitle ? "Ajuda" : "",
+          action: onHelpTapped,
+          iconName: "questionmark.circle"
         )
-        .accessibilityLabel("Support")
+        .accessibilityLabel("Ajuda")
         RoundedButton("", action: onSettingsTapped, iconName: "gear")
-          .accessibilityLabel("Settings")
+          .accessibilityLabel("Ajustes")
       }
     }
     .padding(.trailing, 16)
@@ -37,12 +37,12 @@ struct HomeHeaderView: View {
 }
 
 #Preview {
-  HomeHeaderView(onSupportTapped: {}, onSettingsTapped: {})
+  HomeHeaderView(onHelpTapped: {}, onSettingsTapped: {})
 }
 
 #Preview("Sidebar") {
   HomeHeaderView(
-    onSupportTapped: {}, onSettingsTapped: {}, showsSupportTitle: false, titleFont: .title2
+    onHelpTapped: {}, onSettingsTapped: {}, showsHelpTitle: false, titleFont: .title2
   )
   .frame(width: 280)
 }

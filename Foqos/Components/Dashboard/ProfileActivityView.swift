@@ -55,7 +55,7 @@ struct ProfileActivityView: View {
         HStack(spacing: 4) {
           Image(systemName: "chart.line.uptrend.xyaxis")
             .font(.caption)
-          Text("View")
+          Text("Ver")
             .font(.caption)
             .fontWeight(.medium)
         }

@@ -88,12 +88,12 @@ struct ProfileWidgetEntry: TimelineEntry {
   }
 
   var statusLabel: String {
-    if isDataUnavailable { return "Open Trégua to refresh" }
-    if isPauseActive { return "Paused" }
-    if isBreakActive { return "On a break" }
-    if isSessionActive { return "Focusing" }
-    if hasOtherActiveProfile { return "Another profile active" }
-    if selectedProfileId == nil { return "Create a profile" }
-    return useProfileURL == true ? "Start focusing" : "Open profile"
+    if isDataUnavailable { return "Abra o Trégua para atualizar" }
+    if isPauseActive { return "Em pausa" }
+    if isBreakActive { return "Em intervalo" }
+    if isSessionActive { return "Em foco" }
+    if hasOtherActiveProfile { return "Outro perfil ativo" }
+    if selectedProfileId == nil { return "Crie um perfil" }
+    return useProfileURL == true ? "Começar o foco" : "Abrir perfil"
   }
 }

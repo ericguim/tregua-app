@@ -10,9 +10,9 @@ struct CheckSessionActiveIntent: AppIntent {
     return modelContainer.mainContext
   }
 
-  static var title: LocalizedStringResource = "Check if Trégua Session is Active"
+  static var title: LocalizedStringResource = "Verificar se há sessão do Trégua ativa"
   static var description = IntentDescription(
-    "Check if any Trégua blocking session is currently active and return true or false. Useful for automation and shortcuts."
+    "Verifica se há uma sessão de bloqueio do Trégua ativa e devolve verdadeiro ou falso. Útil em automações e atalhos."
   )
 
   static var openAppWhenRun: Bool = false
@@ -29,8 +29,8 @@ struct CheckSessionActiveIntent: AppIntent {
 
     let dialogMessage =
       isActive
-      ? "A Trégua session is currently active."
-      : "No Trégua session is active."
+      ? "Há uma sessão do Trégua ativa."
+      : "Não há sessão do Trégua ativa."
 
     return .result(
       value: isActive,

@@ -16,14 +16,9 @@ struct FoqosWidgetAttributes: ActivityAttributes {
 
     // Optional so activities started before appearance customization still decode.
     var themeColorName: String?
-    var appIconName: String?
 
     var themeColor: Color {
       ThemeManager.color(named: themeColorName)
-    }
-
-    var appIcon: AppIconOption {
-      AppIconOption.allCases.first { $0.alternateIconName == appIconName } ?? .defaultIcon
     }
 
     var timer: SessionTimer {
@@ -98,7 +93,7 @@ struct FoqosWidgetLiveActivity: Widget {
   private func activityIcon(for state: FoqosWidgetAttributes.ContentState, size: CGFloat)
     -> some View
   {
-    Image(state.appIcon.liveActivityAssetName)
+    Image("FoqosStickerLogo")
       .resizable()
       .scaledToFit()
       .frame(width: size, height: size)
@@ -148,17 +143,17 @@ struct FoqosWidgetLiveActivity: Widget {
     if state.isPauseActive {
       symbolStatusView("pause.fill", size: 20, tint: state.themeColor)
         .frame(width: isWidthLimited ? 20 : compactTimerWidth, alignment: .center)
-        .accessibilityLabel("Paused")
+        .accessibilityLabel("Em pausa")
     } else if state.isBreakActive {
       symbolStatusView("cup.and.saucer.fill", size: 20, tint: state.themeColor)
         .frame(width: isWidthLimited ? 20 : compactTimerWidth, alignment: .center)
-        .accessibilityLabel("On a break")
+        .accessibilityLabel("Em intervalo")
     } else if isWidthLimited {
       Image(systemName: "timer")
         .font(.system(size: 18, weight: .semibold))
         .foregroundStyle(state.themeColor)
         .frame(width: 20, height: 20)
-        .accessibilityLabel("Focus session active")
+        .accessibilityLabel("Sessão de foco ativa")
         .accessibilityValue(
           SessionTimerText(timer: state.timer).text
         )
@@ -181,7 +176,7 @@ struct FoqosWidgetLiveActivity: Widget {
       .frame(width: size, height: size)
       .tint(state.themeColor)
       .accessibilityLabel(
-        "\(state.isPauseActive ? "Paused" : "On a break"), ends \(range.upperBound.formatted(date: .omitted, time: .shortened))"
+        "\(state.isPauseActive ? "Em pausa" : "Em intervalo"), até \(range.upperBound.formatted(date: .omitted, time: .shortened))"
       )
     } else {
       activityIcon(for: state, size: size)
@@ -251,7 +246,7 @@ private struct FoqosLiveActivityContentView: View {
             .font(.headline)
             .fontWeight(.bold)
             .foregroundColor(.primary)
-          Image(state.appIcon.liveActivityAssetName)
+          Image("FoqosStickerLogo")
             .resizable()
             .scaledToFit()
             .frame(width: 20, height: 20)
@@ -272,7 +267,7 @@ private struct FoqosLiveActivityContentView: View {
       VStack(alignment: .trailing, spacing: 4) {
         if state.isPauseActive {
           statusView(
-            label: "Paused",
+            label: "Em pausa",
             assetName: "PauseStickerIcon",
             countdownRange: state.countdownRange,
             tint: state.themeColor,
@@ -281,7 +276,7 @@ private struct FoqosLiveActivityContentView: View {
           )
         } else if state.isBreakActive {
           statusView(
-            label: "On a Break",
+            label: "Em intervalo",
             assetName: "CoffeeStickerIcon",
             countdownRange: state.countdownRange,
             tint: state.themeColor,
@@ -415,10 +410,10 @@ private struct FoqosStandByActivityView: View {
           .scaledToFit()
           .frame(width: 13, height: 13)
           .accessibilityHidden(true)
-        Text(state.isPauseActive ? "Paused" : "On a Break")
+        Text(state.isPauseActive ? "Em pausa" : "Em intervalo")
       }
     } else if let endTime = state.expectedEndTime {
-      Text("Ends at \(endTime, style: .time)")
+      Text("Termina às \(endTime, style: .time)")
     }
   }
 }
@@ -439,8 +434,8 @@ private struct FoqosStandByActivityView: View {
 extension FoqosWidgetAttributes {
   fileprivate static var preview: FoqosWidgetAttributes {
     FoqosWidgetAttributes(
-      name: "Focus Session",
-      message: "Stay focused and avoid distractions")
+      name: "Sessão de foco",
+      message: "Mantenha o foco, longe das distrações")
   }
 }
 
@@ -454,10 +449,9 @@ extension FoqosWidgetAttributes.ContentState {
       startTime: .now.addingTimeInterval(-61 * 60), expectedEndTime: .now.addingTimeInterval(-60))
   }
 
-  fileprivate static var mintCat: FoqosWidgetAttributes.ContentState {
+  fileprivate static var mint: FoqosWidgetAttributes.ContentState {
     var state = shortTime
-    state.themeColorName = "Mint Fresh"
-    state.appIconName = AppIconOption.cat.alternateIconName
+    state.themeColorName = "Menta"
     return state
   }
 
@@ -523,7 +517,7 @@ extension FoqosWidgetAttributes.ContentState {
 #Preview("Notification", as: .content, using: FoqosWidgetAttributes.preview) {
   FoqosWidgetLiveActivity()
 } contentStates: {
-  FoqosWidgetAttributes.ContentState.mintCat
+  FoqosWidgetAttributes.ContentState.mint
   FoqosWidgetAttributes.ContentState.shortTime
   FoqosWidgetAttributes.ContentState.longTime
   FoqosWidgetAttributes.ContentState.breakActive
@@ -534,7 +528,7 @@ extension FoqosWidgetAttributes.ContentState {
 #Preview("Compact Island", as: .dynamicIsland(.compact), using: FoqosWidgetAttributes.preview) {
   FoqosWidgetLiveActivity()
 } contentStates: {
-  FoqosWidgetAttributes.ContentState.mintCat
+  FoqosWidgetAttributes.ContentState.mint
   FoqosWidgetAttributes.ContentState.elapsed
   FoqosWidgetAttributes.ContentState.expired
   FoqosWidgetAttributes.ContentState.breakActive
@@ -554,7 +548,7 @@ extension FoqosWidgetAttributes.ContentState {
   FoqosStandByActivityView(
     profileName: "💪 Work",
     message: FoqosWidgetAttributes.preview.message,
-    state: FoqosWidgetAttributes.ContentState.mintCat
+    state: FoqosWidgetAttributes.ContentState.mint
   )
   .background(.black)
 }

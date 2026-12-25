@@ -31,13 +31,13 @@ enum ProfileLockError: LocalizedError {
   var errorDescription: String? {
     switch self {
     case .invalidPassword:
-      return "Choose a password with 1–25 characters. It cannot be only spaces."
+      return "Escolha uma senha de 1 a 25 caracteres, que não seja só de espaços."
     case .incorrectPassword:
-      return "That password doesn’t match. Try again."
+      return "Senha incorreta. Tente de novo."
     case .unlockRequired:
-      return "Unlock this profile before making changes."
+      return "Desbloqueie este perfil antes de fazer mudanças."
     case .credentialUnavailable:
-      return "The profile password could not be processed. Please try again."
+      return "Não foi possível processar a senha do perfil. Tente de novo."
     }
   }
 }

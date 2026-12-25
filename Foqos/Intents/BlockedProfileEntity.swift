@@ -3,10 +3,10 @@ import SwiftData
 
 struct BlockedProfileEntity: AppEntity, Identifiable {
   let id: UUID
-  @Property(title: "Name") var name: String
+  @Property(title: "Nome") var name: String
 
   static var typeDisplayRepresentation = TypeDisplayRepresentation(
-    name: "Profile"
+    name: "Perfil"
   )
 
   static var defaultQuery = BlockedProfilesQuery()

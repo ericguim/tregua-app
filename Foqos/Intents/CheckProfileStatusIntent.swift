@@ -10,14 +10,14 @@ struct CheckProfileStatusIntent: AppIntent {
     return modelContainer.mainContext
   }
 
-  @Parameter(title: "Profile") var profile: BlockedProfileEntity
+  @Parameter(title: "Perfil") var profile: BlockedProfileEntity
 
-  static var title: LocalizedStringResource = "Trégua Profile Status"
+  static var title: LocalizedStringResource = "Status do perfil Trégua"
   static var parameterSummary: some ParameterSummary {
-    Summary("Check whether \(\.$profile) is active")
+    Summary("Verificar se \(\.$profile) está ativo")
   }
   static var description = IntentDescription(
-    "Check if a Trégua profile is currently active and return the status as a boolean value.")
+    "Verifica se um perfil do Trégua está ativo e devolve verdadeiro ou falso.")
 
   @MainActor
   func perform() async throws -> some IntentResult & ReturnsValue<Bool> & ProvidesDialog {
@@ -31,8 +31,8 @@ struct CheckProfileStatusIntent: AppIntent {
 
     let dialogMessage =
       isActive
-      ? "\(profile.name) is currently active."
-      : "\(profile.name) is not active."
+      ? "\(profile.name) está ativo."
+      : "\(profile.name) não está ativo."
 
     return .result(
       value: isActive,

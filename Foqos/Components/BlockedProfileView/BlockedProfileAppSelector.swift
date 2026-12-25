@@ -11,7 +11,7 @@ struct BlockedProfileAppSelector: View {
   var disabledText: String?
 
   private var title: String {
-    return allowMode ? "Allowed" : "Blocked"
+    return allowMode ? "Permitidos" : "Bloqueados"
   }
 
   private var catAndAppCount: Int {
@@ -28,8 +28,8 @@ struct BlockedProfileAppSelector: View {
 
   private var buttonText: String {
     return allowMode
-      ? "Select Apps to Allow"
-      : "Select Apps to Restrict"
+      ? "Selecionar apps permitidos"
+      : "Selecionar apps bloqueados"
   }
 
   var body: some View {
@@ -51,16 +51,16 @@ struct BlockedProfileAppSelector: View {
         .padding(.top, 4)
         .font(.caption)
     } else if catAndAppCount == 0 {
-      Text("No apps selected")
+      Text("Nenhum app selecionado")
         .foregroundStyle(.gray)
     } else {
       VStack(alignment: .leading, spacing: 4) {
-        Text("\(countDisplayText) selected")
+        Text("Selecionados: \(countDisplayText)")
           .font(.footnote)
           .foregroundStyle(.gray)
 
         if shouldShowWarning {
-          Text("Selected categories expand to individual apps. Apple's 50 app limit applies.")
+          Text("As categorias são abertas app por app. Vale o limite de 50 apps da Apple.")
             .font(.caption)
             .foregroundColor(.orange)
             .padding(.top, 4)

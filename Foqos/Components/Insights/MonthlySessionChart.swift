@@ -178,7 +178,7 @@ struct MonthlySessionChart: View {
                 .foregroundStyle(.primary)
                 .contentTransition(.numericText())
 
-              Text("total")
+              Text("no total")
                 .font(.title2)
                 .fontWeight(.semibold)
                 .foregroundStyle(.secondary)
@@ -201,7 +201,7 @@ struct MonthlySessionChart: View {
         .animation(.spring(response: 0.25, dampingFraction: 0.85), value: selectedDay)
       } else {
         VStack(alignment: .leading, spacing: 2) {
-          Text("Avg Focus Session")
+          Text("Sessão média")
             .font(.subheadline)
             .fontWeight(.semibold)
             .foregroundStyle(.secondary)

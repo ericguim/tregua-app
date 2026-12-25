@@ -30,7 +30,7 @@ struct HomePresentations: ViewModifier {
         )
         .contentSizedSheetPresentation()
         .alert(
-          "Screen Time Authorization Failed", isPresented: $requestAuthorizer.showAuthorizationError
+          "Não foi possível acessar o Tempo de Uso", isPresented: $requestAuthorizer.showAuthorizationError
         ) {
           Button("OK", role: .cancel) {}
         } message: {
@@ -42,7 +42,7 @@ struct HomePresentations: ViewModifier {
           requestAuthorizer.requestAuthorization()
         }.interactiveDismissDisabled()
           .alert(
-            "Screen Time Authorization Failed",
+            "Não foi possível acessar o Tempo de Uso",
             isPresented: $requestAuthorizer.showAuthorizationError
           ) {
             Button("OK", role: .cancel) {}
@@ -94,10 +94,8 @@ struct HomePresentations: ViewModifier {
           presentationDetents: strategyManager.customStrategyViewPresentationDetents
         )
       }
-      .sheet(isPresented: $presentation.showDonationView) {
-        SupportView(
-          isAppInstallationBlocked: strategyManager.activeSession?.isAppInstallationBlocked == true
-        )
+      .sheet(isPresented: $presentation.showHelpView) {
+        HelpView()
       }
       .sheet(isPresented: $presentation.showSettingsView) {
         SettingsView()

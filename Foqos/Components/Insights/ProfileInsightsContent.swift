@@ -174,16 +174,16 @@ struct ProfileInsightsContent: View {
     switch viewMode {
     case .week:
       if let selectedWeekDay {
-        return "Sessions for \(DateFormatters.formatSelectedDayHeader(selectedWeekDay.date))"
+        return "Sessões de \(DateFormatters.formatSelectedDayHeader(selectedWeekDay.date))"
       }
-      return "Sessions"
+      return "Sessões"
     case .month:
       if let selectedMonthDay {
-        return "Sessions for \(DateFormatters.formatSelectedDayHeader(selectedMonthDay.date))"
+        return "Sessões de \(DateFormatters.formatSelectedDayHeader(selectedMonthDay.date))"
       }
-      return "Sessions"
+      return "Sessões"
     case .allSessions:
-      return "All Sessions"
+      return "Todas as sessões"
     }
   }
 
@@ -207,7 +207,7 @@ struct ProfileInsightsContent: View {
         }
       )
     }
-    .navigationTitle("\(profileName) Insights")
+    .navigationTitle("Estatísticas de \(profileName)")
     .toolbar {
       ToolbarItem(placement: .topBarTrailing) {
         ProfileInsightsFilterMenu(
@@ -244,34 +244,34 @@ struct ProfileInsightsContent: View {
       switch alert.id {
       case .deleteSession:
         guard let session = alert.session else {
-          return Alert(title: Text("Error"))
+          return Alert(title: Text("Erro"))
         }
 
         return Alert(
-          title: Text("Delete Session"),
+          title: Text("Apagar sessão"),
           message: Text(
-            "Are you sure you want to delete this session? This action cannot be undone."),
+            "Quer mesmo apagar esta sessão? Não dá para desfazer."),
           primaryButton: .cancel(),
-          secondaryButton: .destructive(Text("Delete")) {
+          secondaryButton: .destructive(Text("Apagar")) {
             deleteSession(session)
           }
         )
       case .error:
         return Alert(
-          title: Text("Error"),
-          message: Text(alert.errorMessage ?? "An unknown error occurred"),
+          title: Text("Erro"),
+          message: Text(alert.errorMessage ?? "Ocorreu um erro desconhecido"),
           dismissButton: .default(Text("OK"))
         )
       }
     }
-    .alert("Delete All Sessions", isPresented: $showDeleteAllConfirmation) {
-      Button("Cancel", role: .cancel) {}
-      Button("Delete All", role: .destructive) {
+    .alert("Apagar todas as sessões", isPresented: $showDeleteAllConfirmation) {
+      Button("Cancelar", role: .cancel) {}
+      Button("Apagar todas", role: .destructive) {
         deleteAllSessions()
       }
     } message: {
       Text(
-        "Are you sure you want to delete all completed sessions? This action cannot be undone.")
+        "Quer mesmo apagar todas as sessões concluídas? Não dá para desfazer.")
     }
     .task {
       await applyInitialState()

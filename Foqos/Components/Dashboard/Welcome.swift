@@ -26,13 +26,13 @@ struct Welcome: View {
       strategyShowcase
 
       VStack(spacing: 14) {
-        Text("Getting Started")
+        Text("Primeiros passos")
           .font(.title)
           .fontWeight(.bold)
           .foregroundColor(.primary)
 
         Text(
-          "Let's get you started by creating your first profile. You can customize it as much or as little as you'd like."
+          "Vamos criar seu primeiro perfil. Você decide o quanto quer personalizar."
         )
         .font(.subheadline)
         .foregroundColor(.secondary)
@@ -41,16 +41,16 @@ struct Welcome: View {
         .padding(.horizontal, 8)
 
         ShimmerLauncherButton(
-          title: "Create Profile",
+          title: "Criar perfil",
           iconName: "brain.head.profile",
           height: 56,
-          accessibilityLabel: "Start guided profile setup",
+          accessibilityLabel: "Criar perfil passo a passo",
           action: onGuidedTap
         )
         .padding(.top, 6)
 
         Button(action: onAdvancedTap) {
-          Text("Use the full profile editor")
+          Text("Usar o editor completo")
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(themeManager.themeColor)
         }
@@ -90,7 +90,7 @@ struct Welcome: View {
     .frame(maxWidth: 320)
     .frame(height: 170)
     .accessibilityElement(children: .combine)
-    .accessibilityLabel("Blocking strategy options")
+    .accessibilityLabel("Opções de modo de bloqueio")
   }
 }
 

@@ -4,9 +4,9 @@ enum WidgetActivityPeriod: String, AppEnum {
   case week
   case month
 
-  static var typeDisplayRepresentation = TypeDisplayRepresentation(name: "Activity view")
+  static var typeDisplayRepresentation = TypeDisplayRepresentation(name: "Visão da atividade")
   static var caseDisplayRepresentations: [Self: DisplayRepresentation] = [
-    .week: "Weekly chart",
-    .month: "Monthly grid",
+    .week: "Gráfico da semana",
+    .month: "Calendário do mês",
   ]
 }

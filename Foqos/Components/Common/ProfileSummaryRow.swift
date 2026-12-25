@@ -165,7 +165,7 @@ struct ProfileSummaryContent: View {
   }
 
   private var activeChip: some View {
-    Text("Active")
+    Text("Ativo")
       .font(.caption2)
       .fontWeight(.bold)
       .foregroundStyle(.primary)
@@ -277,7 +277,7 @@ private struct ProfileSummaryMetadataLine: View {
     case .updatedAt(let date):
       let formatter = RelativeDateTimeFormatter()
       formatter.unitsStyle = .short
-      return "Updated \(formatter.localizedString(for: date, relativeTo: Date()))"
+      return "Atualizado \(formatter.localizedString(for: date, relativeTo: Date()))"
     }
   }
 
@@ -336,16 +336,16 @@ private struct ProfileSummaryCompactIndicators: View {
     var values: [String] = []
 
     if enableBreaks {
-      values.append("Breaks")
+      values.append("Intervalos")
     }
     if enableStrictMode {
-      values.append("Deletion Blocked")
+      values.append("Não apaga apps")
     }
     if enableLiveActivity {
-      values.append("Live Activity")
+      values.append("Atividade ao Vivo")
     }
     if hasReminders {
-      values.append("Reminders")
+      values.append("Lembretes")
     }
 
     return values

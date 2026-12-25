@@ -5,7 +5,7 @@ struct PauseDurationView: View {
   @Environment(\.dismiss) private var dismiss
 
   let profileName: String
-  var title: String = "Pause Duration"
+  var title: String = "Duração da pausa"
   var description: String? = nil
   let actionTitle: String
   let onDurationSelected: (Int) -> Void
@@ -25,10 +25,10 @@ struct PauseDurationView: View {
 
   init(
     profileName: String,
-    title: String = "Pause Duration",
+    title: String = "Duração da pausa",
     description: String? = nil,
     initialDurationMinutes: Int = StrategyPauseTimerData.defaultPauseDurationInMinutes,
-    actionTitle: String = "Start Blocking",
+    actionTitle: String = "Começar a bloquear",
     onDurationSelected: @escaping (Int) -> Void
   ) {
     self.profileName = profileName
@@ -48,7 +48,7 @@ struct PauseDurationView: View {
             .font(.title2).bold()
 
           Text(
-            description ?? "Select how long you want to allow access when pausing \(profileName)."
+            description ?? "Escolha por quanto tempo liberar o acesso ao pausar \(profileName)."
           )
           .font(.callout)
           .foregroundColor(.secondary)
@@ -84,7 +84,7 @@ struct PauseDurationView: View {
         .contentTransition(.numericText())
         .animation(.spring(response: 0.3, dampingFraction: 0.8), value: durationMinutes)
 
-      Text("access duration")
+      Text("tempo de acesso")
         .font(.subheadline)
         .foregroundColor(.secondary)
     }
@@ -204,7 +204,7 @@ struct PauseDurationPreviewSheetHost: View {
     Color.clear
       .sheet(isPresented: $show) {
         PauseDurationView(
-          profileName: "Work Focus",
+          profileName: "Trabalho",
           onDurationSelected: { minutes in
             print("Selected pause duration: \(minutes) minutes")
           }
